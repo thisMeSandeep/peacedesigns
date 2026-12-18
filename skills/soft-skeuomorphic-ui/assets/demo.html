@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soft skeuomorphic UI — reference sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./soft-ui.css">
+<style>
+  /* Page layout only — every component style lives in soft-ui.css */
+  body { margin: 0; }
+  .page { min-height: 100vh; }
+  header.intro { max-width: 1240px; margin: 0 auto; padding: 40px 24px 28px; }
+  h1 { margin: 0; font-size: clamp(32px, 5vw, 44px); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; }
+  .intro p { margin: 12px 0 0; max-width: 680px; font-size: 16px; line-height: 1.55; color: var(--ss-muted); }
+  main { max-width: 1240px; margin: 0 auto; padding: 0 24px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 40px 32px; }
+  section { border-top: 1px solid var(--ss-line); padding-top: 18px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .cap { margin: -10px 0 2px; font-size: 14px; color: var(--ss-muted); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .spacer { flex: 1; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; margin-right: 10px; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .nav-wrap { position: relative; z-index: 5; }
+  .nav-wrap .ss-menu { position: absolute; right: 24px; top: calc(100% + 6px); }
+  .small { font-size: 13px; color: var(--ss-muted); }
+  .stack { display: flex; }
+  .stack .ss-avatar { width: 34px; height: 34px; font-size: 12px; margin-left: -4px; }
+  .stack .ss-avatar:first-child { margin-left: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<div class="page ss-root" id="root">
+
+  <div class="nav-wrap">
+    <nav class="ss-nav" aria-label="Main">
+      <span class="brand">
+        <!-- Placeholder mark: a lit, raised tile. Replace with your own logo. -->
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <defs><linearGradient id="mk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ss-primary-top)"/><stop offset="1" style="stop-color:var(--ss-primary-bottom)"/></linearGradient></defs>
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#mk)"/>
+          <path d="M10 2h12" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-linecap="round"/>
+          <rect x="9" y="9" width="14" height="14" rx="7" style="fill:var(--ss-bg)"/>
+        </svg>
+        Studio
+      </span>
+      <a class="ss-pill" href="#" aria-current="page" data-nav>Overview</a>
+      <a class="ss-pill" href="#" data-nav>Projects</a>
+      <a class="ss-pill" href="#" data-nav>Library</a>
+      <button class="ss-btn ss-btn--muted">More <svg class="ss-icon" style="width:15px"><use href="#i-chev"/></svg></button>
+      <div class="spacer"></div>
+      <span class="ss-status"><span class="ss-dot"></span>All changes synced</span>
+      <button class="ss-btn ss-btn--icon" aria-label="Search"><svg class="ss-icon"><use href="#i-search"/></svg></button>
+      <button class="ss-btn ss-btn--icon" aria-label="Open menu" aria-expanded="false" aria-controls="menu" id="menuBtn"><svg class="ss-icon"><use href="#i-menu"/></svg></button>
+    </nav>
+    <div class="ss-menu" id="menu" role="menu" hidden>
+      <button class="ss-menu-item" role="menuitem"><svg class="ss-icon"><use href="#i-user"/></svg>Profile</button>
+      <button class="ss-menu-item" role="menuitem"><svg class="ss-icon"><use href="#i-gear"/></svg>Settings</button>
+      <button class="ss-menu-item" role="menuitem"><svg class="ss-icon"><use href="#i-keys"/></svg>Keyboard shortcuts</button>
+      <hr class="ss-menu-sep">
+      <button class="ss-menu-item" role="menuitem" data-toggle-theme><svg class="ss-icon"><use href="#i-moon"/></svg><span data-theme-label>Dark mode</span></button>
+      <button class="ss-menu-item" role="menuitem"><svg class="ss-icon"><use href="#i-out"/></svg>Sign out</button>
+    </div>
+  </div>
+
+  <header class="intro">
+    <h1>Soft skeuomorphic UI</h1>
+    <p>Every control is lit from above: a top-to-bottom gradient, a 1px inner highlight, a hairline edge and a short soft shadow. Flat things stay flat, fields sink, and the most important layer floats.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Buttons</h2>
+      <p class="cap">Glossy primary, raised secondary, quiet tertiary.</p>
+      <button class="ss-btn ss-btn--primary ss-btn--block">Get started<svg class="ss-icon"><use href="#i-arrow"/></svg></button>
+      <div class="grid2">
+        <button class="ss-btn">Preview</button>
+        <button class="ss-btn ss-btn--quiet">Cancel</button>
+      </div>
+      <div class="row">
+        <button class="ss-btn ss-btn--sm">Small</button>
+        <button class="ss-btn">Medium</button>
+        <button class="ss-btn ss-btn--lg">Large</button>
+        <button class="ss-btn" disabled>Disabled</button>
+      </div>
+      <div class="row">
+        <button class="ss-btn ss-btn--icon" aria-label="Search"><svg class="ss-icon"><use href="#i-search"/></svg></button>
+        <button class="ss-btn ss-btn--icon" aria-label="Edit"><svg class="ss-icon"><use href="#i-pencil"/></svg></button>
+        <button class="ss-btn ss-btn--primary ss-btn--icon" aria-label="New project"><svg class="ss-icon"><use href="#i-plus"/></svg></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Card with actions</h2>
+      <p class="cap">A white surface lifted off the off-white page.</p>
+      <div class="ss-card" style="display:flex;flex-direction:column;gap:14px">
+        <div class="row" style="justify-content:space-between">
+          <span class="small" style="font-size:14px">Project invite</span>
+          <span class="ss-tag" style="height:28px;padding:0 12px;font-size:13px">Design</span>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:600;letter-spacing:-.01em">Spring launch</div>
+          <div class="row small" style="gap:6px;font-size:14px;margin-top:4px"><span class="ss-dot" style="width:7px;height:7px"></span>Active, 4 members</div>
+        </div>
+        <div class="stack" aria-label="Members">
+          <span class="ss-avatar">MR</span><span class="ss-avatar">JL</span><span class="ss-avatar">TK</span><span class="ss-avatar">+1</span>
+        </div>
+        <div class="grid2">
+          <button class="ss-btn ss-btn--primary">Join</button>
+          <button class="ss-btn" id="copyBtn"><svg class="ss-icon"><use href="#i-link"/></svg><span>Share link</span></button>
+        </div>
+      </div>
+      <button class="ss-btn ss-btn--primary ss-btn--block ss-btn--lg"><svg class="ss-icon"><use href="#i-plus"/></svg>Create project</button>
+    </section>
+
+    <section>
+      <h2>Pills, status and tags</h2>
+      <p class="cap">Raised for actions, flat for labels. Selecting a tag lifts it.</p>
+      <div class="row">
+        <a class="ss-pill" href="#" aria-current="page">Overview</a>
+        <a class="ss-pill" href="#">Projects</a>
+        <button class="ss-pill"><svg class="ss-icon"><use href="#i-folder"/></svg>Files</button>
+      </div>
+      <div class="row">
+        <span class="ss-status"><span class="ss-dot"></span>3 online</span>
+        <button class="ss-btn ss-btn--muted"><svg class="ss-icon"><use href="#i-sliders"/></svg>Filter<svg class="ss-icon" style="width:15px"><use href="#i-chev"/></svg></button>
+      </div>
+      <div class="row" id="tags">
+        <button class="ss-tag" aria-pressed="true">design</button>
+        <button class="ss-tag" aria-pressed="false">research</button>
+        <button class="ss-tag" aria-pressed="false">draft</button>
+        <button class="ss-tag" aria-pressed="false">q3</button>
+        <span class="ss-tag">archived <svg class="ss-icon"><use href="#i-x"/></svg></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Floating action bar</h2>
+      <p class="cap">The highest resting layer: big diffuse shadow, separate round FAB.</p>
+      <div class="row" style="gap:18px;padding:8px 0 20px">
+        <div class="ss-toolbar" role="toolbar" aria-label="Document actions">
+          <button aria-label="Edit"><svg class="ss-icon"><use href="#i-pencil"/></svg></button>
+          <button aria-label="Share" style="color:var(--ss-muted)"><svg class="ss-icon"><use href="#i-share"/></svg></button>
+          <button aria-label="Bookmark" aria-pressed="false" data-toggle><svg class="ss-icon"><use href="#i-bookmark"/></svg></button>
+          <button aria-label="More actions" style="color:var(--ss-muted)"><svg class="ss-icon"><use href="#i-dots"/></svg></button>
+        </div>
+        <button class="ss-btn ss-fab" aria-label="New document"><svg class="ss-icon"><use href="#i-plus"/></svg></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selection controls</h2>
+      <p class="cap">Inset tracks, raised thumbs; checked turns glossy.</p>
+      <div class="ss-seg" role="tablist" aria-label="Range" style="display:flex">
+        <button role="tab" aria-selected="false">Day</button>
+        <button role="tab" aria-selected="true">Week</button>
+        <button role="tab" aria-selected="false">Month</button>
+      </div>
+      <div class="row" style="justify-content:space-between">
+        <span id="dmLabel" style="font-size:15px;font-weight:500">Dark mode</span>
+        <button class="ss-switch" role="switch" aria-checked="false" aria-labelledby="dmLabel" data-toggle-theme></button>
+      </div>
+      <div class="grid2">
+        <label class="ss-choice"><input type="checkbox" class="ss-check" checked> Email updates</label>
+        <label class="ss-choice"><input type="checkbox" class="ss-check"> Weekly digest</label>
+        <label class="ss-choice"><input type="radio" name="ws" class="ss-radio" checked> Personal</label>
+        <label class="ss-choice"><input type="radio" name="ws" class="ss-radio"> Team</label>
+      </div>
+      <div>
+        <label class="ss-label" for="vol">Volume, <span id="volVal">40</span>%</label>
+        <input id="vol" type="range" class="ss-range" min="0" max="100" value="40" style="--_p:40%">
+      </div>
+    </section>
+
+    <section>
+      <h2>Fields</h2>
+      <p class="cap">You type into them, so they sink instead of rising.</p>
+      <div>
+        <label class="ss-label" for="q">Search</label>
+        <div class="ss-field-wrap"><svg class="ss-icon"><use href="#i-search"/></svg><input id="q" type="search" class="ss-field" placeholder="Search files"></div>
+      </div>
+      <div>
+        <label class="ss-label" for="sort">Sort by</label>
+        <select id="sort" class="ss-select"><option>Last edited</option><option>Name</option><option>Size</option></select>
+      </div>
+      <div>
+        <label class="ss-label" for="note">Notes</label>
+        <textarea id="note" class="ss-field" placeholder="Write a short summary"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>Feedback</h2>
+      <p class="cap">Badges, tooltips and progress reuse the glossy primary.</p>
+      <div class="row" style="gap:16px">
+        <button class="ss-btn">Inbox <span class="ss-badge">12</span></button>
+        <span class="ss-tooltip">Link copied</span>
+      </div>
+      <div>
+        <span class="ss-label">Uploading, 64%</span>
+        <div class="ss-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Upload"><span style="--value:64%"></span></div>
+      </div>
+      <div class="ss-toast" role="status">
+        <svg class="ss-icon" style="color:var(--ss-on)"><use href="#i-check"/></svg>
+        Changes saved
+        <button class="ss-btn ss-btn--sm">Undo</button>
+      </div>
+      <button class="ss-btn" id="openDialog" style="align-self:flex-start">Open dialog</button>
+    </section>
+
+    <section>
+      <h2>States</h2>
+      <p class="cap">Pressed flips the gradient and pulls the shadow inside.</p>
+      <div class="grid3">
+        <button class="ss-btn">Rest</button>
+        <button class="ss-btn" style="filter:brightness(var(--ss-hover-lift));box-shadow:var(--ss-elev-hover)">Hover</button>
+        <button class="ss-btn is-pressed">Pressed</button>
+        <button class="ss-btn ss-btn--primary">Rest</button>
+        <button class="ss-btn ss-btn--primary" style="filter:brightness(var(--ss-primary-hover))">Hover</button>
+        <button class="ss-btn ss-btn--primary is-pressed">Pressed</button>
+      </div>
+      <p class="small" style="margin:0">Press Tab to see the focus ring.</p>
+    </section>
+  </main>
+
+  <dialog class="ss-dialog" id="dlg" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle" style="font-size:20px;margin:0 0 8px">Archive this project?</h2>
+    <p style="margin:0 0 20px;color:var(--ss-muted);line-height:1.5">Members keep read access. You can restore it from the archive at any time.</p>
+    <div class="grid2">
+      <button class="ss-btn" data-close>Cancel</button>
+      <button class="ss-btn ss-btn--primary" data-close>Archive</button>
+    </div>
+  </dialog>
+</div>
+
+<script>
+{
+  const root = document.getElementById('root');
+  const menu = document.getElementById('menu');
+  const menuBtn = document.getElementById('menuBtn');
+
+  const closeMenu = () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.addEventListener('click', () => {
+    const open = menu.hidden;
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) menu.querySelector('.ss-menu-item').focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) { closeMenu(); menuBtn.focus(); }
+  });
+
+  const setTheme = (dark) => {
+    root.classList.toggle('dark', dark);
+    document.body.style.background = dark ? '#111113' : '';
+    document.querySelectorAll('.ss-switch[data-toggle-theme]').forEach((s) => s.setAttribute('aria-checked', String(dark)));
+    document.querySelectorAll('[data-theme-label]').forEach((l) => { l.textContent = dark ? 'Light mode' : 'Dark mode'; });
+  };
+  document.querySelectorAll('[data-toggle-theme]').forEach((el) =>
+    el.addEventListener('click', () => setTheme(!root.classList.contains('dark'))));
+
+  document.querySelectorAll('[data-nav]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('[data-nav]').forEach((x) => x.removeAttribute('aria-current'));
+    a.setAttribute('aria-current', 'page');
+  }));
+
+  const flip = (b) => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  document.querySelectorAll('#tags button, [data-toggle]').forEach((b) => b.addEventListener('click', () => flip(b)));
+
+  document.querySelectorAll('.ss-seg').forEach((seg) => seg.addEventListener('click', (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b === t)));
+  }));
+
+  const copyBtn = document.getElementById('copyBtn');
+  let t;
+  copyBtn.addEventListener('click', () => {
+    copyBtn.querySelector('span').textContent = 'Copied';
+    clearTimeout(t);
+    t = setTimeout(() => { copyBtn.querySelector('span').textContent = 'Share link'; }, 1400);
+  });
+
+  const range = document.getElementById('vol');
+  range.addEventListener('input', () => {
+    range.style.setProperty('--_p', range.value + '%');
+    document.getElementById('volVal').textContent = range.value;
+  });
+
+  const dlg = document.getElementById('dlg');
+  document.getElementById('openDialog').addEventListener('click', () => dlg.showModal());
+  dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
+}
+</script>
+</body>
+</html>

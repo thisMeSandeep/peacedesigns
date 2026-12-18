@@ -1,0 +1,59 @@
+# peacedesigns
+
+Free, open design skills for AI coding agents. Each skill teaches an agent one visual style well enough to build any component in it, not just copy a few examples: the rules behind the look, exact values, light and dark mode, accessibility, and drop-in CSS and Tailwind code.
+
+Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [many more agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) through the open [Agent Skills](https://agentskills.io) format. MIT licensed, free forever.
+
+## Skills
+
+| Skill | What it builds | Stack |
+|---|---|---|
+| [**soft-skeuomorphic-ui**](skills/soft-skeuomorphic-ui) | Tactile, lit-from-above components: raised pill buttons, glossy primaries, nav pills, chips, cards, menus, floating toolbars, switches and inset fields | CSS, Tailwind v3/v4, shadcn/ui |
+
+Open a skill's `assets/demo.html` in a browser to see every component it covers.
+
+## Install
+
+You need Node.js 18 or newer. Nothing else.
+
+```bash
+# Pick skills interactively
+npx skills add thisMeSandeep/peacedesigns
+
+# Install one skill
+npx skills add thisMeSandeep/peacedesigns --skill soft-skeuomorphic-ui
+
+# See what's in the collection without installing
+npx skills add thisMeSandeep/peacedesigns --list
+```
+
+Useful options:
+
+| Option | Effect |
+|---|---|
+| `-g` | Install for your user, in every project, instead of just this one |
+| `-a claude-code` | Install for one agent (`cursor`, `codex`, `opencode`, …); `-a '*'` for all |
+| `-y` | Skip prompts |
+| `--all` | Every skill, every agent, no prompts |
+
+Keep them current with `npx skills update`. Remove one with `npx skills remove soft-skeuomorphic-ui`.
+
+### Without the CLI
+
+Copy a folder from `skills/` into your agent's skills directory: `~/.claude/skills/` for Claude Code, or `.agents/skills/` in a project for most other agents. In Claude's apps, upload the `.skill` file from this repo's [Releases](../../releases).
+
+## Using a skill
+
+Just ask for what you want. The agent loads the skill when the request matches:
+
+> Build a pricing card with a monthly/yearly toggle in the soft, tactile pill-button style.
+
+> Restyle our shadcn Button, Tabs and Switch so they look pressable and lit from above.
+
+## Contributing
+
+New styles are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the structure every skill in the collection follows.
+
+## License
+
+[MIT](LICENSE). Use the skills and the code they produce in anything, personal or commercial, with no attribution required in the products you build.

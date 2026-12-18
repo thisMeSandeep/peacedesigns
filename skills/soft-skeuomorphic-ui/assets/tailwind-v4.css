@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Soft skeuomorphic UI — Tailwind CSS v4 preset
+   Put soft-ui.css beside this file, then in your main stylesheet:
+
+     @import "tailwindcss";
+     @import "./tailwind-v4.css";
+
+   What you get
+   - Every .ss-* component class (in the components layer, so utilities like
+     px-8 or w-full still override them).
+   - Colors:  bg-ss-bg  bg-ss-surface  bg-ss-flat  text-ss-ink  text-ss-muted
+              border-ss-line  bg-ss-on  text-ss-danger  outline-ss-focus …
+   - Depth utilities (work with hover:, active:, aria-*, after: …):
+              soft-edge  soft-raised  soft-raised-hover  soft-pressed
+              soft-primary  soft-primary-hover  soft-primary-pressed
+              soft-inset  soft-inset-focus  soft-thumb  soft-knob
+              soft-card  soft-float  soft-overlay
+   Tokens flip in dark mode by themselves: don't add dark: variants for them.
+   ========================================================================== */
+
+@import "./soft-ui.css" layer(components);
+
+/* Class or attribute based dark mode, matching the token selectors.
+   Remove this line if your project already defines a dark variant. */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-ss-bg: var(--ss-bg);
+  --color-ss-surface: var(--ss-surface);
+  --color-ss-ink: var(--ss-ink);
+  --color-ss-muted: var(--ss-muted);
+  --color-ss-line: var(--ss-line);
+  --color-ss-flat: var(--ss-flat);
+  --color-ss-focus: var(--ss-focus);
+  --color-ss-success: var(--ss-success);
+  --color-ss-on: var(--ss-on);
+  --color-ss-danger: var(--ss-danger);
+  --color-ss-primary-ink: var(--ss-primary-ink);
+  --font-ss: var(--ss-font);
+}
+
+/* Flat white pill: nav items, plain chips */
+@utility soft-edge {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-edge);
+}
+
+/* Raised: secondary buttons, icon buttons, utility pills, select triggers */
+@utility soft-raised {
+  border: 1px solid var(--ss-line);
+  background-image: var(--ss-grad-raised);
+  box-shadow: var(--ss-elev-raised);
+}
+@utility soft-raised-hover {
+  filter: brightness(var(--ss-hover-lift));
+  box-shadow: var(--ss-elev-hover);
+}
+@utility soft-pressed {
+  filter: none;
+  translate: 0 1px;
+  background-image: var(--ss-grad-pressed);
+  box-shadow: var(--ss-elev-pressed);
+}
+
+/* Glossy primary: one per region */
+@utility soft-primary {
+  border: 1px solid var(--ss-primary-edge);
+  background-image: var(--ss-grad-primary);
+  color: var(--ss-primary-ink);
+  box-shadow: var(--ss-elev-primary);
+}
+@utility soft-primary-hover {
+  filter: brightness(var(--ss-primary-hover));
+}
+@utility soft-primary-pressed {
+  filter: none;
+  translate: 0 1px;
+  background-image: var(--ss-grad-primary-pressed);
+  box-shadow: var(--ss-elev-primary-pressed);
+}
+
+/* Inset: fields, tracks, segmented-control wells */
+@utility soft-inset {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-flat);
+  box-shadow: var(--ss-elev-inset);
+}
+@utility soft-inset-focus {
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-inset), var(--ss-ring);
+}
+
+/* Thumbs and knobs */
+@utility soft-thumb {
+  background-image: var(--ss-grad-raised);
+  box-shadow: var(--ss-elev-thumb);
+}
+@utility soft-knob {
+  background-image: var(--ss-grad-thumb);
+  box-shadow: var(--ss-elev-knob);
+}
+
+/* Surfaces */
+@utility soft-card {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-card);
+}
+@utility soft-float {
+  border: 1px solid var(--ss-line);
+  background-image: var(--ss-grad-raised);
+  box-shadow: var(--ss-elev-float);
+}
+@utility soft-overlay {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-overlay);
+}
