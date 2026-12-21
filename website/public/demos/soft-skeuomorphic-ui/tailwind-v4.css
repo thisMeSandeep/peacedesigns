@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Soft skeuomorphic UI — Tailwind CSS v4 preset
+   Put soft-ui.css beside this file, then in your main stylesheet:
+
+     @import "tailwindcss";
+     @import "./tailwind-v4.css";
+
+   What you get
+   - Every .ss-* component class (in the components layer, so utilities like
+     px-8 or w-full still override them).
+   - Colors:  bg-ss-bg  bg-ss-surface  bg-ss-flat  text-ss-ink  text-ss-ink-2
+              text-ss-muted  border-ss-line  bg-ss-on  outline-ss-focus
+              status: bg-ss-tint-success + text-ss-success-ink (also warning,
+              danger, info)   data: bg-ss-c1 … bg-ss-c5
+   - Depth utilities (work with hover:, active:, aria-*, after: …):
+              soft-edge  soft-raised  soft-raised-hover  soft-pressed
+              soft-primary  soft-primary-hover  soft-primary-pressed
+              soft-inset  soft-inset-focus  soft-thumb  soft-knob
+              soft-card  soft-float  soft-overlay
+              soft-danger  soft-danger-pressed  soft-key
+   Tokens flip in dark mode by themselves: don't add dark: variants for them.
+   ========================================================================== */
+
+@import "./soft-ui.css" layer(components);
+
+/* Class or attribute based dark mode, matching the token selectors.
+   Remove this line if your project already defines a dark variant. */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-ss-bg: var(--ss-bg);
+  --color-ss-surface: var(--ss-surface);
+  --color-ss-ink: var(--ss-ink);
+  --color-ss-muted: var(--ss-muted);
+  --color-ss-line: var(--ss-line);
+  --color-ss-flat: var(--ss-flat);
+  --color-ss-focus: var(--ss-focus);
+  --color-ss-success: var(--ss-success);
+  --color-ss-on: var(--ss-on);
+  --color-ss-danger: var(--ss-danger);
+  --color-ss-primary-ink: var(--ss-primary-ink);
+  --color-ss-ink-2: var(--ss-ink-2);
+  --color-ss-faint: var(--ss-faint);
+  --color-ss-warning: var(--ss-warning);
+  --color-ss-info: var(--ss-info);
+  --color-ss-success-ink: var(--ss-success-ink);
+  --color-ss-warning-ink: var(--ss-warning-ink);
+  --color-ss-danger-ink: var(--ss-danger-ink);
+  --color-ss-info-ink: var(--ss-info-ink);
+  --color-ss-tint-success: var(--ss-tint-success);
+  --color-ss-tint-warning: var(--ss-tint-warning);
+  --color-ss-tint-danger: var(--ss-tint-danger);
+  --color-ss-tint-info: var(--ss-tint-info);
+  --color-ss-c1: var(--ss-c1);
+  --color-ss-c2: var(--ss-c2);
+  --color-ss-c3: var(--ss-c3);
+  --color-ss-c4: var(--ss-c4);
+  --color-ss-c5: var(--ss-c5);
+  --font-ss: var(--ss-font);
+  --font-ss-mono: var(--ss-font-mono);
+}
+
+/* Flat white pill: nav items, plain chips */
+@utility soft-edge {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-edge);
+}
+
+/* Raised: secondary buttons, icon buttons, utility pills, select triggers */
+@utility soft-raised {
+  border: 1px solid var(--ss-line);
+  background-image: var(--ss-grad-raised);
+  box-shadow: var(--ss-elev-raised);
+}
+@utility soft-raised-hover {
+  filter: brightness(var(--ss-hover-lift));
+  box-shadow: var(--ss-elev-hover);
+}
+@utility soft-pressed {
+  filter: none;
+  translate: 0 1px;
+  background-image: var(--ss-grad-pressed);
+  box-shadow: var(--ss-elev-pressed);
+}
+
+/* Glossy primary: one per region */
+@utility soft-primary {
+  border: 1px solid var(--ss-primary-edge);
+  background-image: var(--ss-grad-primary);
+  color: var(--ss-primary-ink);
+  box-shadow: var(--ss-elev-primary);
+}
+@utility soft-primary-hover {
+  filter: brightness(var(--ss-primary-hover));
+}
+@utility soft-primary-pressed {
+  filter: none;
+  translate: 0 1px;
+  background-image: var(--ss-grad-primary-pressed);
+  box-shadow: var(--ss-elev-primary-pressed);
+}
+
+/* Inset: fields, tracks, segmented-control wells */
+@utility soft-inset {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-flat);
+  box-shadow: var(--ss-elev-inset);
+}
+@utility soft-inset-focus {
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-inset), var(--ss-ring);
+}
+
+/* Thumbs and knobs */
+@utility soft-thumb {
+  background-image: var(--ss-grad-raised);
+  box-shadow: var(--ss-elev-thumb);
+}
+@utility soft-knob {
+  background-image: var(--ss-grad-thumb);
+  box-shadow: var(--ss-elev-knob);
+}
+
+/* Surfaces */
+@utility soft-card {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-card);
+}
+@utility soft-float {
+  border: 1px solid var(--ss-line);
+  background-image: var(--ss-grad-raised);
+  box-shadow: var(--ss-elev-float);
+}
+@utility soft-overlay {
+  border: 1px solid var(--ss-line);
+  background-color: var(--ss-surface);
+  box-shadow: var(--ss-elev-overlay);
+}
+
+/* Destructive gloss: the confirm button of a delete dialog */
+@utility soft-danger {
+  border: 1px solid var(--ss-danger-edge);
+  background-image: var(--ss-grad-danger);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 2px rgba(0, 0, 0, .25), 0 4px 12px rgba(0, 0, 0, .14);
+}
+@utility soft-danger-pressed {
+  translate: 0 1px;
+  background-image: var(--ss-grad-danger-pressed);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .3);
+}
+
+/* Key cap: a tiny raised key with a heavier bottom edge */
+@utility soft-key {
+  border: 1px solid var(--ss-line);
+  background-image: var(--ss-grad-raised);
+  box-shadow: inset 0 1px 0 var(--ss-highlight), 0 1px 0 var(--ss-shadow-strong);
+}

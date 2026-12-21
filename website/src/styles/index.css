@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "./tailwind-v4.css";
+
+/* Geist is the neutral grotesk Quiet UI allows; Geist Mono for commands. */
+:root {
+  --q-font: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --q-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+:focus-visible { outline: 2px solid var(--q-accent); outline-offset: 2px; }
+
+/* The hero ring: a 3D stage. Cards sit on a cylinder around the camera axis. */
+.ring-stage { perspective: 1700px; perspective-origin: 50% 40%; touch-action: pan-y; }
+.ring-card { backface-visibility: hidden; -webkit-backface-visibility: hidden; }

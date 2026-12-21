@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Design discovery · Seed shop</title>
+    <link rel="stylesheet" href="../design-discovery.css" />
+    <style>
+      :root {
+        --paper: #fbf6e5;
+        --pine: #263e2c;
+        --parchment: #f1e8ca;
+        --pink: #f8cede;
+        --wine: #641d35;
+        --blush: #f7bcd2;
+        --mist: #f3f5f2;
+        --coal: #27312c;
+        --leaf: #dfead9;
+        --centre: #31262b;
+        --poppy: #e14f28;
+        --vein: #ac3215;
+        --stem: #335c35;
+        --seed: #f8bc4d;
+      }
+      [data-theme="dark"] {
+        --paper: #222e20;
+        --pine: #f8efd6;
+        --parchment: #394737;
+        --pink: #451b2a;
+        --wine: #ffd4e2;
+        --blush: #64233c;
+        --mist: #192522;
+        --coal: #e8f1e8;
+        --leaf: #364a3e;
+      }
+      .s-shop {
+        --bg: var(--paper);
+        --fg: var(--pine);
+        --tint: var(--parchment);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        background: var(--bg);
+        color: var(--fg);
+        padding: 20px;
+        min-height: 430px;
+        font-size: 14px;
+        line-height: 1.35;
+        letter-spacing: 0;
+      }
+      .s-berry {
+        --bg: var(--pink);
+        --fg: var(--wine);
+        --tint: var(--blush);
+      }
+      .s-stone {
+        --bg: var(--mist);
+        --fg: var(--coal);
+        --tint: var(--leaf);
+      }
+      .s-top,
+      .s-order {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      .s-logo {
+        letter-spacing: -0.04em;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .s-button {
+        background: var(--fg);
+        color: var(--bg);
+        display: inline-block;
+        border-radius: 40px;
+        padding: 10px 17px;
+        font:
+          500 14px system-ui,
+          sans-serif;
+      }
+      .s-title {
+        font-size: clamp(32px, 11.5cqw, 56px);
+        letter-spacing: -0.05em;
+        line-height: 1.04;
+        text-wrap: balance;
+      }
+      .s-book .s-title,
+      .s-book .s-logo {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+      }
+      .s-bold .s-title,
+      .s-bold .s-logo {
+        font-weight: 800;
+        letter-spacing: -0.06em;
+      }
+      .s-clean .s-title,
+      .s-clean .s-logo {
+        font-weight: 500;
+      }
+      .s-detail {
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      .s-print {
+        display: grid;
+        place-items: center;
+        flex: 1;
+        min-height: 180px;
+        margin: 12px 0;
+      }
+      .s-print svg {
+        display: block;
+        width: min(100%, 255px);
+        height: 200px;
+      }
+      .s-guide {
+        text-align: center;
+      }
+      .s-guide .s-top {
+        padding-bottom: 12px;
+        border-bottom: 1px solid;
+      }
+      .s-guide .s-order {
+        border-top: 1px solid;
+        padding-top: 14px;
+        margin-top: 19px;
+      }
+      .s-guide .s-title {
+        font-size: clamp(31px, 10cqw, 52px);
+      }
+      .s-poster .s-copy {
+        order: 1;
+        margin-top: 16px;
+      }
+      .s-poster .s-print {
+        order: 2;
+        background: var(--tint);
+        border-radius: 50%;
+        align-self: center;
+        width: min(100%, 265px);
+      }
+      .s-poster .s-order {
+        order: 3;
+      }
+      .s-catalogue .s-print {
+        background: var(--tint);
+        border-radius: 10px;
+        margin-bottom: 18px;
+      }
+      .s-catalogue .s-order {
+        margin-top: 16px;
+      }
+      .s-catalogue .s-title {
+        font-size: clamp(28px, 8.5cqw, 42px);
+      }
+      .s-catalogue .s-button {
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="discovery"></div>
+    <template id="print">
+      <svg viewBox="0 0 240 210" fill="none" aria-hidden="true">
+        <g stroke="var(--stem)" stroke-linecap="round" stroke-width="3">
+          <path d="M115 208Q140 140 116 78M128 164Q156 150 179 108M123 186Q103 146 59 132" />
+          <path
+            d="M137 151Q178 144 187 153Q151 169 137 151ZM109 163Q81 165 68 184Q98 183 109 163ZM124 129Q97 106 79 112Q95 132 124 129Z"
+            fill="var(--stem)"
+          />
+        </g>
+        <path d="M181 112Q160 77 202 68Q215 103 181 112" fill="var(--poppy)" />
+        <path d="M179 115Q156 100 176 80Q176 97 186 104L204 91Q202 110 179 115" fill="var(--stem)" />
+        <path d="M61 135Q22 142 28 104Q61 106 61 135" fill="var(--poppy)" />
+        <path d="M66 137Q44 141 37 130L55 129L50 112Q67 117 66 137" fill="var(--stem)" />
+        <g transform="translate(111 66) rotate(-13)" fill="var(--poppy)">
+          <path d="M0 9Q-55 -50 -28 -57Q-8 -66 -2 -57Q27 -68 32 -45Q44 -22 0 9" />
+          <path d="M2 5Q-40 -57 -57 -43Q-78 -37 -69 -24Q-89 5 -52 14Q-22 26 2 5" />
+          <path d="M0 9Q44 -68 62 -39Q80 -29 69 -15Q91 12 48 18Q15 28 0 9" />
+          <path d="M0 2Q55 -10 55 24Q49 43 28 40Q14 60 0 41Q-27 57 -35 40Q-63 43 -59 20Q-57 -8 0 2" />
+          <path
+            stroke="var(--vein)"
+            stroke-width="2"
+            d="M-42 -31Q-25 -24 0 5L-53 -8M0 5L-14 -37M0 5L23 -26M0 5L46 -19M0 5L51 4M0 5L27 31M0 5L-10 36M0 5L-37 27"
+          />
+          <ellipse rx="20" ry="15" cy="5" fill="var(--centre)" />
+          <ellipse
+            rx="15"
+            ry="11"
+            cy="5"
+            stroke="var(--seed)"
+            stroke-width="6"
+            stroke-dasharray="2 4"
+            fill="none"
+          />
+          <circle r="7" cy="5" fill="var(--seed)" />
+        </g>
+      </svg>
+    </template>
+    <script src="../discovery.js"></script>
+    <script>
+      const flower = document.querySelector("#print").innerHTML;
+      discover({
+        subject: "Poppy seed product page",
+        context: "Same flower, price and offer. Start with the shop you’d most like to explore.",
+        example: { href: "../demo.html", label: "Try four Quiet UI layouts" },
+        options: [
+          {
+            id: "A",
+            name: "Field guide",
+            description: "A centred botanical print, italic title and fine rules on cream.",
+            rule: "Centre the flower above the title. Use thin rules to separate navigation and ordering.",
+            values: { layout: "guide", type: "book", tone: "paper" },
+          },
+          {
+            id: "B",
+            name: "Garden poster",
+            description: "Big bold lettering above a round print on a pink ground.",
+            rule: "Lead with a large left-aligned title, then frame the flower in an oval.",
+            values: { layout: "poster", type: "bold", tone: "berry" },
+          },
+          {
+            id: "C",
+            name: "Seed catalogue",
+            description: "An understated heading below a framed print with pale green tones.",
+            rule: "Use a rectangular product image above a left-aligned name and a separate price and action row.",
+            values: { layout: "catalogue", type: "clean", tone: "stone" },
+          },
+        ],
+        traits: [
+          {
+            key: "type",
+            label: "Lettering",
+            choices: {
+              book: { label: "Flowing", rule: "Use an italic serif for names and the shop title." },
+              bold: { label: "Bold", rule: "Use heavy sans-serif headlines with close lettering." },
+              clean: { label: "Simple", rule: "Use a medium-weight sans serif for names and headings." },
+            },
+          },
+          {
+            key: "tone",
+            label: "Colours",
+            choices: {
+              paper: {
+                label: "Paper",
+                rule: "Pair cream paper with deep green text and reverse the contrast for dark mode.",
+              },
+              berry: {
+                label: "Pink",
+                rule: "Pair pink surfaces with dark berry text and reverse the contrast for dark mode.",
+              },
+              stone: {
+                label: "Soft green",
+                rule: "Pair pale green surfaces with dark charcoal text and reverse the contrast for dark mode.",
+              },
+            },
+          },
+        ],
+        render: ({ layout, type, tone }) => `<div class="s-shop s-${layout} s-${type} s-${tone}">
+ <div class="s-top"><span class="s-logo">Fernfold</span><span>Basket (0)</span></div>
+ <div class="s-print">${flower}</div>
+ <div class="s-copy"><div class="s-title">Field poppy</div><div class="s-detail">Annual · 250 seeds</div></div>
+ <div class="s-order"><span>£3.50</span><span class="s-button">Add to basket</span></div></div>`,
+      });
+    </script>
+  </body>
+</html>

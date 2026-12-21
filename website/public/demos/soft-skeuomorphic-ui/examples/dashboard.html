@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linden & Co. — store overview (soft skeuomorphic UI example)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../soft-ui.css">
+<style>
+  /* Page layout only. Every visual style comes from soft-ui.css */
+  body { margin: 0; }
+  .app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+  .app > .ss-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-right: 1px solid var(--ss-line); }
+  .side-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 14px 8px; }
+  .side-search { margin: 0 0 10px; }
+  .side-user { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 12px 8px 4px; border-top: 1px solid var(--ss-line); }
+  .side-user .who { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .side-user .who small { display: block; color: var(--ss-muted); font-size: 12px; font-weight: 500; }
+  .main { padding: 24px clamp(16px, 3vw, 36px) 56px; max-width: 1320px; width: 100%; }
+  .topbar { display: none; }
+  .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin: 14px 0 28px; }
+  .page-head .ss-desc { margin-top: 6px; }
+  .kpis { --min: 230px; --gap: 16px; margin-bottom: 16px; }
+  .kpi-label { display: flex; align-items: center; gap: 8px; color: var(--ss-muted); font-size: 14px; font-weight: 500; }
+  .kpi-label svg { width: 17px; height: 17px; }
+  .kpi .ss-metric { margin: 10px 0 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 16px; margin-bottom: 16px; }
+  .three { --min: 320px; --gap: 16px; margin-top: 16px; }
+  .chart-head { padding: 10px 12px 16px; }
+  .tiles { --min: 130px; --gap: 8px; margin-top: 18px; }
+  .goal + .goal { margin-top: 18px; }
+  .goal-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 14px; }
+  .goal-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .table-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 14px; }
+  .table-body { padding: 0 8px 8px; }
+  .prod { display: flex; align-items: center; gap: 12px; }
+  .share { display: flex; align-items: center; gap: 10px; min-width: 120px; }
+  .share .ss-progress { flex: 1; }
+  .card-pad-head { padding: 18px 20px 6px; }
+  @media (max-width: 1180px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .app > .ss-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; background: var(--ss-bg); box-shadow: var(--ss-elev-overlay); transform: translateX(-105%); transition: transform .25s var(--ss-ease); }
+    .app > .ss-sidebar.is-open { transform: none; }
+    .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid var(--ss-line); background: var(--ss-bg); }
+    .main { padding-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .app > .ss-sidebar { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12h11l2-8H6.3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-refund" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+</svg>
+<div class="ss-root" id="root">
+<div class="topbar">
+  <a class="ss-brand" href="#"><span class="ss-mark" aria-hidden="true"></span>Linden &amp; Co.</a>
+  <span class="ss-spacer"></span>
+  <button class="ss-btn ss-btn--quiet ss-btn--icon" aria-label="Search"><svg class="ss-icon"><use href="#i-search"/></svg></button>
+  <button class="ss-btn ss-btn--icon" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" id="navBtn"><svg class="ss-icon"><use href="#i-menu"/></svg></button>
+</div>
+
+<div class="app">
+  <aside class="ss-sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="side-head">
+      <a class="ss-brand" href="#"><span class="ss-mark" aria-hidden="true"></span>Linden &amp; Co.</a>
+    </div>
+    <div class="ss-field-wrap side-search">
+      <svg class="ss-icon"><use href="#i-search"/></svg>
+      <input class="ss-field ss-field--sm" type="search" placeholder="Search" aria-label="Search">
+      <kbd class="ss-kbd">⌘K</kbd>
+    </div>
+    <a class="ss-side-item" href="#" aria-current="page"><svg class="ss-icon"><use href="#i-home"/></svg>Overview</a>
+    <a class="ss-side-item" href="#"><svg class="ss-icon"><use href="#i-cart"/></svg>Orders<span class="ss-side-item__count">24</span></a>
+    <a class="ss-side-item" href="#"><svg class="ss-icon"><use href="#i-tag"/></svg>Products</a>
+    <a class="ss-side-item" href="#"><svg class="ss-icon"><use href="#i-users"/></svg>Customers</a>
+    <a class="ss-side-item" href="#"><svg class="ss-icon"><use href="#i-chart"/></svg>Analytics</a>
+    <div class="ss-sidebar__label">Channels</div>
+    <a class="ss-side-item" href="#"><span class="ss-swatch" style="--_c:var(--ss-c1)"></span>Online store<span class="ss-side-item__count">812</span></a>
+    <a class="ss-side-item" href="#"><span class="ss-swatch" style="--_c:var(--ss-c2)"></span>Wholesale<span class="ss-side-item__count">296</span></a>
+    <a class="ss-side-item" href="#"><span class="ss-swatch" style="--_c:var(--ss-c3)"></span>Markets<span class="ss-side-item__count">176</span></a>
+    <span class="ss-spacer"></span>
+    <a class="ss-side-item" href="#"><svg class="ss-icon"><use href="#i-gear"/></svg>Settings</a>
+    <a class="ss-side-item" href="#"><svg class="ss-icon"><use href="#i-help"/></svg>Help</a>
+    <div class="side-user">
+      <span class="ss-avatar ss-avatar--sm" style="--_bg:var(--ss-tint-info);--_c:var(--ss-info-ink)">LO</span>
+      <div class="who">Lena Ortiz<small>Owner</small></div>
+      <button class="ss-btn ss-btn--quiet ss-btn--sm ss-btn--icon" aria-label="Account menu"><svg class="ss-icon"><use href="#i-dots"/></svg></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <nav aria-label="Breadcrumb"><ol class="ss-crumbs"><li><a href="#">Linden &amp; Co.</a></li><li><span aria-current="page">Overview</span></li></ol></nav>
+    <div class="page-head">
+      <div>
+        <h1 class="ss-h2">Store overview</h1>
+        <p class="ss-desc">All channels, last 30 days · updated 4 minutes ago</p>
+      </div>
+      <div class="ss-row">
+        <div class="ss-seg" role="tablist" aria-label="Period">
+          <button role="tab" aria-selected="false">7d</button>
+          <button role="tab" aria-selected="true">30d</button>
+          <button role="tab" aria-selected="false">90d</button>
+        </div>
+        <button class="ss-btn ss-btn--icon" aria-label="Toggle dark mode" data-theme-toggle><svg class="ss-icon"><use href="#i-moon"/></svg></button>
+        <button class="ss-btn"><svg class="ss-icon"><use href="#i-download"/></svg>Export</button>
+        <button class="ss-btn ss-btn--primary"><svg class="ss-icon"><use href="#i-plus"/></svg>New product</button>
+      </div>
+    </div>
+
+    <section class="ss-grid kpis" aria-label="Key numbers">
+      <div class="ss-card kpi">
+        <div class="kpi-label"><svg class="ss-icon"><use href="#i-bolt"/></svg>Revenue</div>
+        <div class="ss-metric"><span class="ss-metric__value">$48,210</span><span class="ss-delta">+12.4%</span></div>
+        <div class="ss-bars ss-bars--spark" aria-hidden="true"><span style="--v:38%"></span><span style="--v:46%"></span><span style="--v:42%"></span><span style="--v:55%"></span><span style="--v:50%"></span><span style="--v:61%"></span><span style="--v:58%"></span><span style="--v:66%"></span><span style="--v:63%"></span><span style="--v:72%"></span><span style="--v:78%"></span><span class="is-on" style="--v:92%"></span></div>
+      </div>
+      <div class="ss-card kpi">
+        <div class="kpi-label"><svg class="ss-icon"><use href="#i-cart"/></svg>Orders</div>
+        <div class="ss-metric"><span class="ss-metric__value">1,284</span><span class="ss-delta">+6.1%</span></div>
+        <div class="ss-bars ss-bars--spark" aria-hidden="true"><span style="--v:52%"></span><span style="--v:48%"></span><span style="--v:60%"></span><span style="--v:57%"></span><span style="--v:63%"></span><span style="--v:59%"></span><span style="--v:66%"></span><span style="--v:70%"></span><span style="--v:64%"></span><span style="--v:73%"></span><span style="--v:69%"></span><span class="is-on" style="--v:80%"></span></div>
+      </div>
+      <div class="ss-card kpi">
+        <div class="kpi-label"><svg class="ss-icon"><use href="#i-percent"/></svg>Conversion</div>
+        <div class="ss-metric"><span class="ss-metric__value">3.2%</span><span class="ss-delta ss-delta--down">−0.4</span></div>
+        <div class="ss-progress ss-progress--sm" role="progressbar" aria-label="Conversion against 4% target" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span style="--value:80%"></span></div>
+        <p class="ss-micro" style="margin-top:8px">80% of the 4% target</p>
+      </div>
+      <div class="ss-card kpi">
+        <div class="kpi-label"><svg class="ss-icon"><use href="#i-refund"/></svg>Refunds</div>
+        <div class="ss-metric"><span class="ss-metric__value">18</span><span class="ss-delta ss-delta--flat">same</span></div>
+        <div class="ss-row" style="--gap:6px"><span class="ss-tag ss-tag--sm ss-tag--success">12 approved</span><span class="ss-tag ss-tag--sm ss-tag--warning">6 pending</span></div>
+      </div>
+    </section>
+
+    <div class="two">
+      <section class="ss-card ss-card--tight" aria-labelledby="rev-t">
+        <div class="ss-card-head chart-head">
+          <div>
+            <h2 class="ss-h4" id="rev-t">Revenue by channel</h2>
+            <div class="ss-metric" style="margin-top:6px"><span class="ss-metric__value">$48.2k</span><span class="ss-delta">+12.4%</span></div>
+          </div>
+          <ul class="ss-legend">
+            <li><span class="ss-swatch" style="--_c:var(--ss-c1)"></span>Online</li>
+            <li><span class="ss-swatch" style="--_c:var(--ss-c2)"></span>Wholesale</li>
+            <li><span class="ss-swatch" style="--_c:var(--ss-c3)"></span>Markets</li>
+          </ul>
+        </div>
+        <div class="ss-well">
+          <div class="ss-plot" style="--h:220px">
+            <div class="ss-plot__y" aria-hidden="true"><span>$4k</span><span>$3k</span><span>$2k</span><span>$1k</span><span>0</span></div>
+            <div class="ss-plot__area" role="img" aria-label="Daily revenue rose through the month; online grew fastest, from about $1.5k to $2.8k a day.">
+              <svg class="ss-chart" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="grid" d="M0 0H100M0 25H100M0 50H100M0 75H100M0 100H100"/>
+                <path class="area" d="M0 62L10 58L20 60L30 52L40 49L50 50L60 44L70 40L80 42L90 35L100 30V100H0Z"/>
+                <path class="line" d="M0 62L10 58L20 60L30 52L40 49L50 50L60 44L70 40L80 42L90 35L100 30"/>
+                <path class="line dash" style="--_c:var(--ss-c2)" d="M0 78L10 76L20 77L30 72L40 73L50 70L60 68L70 69L80 66L90 64L100 62"/>
+                <path class="line" style="--_c:var(--ss-c3)" d="M0 88L10 87L20 85L30 86L40 82L50 80L60 81L70 78L80 77L90 75L100 72"/>
+              </svg>
+              <span class="ss-plot__rule" style="left:80%" aria-hidden="true"></span>
+              <span class="ss-plot__dot" style="left:80%;top:42%" aria-hidden="true"></span>
+              <div class="ss-tooltip ss-tooltip--data" style="position:absolute;left:80%;top:42%;transform:translate(-50%,calc(-100% - 16px));white-space:nowrap" aria-hidden="true">
+                <div class="ss-micro">Dec 18</div>
+                <div class="ss-row" style="--gap:7px;margin-top:4px"><span class="ss-swatch" style="--_c:var(--ss-c1)"></span>Online <strong style="margin-left:auto">$2.3k</strong></div>
+              </div>
+            </div>
+            <div class="ss-axis ss-axis--spread" aria-hidden="true"><span>Nov 21</span><span>Nov 28</span><span>Dec 5</span><span>Dec 12</span><span>Dec 19</span></div>
+          </div>
+          <div class="ss-grid ss-grid--fit tiles">
+            <div class="ss-tile"><div class="ss-stat__label"><span class="ss-swatch" style="--_c:var(--ss-c1)"></span>Online</div><div class="ss-stat__value">$29.6k</div></div>
+            <div class="ss-tile"><div class="ss-stat__label"><span class="ss-swatch" style="--_c:var(--ss-c2)"></span>Wholesale</div><div class="ss-stat__value">$11.9k</div></div>
+            <div class="ss-tile"><div class="ss-stat__label"><span class="ss-swatch" style="--_c:var(--ss-c3)"></span>Markets</div><div class="ss-stat__value">$6.7k</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ss-card" aria-labelledby="goal-t">
+        <div class="ss-card-head">
+          <div><h2 class="ss-h4" id="goal-t">December goals</h2><p class="ss-desc" style="margin-top:2px">Resets in 10 days</p></div>
+          <span class="ss-tag ss-tag--sm ss-tag--outline">On track</span>
+        </div>
+        <div style="margin-top:22px">
+          <div class="goal">
+            <div class="goal-row"><span>Revenue</span><b>$48.2k <span class="ss-muted" style="font-weight:500">/ $60k</span></b></div>
+            <div class="ss-progress" role="progressbar" aria-label="Revenue goal" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><span style="--value:80%"></span></div>
+          </div>
+          <div class="goal">
+            <div class="goal-row"><span>New customers</span><b>312 <span class="ss-muted" style="font-weight:500">/ 400</span></b></div>
+            <div class="ss-progress" role="progressbar" aria-label="New customer goal" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"><span style="--value:78%"></span></div>
+          </div>
+          <div class="goal">
+            <div class="goal-row"><span>Return rate</span><b>4.1% <span class="ss-muted" style="font-weight:500">/ max 5%</span></b></div>
+            <div class="ss-progress ss-progress--warning" role="progressbar" aria-label="Return rate against limit" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><span style="--value:82%"></span></div>
+            <p class="ss-micro" style="margin-top:8px;color:var(--ss-warning-ink)">Close to the limit: check the sizing notes on Linen shirts.</p>
+          </div>
+        </div>
+        <hr class="ss-divider" style="margin:22px 0 18px">
+        <div class="goal-row"><span>Orders by channel</span><span class="ss-muted">1,284</span></div>
+        <div class="ss-meter" role="img" aria-label="Online 63%, wholesale 23%, markets 14%"><span style="--value:63%;--_c:var(--ss-c1)"></span><span style="--value:23%;--_c:var(--ss-c2)"></span><span style="--value:14%;--_c:var(--ss-c3)"></span></div>
+        <ul class="ss-legend" style="margin-top:12px"><li><span class="ss-swatch" style="--_c:var(--ss-c1)"></span>Online 63%</li><li><span class="ss-swatch" style="--_c:var(--ss-c2)"></span>Wholesale 23%</li><li><span class="ss-swatch" style="--_c:var(--ss-c3)"></span>Markets 14%</li></ul>
+        <button class="ss-btn ss-btn--block" style="margin-top:22px">View full report</button>
+      </section>
+    </div>
+
+    <section class="ss-card ss-card--flush" aria-labelledby="prod-t">
+      <div class="table-head">
+        <div class="ss-row" style="--gap:10px"><h2 class="ss-h4" id="prod-t">Top products</h2><span class="ss-tag ss-tag--sm">48</span></div>
+        <div class="ss-row" style="--gap:6px" id="filters">
+          <button class="ss-tag ss-tag--sm" aria-pressed="true">All</button>
+          <button class="ss-tag ss-tag--sm" aria-pressed="false">In stock</button>
+          <button class="ss-tag ss-tag--sm" aria-pressed="false">Low stock</button>
+        </div>
+      </div>
+      <div class="table-body ss-table-wrap">
+        <table class="ss-table ss-table--hover">
+          <thead><tr><th>Product</th><th>Status</th><th class="ss-num">Price</th><th class="ss-num">Sold</th><th class="ss-num">Revenue</th><th>Share</th><th><span class="ss-sr">Actions</span></th></tr></thead>
+          <tbody>
+            <tr><td><div class="prod"><span class="ss-icon-tile ss-icon-tile--sm"><svg class="ss-icon"><use href="#i-box"/></svg></span><span class="ss-cell-strong">Linen shirt, sand</span></div></td><td><span class="ss-tag ss-tag--sm ss-tag--success"><span class="ss-dot"></span>In stock</span></td><td class="ss-num">$68</td><td class="ss-num">214</td><td class="ss-num ss-cell-strong">$14,552</td><td><div class="share"><div class="ss-progress ss-progress--sm"><span style="--value:30%"></span></div><span class="ss-small ss-num">30%</span></div></td><td><button class="ss-btn ss-btn--quiet ss-btn--sm ss-btn--icon" aria-label="Actions for Linen shirt"><svg class="ss-icon"><use href="#i-dots"/></svg></button></td></tr>
+            <tr><td><div class="prod"><span class="ss-icon-tile ss-icon-tile--sm"><svg class="ss-icon"><use href="#i-box"/></svg></span><span class="ss-cell-strong">Stoneware mug set</span></div></td><td><span class="ss-tag ss-tag--sm ss-tag--warning"><span class="ss-dot"></span>Low stock</span></td><td class="ss-num">$42</td><td class="ss-num">188</td><td class="ss-num ss-cell-strong">$7,896</td><td><div class="share"><div class="ss-progress ss-progress--sm"><span style="--value:16%"></span></div><span class="ss-small ss-num">16%</span></div></td><td><button class="ss-btn ss-btn--quiet ss-btn--sm ss-btn--icon" aria-label="Actions for Stoneware mug set"><svg class="ss-icon"><use href="#i-dots"/></svg></button></td></tr>
+            <tr><td><div class="prod"><span class="ss-icon-tile ss-icon-tile--sm"><svg class="ss-icon"><use href="#i-box"/></svg></span><span class="ss-cell-strong">Wool throw, moss</span></div></td><td><span class="ss-tag ss-tag--sm ss-tag--success"><span class="ss-dot"></span>In stock</span></td><td class="ss-num">$120</td><td class="ss-num">61</td><td class="ss-num ss-cell-strong">$7,320</td><td><div class="share"><div class="ss-progress ss-progress--sm"><span style="--value:15%"></span></div><span class="ss-small ss-num">15%</span></div></td><td><button class="ss-btn ss-btn--quiet ss-btn--sm ss-btn--icon" aria-label="Actions for Wool throw"><svg class="ss-icon"><use href="#i-dots"/></svg></button></td></tr>
+            <tr><td><div class="prod"><span class="ss-icon-tile ss-icon-tile--sm"><svg class="ss-icon"><use href="#i-box"/></svg></span><span class="ss-cell-strong">Oak serving board</span></div></td><td><span class="ss-tag ss-tag--sm ss-tag--danger"><span class="ss-dot"></span>Sold out</span></td><td class="ss-num">$54</td><td class="ss-num">97</td><td class="ss-num ss-cell-strong">$5,238</td><td><div class="share"><div class="ss-progress ss-progress--sm"><span style="--value:11%"></span></div><span class="ss-small ss-num">11%</span></div></td><td><button class="ss-btn ss-btn--quiet ss-btn--sm ss-btn--icon" aria-label="Actions for Oak serving board"><svg class="ss-icon"><use href="#i-dots"/></svg></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ss-grid ss-grid--fit three">
+      <section class="ss-card ss-card--flush" aria-labelledby="ord-t">
+        <div class="ss-card-head card-pad-head"><h2 class="ss-h4" id="ord-t">Recent orders</h2><a class="ss-link ss-link--plain ss-small" href="#">View all</a></div>
+        <ul class="ss-list ss-list--inset" style="padding-bottom:6px">
+          <li><span class="ss-avatar ss-avatar--sm" style="--_bg:var(--ss-tint-success);--_c:var(--ss-success-ink)">TR</span><div class="ss-list__main"><div class="ss-list__title">Tomás Reyes</div><div class="ss-list__meta">#4821 · 3 items · 2 min ago</div></div><span class="ss-small ss-num" style="color:var(--ss-ink);font-weight:600">$186</span></li>
+          <li><span class="ss-avatar ss-avatar--sm" style="--_bg:var(--ss-tint-warning);--_c:var(--ss-warning-ink)">ML</span><div class="ss-list__main"><div class="ss-list__title">Mei Lin</div><div class="ss-list__meta">#4820 · 1 item · 18 min ago</div></div><span class="ss-small ss-num" style="color:var(--ss-ink);font-weight:600">$68</span></li>
+          <li><span class="ss-avatar ss-avatar--sm" style="--_bg:var(--ss-tint-info);--_c:var(--ss-info-ink)">JP</span><div class="ss-list__main"><div class="ss-list__title">Jonah Pratt</div><div class="ss-list__meta">#4819 · wholesale · 1 h ago</div></div><span class="ss-small ss-num" style="color:var(--ss-ink);font-weight:600">$1,240</span></li>
+          <li><span class="ss-avatar ss-avatar--sm">ID</span><div class="ss-list__main"><div class="ss-list__title">Ines Duarte</div><div class="ss-list__meta">#4818 · payment failed</div></div><button class="ss-btn ss-btn--sm">Retry</button></li>
+        </ul>
+      </section>
+
+      <section class="ss-card" aria-labelledby="wk-t">
+        <div class="ss-card-head"><div><h2 class="ss-h4" id="wk-t">Orders by weekday</h2><p class="ss-desc" style="margin-top:2px">Fridays are busiest</p></div></div>
+        <div class="ss-well" style="margin-top:16px">
+          <div class="ss-bars" style="--h:150px" role="img" aria-label="Orders by weekday: Friday highest at 248, Sunday lowest at 110.">
+            <span style="--v:52%"></span><span style="--v:64%"></span><span style="--v:58%"></span><span style="--v:72%"></span><span class="is-on" style="--v:92%"></span><span style="--v:66%"></span><span style="--v:40%"></span>
+          </div>
+          <div class="ss-axis" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        </div>
+      </section>
+
+      <section class="ss-card" aria-labelledby="low-t">
+        <h2 class="ss-h4" id="low-t">Shipping issues</h2>
+        <div class="ss-well" style="margin-top:16px;padding:0">
+          <div class="ss-empty">
+            <span class="ss-icon-tile ss-icon-tile--lg"><svg class="ss-icon"><use href="#i-truck"/></svg></span>
+            <h3 class="ss-h4">No shipping issues</h3>
+            <p class="ss-desc">Delayed or returned parcels appear here, with the carrier's note.</p>
+            <div class="ss-row"><button class="ss-btn ss-btn--sm">Set up alerts</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</div>
+
+<script>
+{
+  const html = document.documentElement;
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => html.classList.toggle('dark')));
+  document.querySelectorAll('.ss-seg').forEach((seg) => seg.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b === t)));
+  }));
+  const filters = document.getElementById('filters');
+  filters.addEventListener('click', (e) => {
+    const t = e.target.closest('button'); if (!t) return;
+    filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+  });
+  const navBtn = document.getElementById('navBtn');
+  const side = document.getElementById('sidebar');
+  const setNav = (open) => { side.classList.toggle('is-open', open); navBtn.setAttribute('aria-expanded', String(open)); };
+  navBtn.addEventListener('click', () => setNav(!side.classList.contains('is-open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && side.classList.contains('is-open')) { setNav(false); navBtn.focus(); } });
+  document.addEventListener('click', (e) => { if (side.classList.contains('is-open') && !side.contains(e.target) && !navBtn.contains(e.target)) setNav(false); });
+}
+</script>
+</body>
+</html>

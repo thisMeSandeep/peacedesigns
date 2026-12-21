@@ -1,0 +1,146 @@
+[
+  {
+    "id": "design-discovery",
+    "name": "Design discovery",
+    "category": "Exploration",
+    "description": "Explore several directions for the same screen, then refine your favourite.",
+    "about": [
+      "For when you know it when you see it. Your agent renders a few real alternatives of the same screen side by side, learns from what you pick and what you reject, and refines the favourite one detail at a time.",
+      "Mix the spacing of one option with the menu of another, then leave with a direction described precisely enough to build again. Explore freely, or within a style from the collection such as Quiet UI. With your permission, it can keep a design profile for the project so the next screen starts from your taste."
+    ],
+    "builds": [
+      "Side-by-side rendered options for one screen",
+      "Mix-and-match refinement of a chosen option",
+      "A written summary of the chosen direction",
+      "An optional project design profile"
+    ],
+    "stack": ["Any design system", "Offline HTML previews"],
+    "example": "seeds",
+    "prompt": "Show me three directions for a seed shop homepage and help me refine my favourite.",
+    "shots": [
+      { "label": "Directions", "caption": "Three directions for a seed shop homepage" },
+      { "label": "Layouts", "caption": "Four layouts of the same projects page" },
+      { "label": "Refine", "caption": "Refining the favourite one detail at a time" }
+    ]
+  },
+  {
+    "id": "quiet-ui",
+    "name": "Quiet UI",
+    "category": "Interface style",
+    "description": "Build calm interfaces with subtle surfaces, clear hierarchy, and colour where it counts.",
+    "about": [
+      "A quiet frame for vivid content. Backgrounds, cards, buttons and navigation stay neutral, nearly flat and generously spaced. Colour is saved for what carries meaning: a chart line, a status, a delta, one standout moment per page.",
+      "Depth comes from small tone steps and hairline borders instead of shadows, and type does the work of hierarchy with one family at two weights. The skill covers the components and how they combine into landing pages, dashboards, settings and docs. This website is built with it."
+    ],
+    "builds": [
+      "Frame cards, pill buttons and tinted badges",
+      "Stat tiles, chart cards and tables",
+      "Sidebars, menus, forms and dialogs",
+      "Landing, dashboard, settings and docs pages"
+    ],
+    "stack": ["CSS", "Tailwind v3/v4", "shadcn/ui"],
+    "example": "dashboard",
+    "prompt": "Use Quiet UI to build an operations dashboard with a sidebar, KPI cards, and a trend chart.",
+    "shots": [
+      { "label": "Dashboard", "caption": "An operations dashboard" },
+      { "label": "Landing", "caption": "A product landing page" },
+      { "label": "Components", "caption": "The component reference sheet" }
+    ]
+  },
+  {
+    "id": "soft-skeuomorphic-ui",
+    "name": "Soft skeuomorphic UI",
+    "category": "Interface style",
+    "description": "Give controls a tactile finish with raised surfaces, inset fields, and soft light.",
+    "about": [
+      "A restrained, physical look. The layout stays flat and minimal, while every control behaves like a slightly raised object under one light source above the screen: subtle gradients, a 1px inner highlight, hairline borders and short soft shadows.",
+      "It isn't neumorphism. Every element has a clear edge and sits on the page. The skill extends the same light to wells, stat tiles, charts, tables and sidebars, and explains how to compose them into whole pages."
+    ],
+    "builds": [
+      "Raised pill buttons and glossy primaries",
+      "Nav pills, chips, switches and inset fields",
+      "Cards, menus and floating toolbars",
+      "Landing, dashboard, settings and docs pages"
+    ],
+    "stack": ["CSS", "Tailwind v3/v4", "shadcn/ui"],
+    "example": "dashboard",
+    "prompt": "Build a store dashboard with tactile pill buttons, inset fields, and raised panels.",
+    "shots": [
+      { "label": "Dashboard", "caption": "A store dashboard" },
+      { "label": "Landing", "caption": "A team planner landing page" },
+      { "label": "Components", "caption": "The component reference sheet" }
+    ]
+  },
+  {
+    "id": "editorial-docs",
+    "name": "Editorial docs",
+    "category": "Documentation",
+    "description": "Shape guides and tutorials into readable chapters with book-like typography.",
+    "about": [
+      "Make documentation read like a well-typeset handbook. Chapter breaks stand out first, readers can find their place in the margins, and several paragraphs flow without crossing a box.",
+      "Worked examples get a distinct boundary, then the explanation resumes on the same baseline and leading edge. The skill keeps your existing layout, fonts and colours, and applies a consistent typographic hierarchy and reading rhythm on top."
+    ],
+    "builds": [
+      "Readable long-form prose with fine rules",
+      "Chapter indexes and article navigation",
+      "Code examples, diagrams and callouts",
+      "Tutorials, lessons and knowledge bases"
+    ],
+    "stack": ["CSS", "Tailwind v3/v4", "Markdown/MDX"],
+    "example": "guide",
+    "prompt": "Give our handbook chapter navigation and the comfortable reading rhythm of a printed guide.",
+    "shots": [
+      { "label": "Guide", "caption": "A field guide chapter" },
+      { "label": "Lesson", "caption": "A lesson with a worked example" },
+      { "label": "Components", "caption": "The component guide" }
+    ]
+  },
+  {
+    "id": "product-visuals",
+    "name": "Product visuals",
+    "category": "Illustration",
+    "description": "Explain how a feature works with original illustrations and interactive scenes.",
+    "about": [
+      "Give visitors something specific to recognise. Instead of a generic chat bubble or a stock icon, your agent draws a miniature of the real thing: the draft, the comment, the warmer sky that results from it.",
+      "Build heroes, feature cards, onboarding and empty states as original code, from layered maps and exploded views to static spot illustrations. Interactive previews let people assemble the scene themselves."
+    ],
+    "builds": [
+      "Miniature UI scenes for feature cards",
+      "Layered and exploded-view illustrations",
+      "Interactive, replayable previews",
+      "Empty states and onboarding art"
+    ],
+    "stack": ["SVG", "HTML", "CSS", "Optional JavaScript"],
+    "example": "layers",
+    "prompt": "Illustrate how a hiking app combines terrain, trails, and a chosen route.",
+    "shots": [
+      { "label": "Layers", "caption": "A layered trail map hero" },
+      { "label": "Empty state", "caption": "An empty state illustration" },
+      { "label": "Scenes", "caption": "A review flow, from draft to sign-off" }
+    ]
+  },
+  {
+    "id": "micro-interactions",
+    "name": "Micro-interactions",
+    "category": "Motion",
+    "description": "Make progress, state changes, and feedback feel clear through purposeful motion.",
+    "about": [
+      "Your agent makes the interaction decisions while it builds, even when the brief never mentions motion. A file picker gets a clear response when a file lands. A copy button confirms it copied. A list keeps a moved item identifiable as its neighbours close the gap.",
+      "It also knows when to stay still: no generic lifts on every surface, no cascading entrances, no animated counts on live data. Every effect respects reduced-motion settings and works with any stack or theme."
+    ],
+    "builds": [
+      "Press, hover and focus feedback",
+      "Pending, success and error states",
+      "Transitions that show where things went",
+      "Replayable feature previews"
+    ],
+    "stack": ["Any stack", "Any theme"],
+    "example": "studio",
+    "prompt": "Use micro-interactions to make an audio editor’s playback and save states easy to follow.",
+    "shots": [
+      { "label": "Editor", "caption": "An audio editor with replayable previews" },
+      { "label": "Settings", "caption": "Episode settings with clear feedback" },
+      { "label": "Patterns", "caption": "The interaction reference sheet" }
+    ]
+  }
+]

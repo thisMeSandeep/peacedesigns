@@ -1,0 +1,82 @@
+import type { CSSProperties } from "react";
+import { useState } from "react";
+import { Link } from "react-router";
+import { AnimatePresence, motion } from "motion/react";
+import { installCommand, shotUrl, skillPath, type Skill } from "../catalog";
+import { Command } from "./Command";
+import { ArrowRight, Check } from "./Icons";
+import { ShotTabs } from "./ShotTabs";
+
+/**
+ * A skill in the collection, laid out like the sketch: name, install command
+ * and a described box with the demo button on one side, the example frames
+ * on the other.
+ */
+export function SkillCard({ skill, number, flip }: { skill: Skill; number: number; flip: boolean }) {
+  const [shot, setShot] = useState(0);
+  const panelId = `${skill.id}-shot`;
+  const titleId = `${skill.id}-title`;
+
+  return (
+    <article aria-labelledby={titleId} className="q-frame grid gap-1.5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div className={"flex min-w-0 flex-col gap-5 p-4 sm:p-6 " + (flip ? "md:order-2" : "")}>
+        <div className="flex items-center gap-2">
+          <span className="q-badge">{skill.category}</span>
+          <span className="q-micro tabular-nums">{String(number).padStart(2, "0")} / 06</span>
+        </div>
+        <h3 id={titleId} className="q-h2">
+          <Link to={skillPath(skill)} className="text-inherit no-underline hover:underline decoration-q-line-2 underline-offset-4">
+            {skill.name}
+          </Link>
+        </h3>
+        <Command command={installCommand({ skill: skill.id })} />
+        <div className="flex flex-1 flex-col gap-4 rounded-q-md border border-q-line p-4">
+          <p className="q-body">{skill.description}</p>
+          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            {skill.builds.slice(0, 3).map((b) => (
+              <li key={b} className="q-desc flex items-start gap-2">
+                <Check className="q-icon mt-0.5 size-3.5 text-q-text-3" />
+                {b}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div className="q-row" style={{ "--gap": "4px" } as CSSProperties}>
+              {skill.stack.map((s) => (
+                <span key={s} className="q-badge q-badge--outline">
+                  {s}
+                </span>
+              ))}
+            </div>
+            <Link to={skillPath(skill)} className="q-btn q-btn--primary">
+              View demo <ArrowRight className="q-icon q-nudge" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="q-frame__stage min-h-[280px] place-items-stretch p-0">
+        <div className="absolute left-4 top-4 z-10">
+          <ShotTabs skill={skill} index={shot} onChange={setShot} panelId={panelId} />
+        </div>
+        {/* The frame sits on the stage like a window and runs off its far corner. */}
+        <div id={panelId} role="tabpanel" aria-label={skill.shots[shot].caption} className="absolute inset-0 left-4 top-16 sm:left-8">
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={shot}
+              src={shotUrl(skill, shot)}
+              alt={skill.shots[shot].caption}
+              loading="lazy"
+              draggable={false}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
+              className="absolute inset-0 h-full w-full rounded-tl-[10px] border-l border-t border-q-line bg-q-surface object-cover object-left-top"
+            />
+          </AnimatePresence>
+        </div>
+      </div>
+    </article>
+  );
+}

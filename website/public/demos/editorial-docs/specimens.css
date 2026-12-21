@@ -1,0 +1,36 @@
+/* Page composition for the examples only. */
+.ed-bar { padding: .5rem clamp(1rem, 4vw, 3rem); }
+.sheet {
+  max-width: 66rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: var(--ed-break);
+  padding: var(--ed-subsection) var(--ed-block) var(--ed-break);
+}
+.sheet > .ed-nav {
+  position: sticky;
+  inset-block-start: var(--ed-block);
+  align-self: start;
+  max-block-size: calc(100dvh - 3rem);
+  overflow: auto;
+  padding: var(--ed-xs);
+}
+.sheet .ed-prose { max-width: var(--ed-width); }
+.sheet .ed-prose > .ed-trail { margin-block: -.65rem 1rem; }
+.sheet .ed-trail + .ed-meta { margin-top: 0; }
+.single { padding: var(--ed-subsection) var(--ed-gap) var(--ed-break); }
+.single .ed-measure { max-inline-size: var(--ed-width); }
+.ed-prose > .ed-tools { margin-top: var(--ed-block); }
+.ed-prose > .ed-index { margin-top: var(--ed-block); }
+.ed-example [data-copy] { min-inline-size: 5.5rem; }
+@media (max-width: 58rem) {
+  .sheet { display: block; padding-inline: var(--ed-gap); }
+  .sheet .ed-prose { margin-inline: auto; }
+  .sheet > .ed-nav { position: static; max-block-size: none; max-width: var(--ed-width); margin: var(--ed-subsection) auto 0; }
+}
+@media (max-width: 36rem) {
+  .ed-bar .ed-action span { display: none; }
+  .ed-bar .ed-tools { gap: 0; }
+  .sheet, .single { padding-block-start: var(--ed-block); }
+}
