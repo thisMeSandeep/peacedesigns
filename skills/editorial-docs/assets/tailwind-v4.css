@@ -1,0 +1,33 @@
+/* Import after Tailwind. Keep editorial-docs.css next to this file. */
+@import "./editorial-docs.css" layer(components);
+
+@theme inline {
+  --color-ed-paper: var(--ed-paper);
+  --color-ed-aside: var(--ed-aside);
+  --color-ed-fill: var(--ed-fill);
+  --color-ed-line: var(--ed-line);
+  --color-ed-ink: var(--ed-ink);
+  --color-ed-text: var(--ed-text);
+  --color-ed-muted: var(--ed-muted);
+  --color-ed-accent: var(--ed-accent);
+  --color-ed-on-accent: var(--ed-on-accent);
+  --color-ed-warn: var(--ed-warn);
+  --color-ed-source: var(--ed-source);
+  --color-ed-bar: var(--ed-bar);
+  --color-ed-result: var(--ed-result);
+  --color-ed-seam: var(--ed-seam);
+  --color-ed-code: var(--ed-code);
+  --color-ed-comment: var(--ed-comment);
+  --color-ed-literal: var(--ed-literal);
+  --color-ed-keyword: var(--ed-keyword);
+  --font-ed-body: var(--ed-body);
+  --font-ed-title: var(--ed-title);
+  --font-ed-mono: var(--ed-mono);
+  --radius-ed: var(--ed-radius);
+  --radius-ed-inline: var(--ed-inline);
+  --container-ed-reading: var(--ed-width);
+  --container-ed-lead: var(--ed-lead-width);
+  --spacing-ed-gap: var(--ed-gap);
+  --spacing-ed-block: var(--ed-block);
+  --spacing-ed-section: var(--ed-section);
+}

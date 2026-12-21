@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filtering field notes · Leaf Ledger</title>
+  <link rel="stylesheet" href="../editorial-docs.css">
+  <link rel="stylesheet" href="../specimens.css">
+  <script defer src="../specimens.js"></script>
+</head>
+<body class="ed-root">
+  <header class="ed-bar">
+    <a class="ed-name" href="../demo.html">
+      <svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 16 8M6 17C2 6 13 5 21 3c-2 9-2 18-15 14ZM11 13v-3m1 2h4"/></svg>
+      Leaf Ledger
+    </a>
+    <div class="ed-tools">
+      <button hidden type="button" class="ed-action" data-style-button aria-label="Print style" title="Switch type and palette">
+        <svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18 7 5l5 13M4 14h6m11 4v-5c0-3-6-3-6-1m6 2c-9-1-7 7 0 3"/></svg>
+        <span>Print style</span>
+      </button>
+      <button hidden type="button" class="ed-action" data-theme-button aria-label="Dark mode" title="Toggle dark mode">
+        <svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
+        <span>Dark mode</span>
+      </button>
+    </div>
+  </header>
+  <main class="sheet">
+    <article class="ed-prose">
+      <nav class="ed-trail" aria-label="Breadcrumb">
+        <a href="../demo.html">Notebook</a>
+        <svg aria-hidden="true" class="ed-icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        <span aria-current="page">JavaScript</span>
+      </nav>
+      <p class="ed-meta"><span>Lesson 02</span><span>Arrays</span></p>
+      <h1 id="intro">Filtering field notes</h1>
+      <p class="ed-lead">You recorded the edges of three leaves on a walk. How many had teeth? Use a filter to count them while keeping the original list intact.</p>
+      <aside class="ed-pull">
+        <p class="ed-meta">What you’ll practise</p>
+        <ul><li>Write a condition that tests one observation.</li><li>Count the observations that pass the test.</li></ul>
+      </aside>
+      <p>Each observation is a string. To check a single entry, compare it with the word <code>"toothed"</code>. The expression <code>edge === "toothed"</code> gives you a yes or no answer.</p>
+
+      <h2 id="filter"><a href="#filter">Test each observation</a></h2>
+      <p>The <code>filter</code> method calls your function once for each entry in this list. When the function returns <code>true</code>, that entry goes into a new list.</p>
+      <figure class="ed-example">
+        <figcaption>
+          <span>Count the toothed leaves</span>
+          <button type="button" class="ed-action" data-copy hidden>
+            <svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg>
+            <span aria-live="polite">Copy</span>
+          </button>
+        </figcaption>
+        <pre tabindex="0" aria-label="JavaScript example"><code><span class="ed-keyword">const</span> edges = [<span class="ed-literal">"smooth"</span>, <span class="ed-literal">"toothed"</span>, <span class="ed-literal">"toothed"</span>];
+<span class="ed-keyword">const</span> matches = edges.filter(edge =&gt; edge === <span class="ed-literal">"toothed"</span>);
+console.log(matches.length);</code></pre>
+        <div class="ed-output"><span>Output</span><pre>2</pre></div>
+      </figure>
+      <p>Both matching entries stay in the result, even though they have the same value. Each entry represents a separate leaf.</p>
+      <h2 id="empty"><a href="#empty">When nothing matches</a></h2>
+      <p>Try a term that nobody used. Run this line with the same <code>edges</code> array.</p>
+      <pre tabindex="0" aria-label="Filter for lobed leaves"><code>console.log(edges.filter(edge =&gt; edge === <span class="ed-literal">"lobed"</span>));</code></pre>
+      <p>The result is an empty array, <code>[]</code>. It still has a length, so the same counting code works.</p>
+
+      <h2 id="practice"><a href="#practice">Try a different count</a></h2>
+      <p>Change the example to count smooth edges. Then print the length of the original array. Predict both numbers before running the code.</p>
+      <details><summary>Hint</summary><p>Change the string on the right of <code>===</code>. Leave the three observations alone.</p></details>
+      <details><summary>Check your answer</summary><p>One observation matches <code>"smooth"</code>. The original array still contains all three entries.</p></details>
+      <nav class="ed-pager" aria-label="Related reading">
+        <a rel="prev" href="guide.html"><span class="ed-meta">← Guide</span><span>Keeping a specimen journal</span></a>
+        <a rel="next" href="../demo.html#pages"><span class="ed-meta">Index →</span><span>Browse examples</span></a>
+      </nav>
+    </article>
+    <nav class="ed-nav" aria-label="On this page">
+      <p class="ed-meta">On this page</p>
+      <a href="#intro">Filtering field notes</a>
+      <a href="#filter">Test each observation</a>
+      <a href="#empty">When nothing matches</a>
+      <a href="#practice">Try a different count</a>
+    </nav>
+  </main>
+</body>
+</html>

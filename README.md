@@ -10,6 +10,7 @@ Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [m
 |---|---|---|
 | [**soft-skeuomorphic-ui**](skills/soft-skeuomorphic-ui) | Tactile, lit-from-above components: raised pill buttons, glossy primaries, nav pills, chips, cards, menus, floating toolbars, switches and inset fields, plus wells, stat tiles, charts, tables and sidebars. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
 | [**quiet-ui**](skills/quiet-ui) | Minimal, clean, sleek components with a quiet frame and colourful content: tone-stepped surfaces, frame cards, tinted badges, stat tiles, chart cards, tables, menus, forms. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
+| [**editorial-docs**](skills/editorial-docs) | Book-like documentation, tutorials and text-heavy sites with readable prose, fine rules, chapter navigation, diagrams and worked examples. Adapts to your fonts, colours and page structure. | CSS, Tailwind v3/v4, Markdown/MDX |
 
 Open a skill's `assets/demo.html` in a browser to see every component it covers. Each skill also ships full example pages, built only from its components, in `assets/examples/`.
 
@@ -52,6 +53,8 @@ Just ask for what you want. The agent loads the skill when the request matches:
 > Restyle our shadcn Button, Tabs and Switch so they look pressable and lit from above.
 
 > Build an analytics dashboard with a sidebar, KPI cards, a chart and a table. Keep it minimal and clean, with colour only in the data.
+
+> Give our documentation the feel of a printed handbook. Keep the existing navigation, typeface and brand colours.
 
 ## Contributing
 
