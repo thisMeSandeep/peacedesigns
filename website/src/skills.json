@@ -141,7 +141,7 @@
     "builds": [
       "Press, hover and focus feedback",
       "Pending, success and error states",
-      "Transitions that show where things went",
+      "Transitions for tabs, toasts, counters and loading content",
       "Replayable feature previews"
     ],
     "stack": ["Any stack", "Any theme"],

@@ -8,6 +8,7 @@ These are examples of reasoning from an action to a response. Borrow a relations
 |---|---|---|---|
 | Add password visibility | Did I reveal it? | Switch the action label between Show and Hide. Preserve the caret and current value. | The text itself, especially during typing |
 | Build a billing interval picker | Which price am I seeing? | Update the selection, amount and period together. Glide one marker between the options. | Price digits, currency and surrounding layout |
+| Add a quantity stepper | Did it go up, and by how much? | Move only the digits that changed, in the direction of the press. Update the total instantly. | The total, the buttons and the row |
 | Let people bookmark a result | Will I find it later? | Fill the ribbon on selection and expose the pressed state. Restore it and offer retry if persistence fails. | Other results and the list's scroll position |
 | Add filters to search | Did that filter apply? | Mark the chosen option immediately. Update the result count when the latest query resolves. | Rows common to both results |
 | Create a collapsible outline | Which section opened? | Point the disclosure indicator down and expose expanded state. Restore focus to the trigger if closing would hide focus. | Neighbouring text and the reader's anchor |
