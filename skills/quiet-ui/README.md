@@ -7,7 +7,7 @@ Teaches an AI coding agent to build minimal, clean, sleek UI components, and the
 
 Most design skills describe a landing page. This one starts from the building blocks: buttons, fields, badges, cards, stat tiles, charts, tables, menus and dialogs. It then shows how to compose them into landing pages, dashboards, settings, docs, auth and pricing pages. Works in plain CSS and in Tailwind v3/v4, including shadcn/ui, with light, dark and a warm paper tone.
 
-Open `assets/demo.html` to see every component, with theme and tone switches. `assets/examples/landing.html` and `assets/examples/dashboard.html` are complete pages built only from the components.
+Open `assets/demo.html` to see every component, with theme and tone switches. `assets/examples/landing.html` and `assets/examples/dashboard.html` are complete pages built only from the components. `assets/examples/showcase.html` is a small finance screen with one vivid chart.
 
 ## What's inside
 
@@ -24,6 +24,7 @@ quiet-ui/
     ├── tailwind-v3-plugin.js     Tailwind v3 plugin with the same names
     ├── demo.html                 reference sheet of every component
     └── examples/
+        ├── showcase.html         a small finance screen, one vivid chart
         ├── landing.html          a full marketing page
         └── dashboard.html        a full app dashboard
 ```

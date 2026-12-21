@@ -4,7 +4,7 @@ Teaches an AI coding agent to build tactile, lit-from-above UI components, and t
 
 It starts from components and then shows how to compose them: nesting depth (page → card → well → tile), a depth and colour budget per screen, spacing, and skeletons for landing pages, dashboards, settings, docs, auth and pricing. Works in plain CSS and in Tailwind v3/v4, including shadcn/ui, in light and dark.
 
-Open `assets/demo.html` in a browser to see every component in light and dark mode. `assets/examples/landing.html` and `assets/examples/dashboard.html` are complete pages built only from the components.
+Open `assets/demo.html` in a browser to see every component in light and dark mode. `assets/examples/landing.html` and `assets/examples/dashboard.html` are complete pages built only from the components. `assets/examples/showcase.html` is a playable drum machine that adds a knob and a step pad from the same tokens.
 
 ## What's inside
 
@@ -21,6 +21,7 @@ soft-skeuomorphic-ui/
     ├── tailwind-v3-plugin.js   Tailwind v3 plugin with the same names
     ├── demo.html               reference sheet of every component
     └── examples/
+        ├── showcase.html       a playable drum machine
         ├── landing.html        a full marketing page
         └── dashboard.html      a full app dashboard
 ```

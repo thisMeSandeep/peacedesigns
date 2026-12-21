@@ -8,6 +8,7 @@ Use your own fonts, colours, content and navigation. The skill includes plain CS
 
 Open [assets/demo.html](assets/demo.html) locally in a browser. Use **Print style** to swap the font pairing and palette. **Dark mode** works with either treatment. The examples work offline.
 
+- [Why leaves change colour](assets/examples/showcase.html) shows a two-page spread with an annotated plate. Point at a note to find it on the leaf.
 - [Filtering field notes](assets/examples/lesson.html) shows a technical lesson with section navigation, code, output and hints.
 - [Keeping a specimen journal](assets/examples/guide.html) shows a single-column prose guide with a different visual identity.
 

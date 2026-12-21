@@ -8,6 +8,8 @@ If you know what you like when you see it, start with a picture. Tell your codin
 
 Open the [Quiet UI dashboard](assets/demo.html). Choose **C · Grouped cards**, then **Roomy A**. Compare the original with your version. Try changing the menu, undo your changes or go straight to **Review my choice**.
 
+For the quickest look, open the [gig poster](assets/examples/showcase.html): one event in three directions, ready to pick.
+
 For a project without a fixed visual style, try the [seed shop](assets/examples/seeds.html). Compare three takes on the same flower. Pick one, then borrow the lettering or colours from another.
 
 The examples run locally. Clicks stay in the page. Tell your agent “C with A’s spacing” or paste the editable notes into your chat. **None of these** prepares a request for another round. Your agent creates the new options with your content. The examples themselves only combine the designs in each file.

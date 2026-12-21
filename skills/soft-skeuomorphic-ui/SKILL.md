@@ -21,6 +21,7 @@ Everything you need is in this folder:
 | `references/tailwind.md` | v4 preset, v3 plugin, class recipes, shadcn `cva` variants | When the project uses Tailwind |
 | `assets/tailwind-v4.css`, `assets/tailwind-v3-plugin.js` | Drop-in Tailwind presets | Tailwind projects |
 | `assets/demo.html` | Working reference sheet of every component | To see the target, or to copy a whole pattern |
+| `assets/examples/showcase.html` | A drum machine with knobs and step pads built from the tokens | When you need a control the kit doesn't have |
 | `assets/examples/landing.html`, `assets/examples/dashboard.html` | Two complete pages built only from the components | Before building a page of that kind |
 
 ## Components first

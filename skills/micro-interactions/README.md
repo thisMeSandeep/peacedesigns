@@ -10,6 +10,7 @@ A useful response might keep the surrounding rows easy to follow, offer Undo nea
 
 Open [the offline demo](assets/demo.html) in a browser. Hover over either waveform, tab to its button or tap Replay. Each sample shows what its feature does, then resets. Switch from Mono to Stereo below it. That selection persists while you work. Turn on **Reduce motion** to compare the same outcomes instantly.
 
+- [Photo upload](assets/examples/showcase.html) follows one file from drop to upload to confirmation. The upload is simulated.
 - [Voice editor](assets/examples/studio.html) demonstrates trimming and levelling inside two illustrations. These are visual previews with no sound.
 - [Episode settings](assets/examples/settings.html) shows a choice, a toggle, clipboard feedback and a disclosure. It handles clipboard access being unavailable.
 

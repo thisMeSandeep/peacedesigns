@@ -27,6 +27,7 @@ What it **isn't**:
 | `references/tailwind.md` | v4 preset, v3 plugin, class recipes, shadcn mapping, chart-library settings | When the project uses Tailwind or shadcn/ui |
 | `assets/tailwind-v4.css`, `assets/tailwind-v3-plugin.js` | Drop-in Tailwind presets | Tailwind projects |
 | `assets/demo.html` | Reference sheet of every component, with theme and tone switches | To see the target, or to copy a pattern |
+| `assets/examples/showcase.html` | A small finance screen: neutral frame, one vivid chart | To see how much colour one loud moment can carry |
 | `assets/examples/landing.html`, `assets/examples/dashboard.html` | Whole pages composed only from the components | To see how pieces combine at page scale |
 
 ## Components first

@@ -8,6 +8,7 @@ Turn a feature description into a picture that shows what the product does. Ask 
 
 Open the [poster demo](assets/demo.html) and switch between **Basic icons** and **Illustrations**. Open the folder, warm the sky and replay the approval stamp. Select **Dark mode** below the examples to see the same artwork on a darker page.
 
+- [Labelled trail map](assets/examples/showcase.html) fills the page with the same map and names each layer.
 - [Trail map](assets/examples/layers.html) shows how a route, trails and terrain fit together. Choose **Join layers** to assemble the map.
 - [Saved places](assets/examples/empty.html) shows how little detail a small empty state needs. It works without JavaScript.
 
