@@ -1,6 +1,6 @@
 # peacedesigns
 
-Free, open design skills for AI coding agents. The style skills teach agents how to build components and pages in a consistent visual language. Micro-interactions works with any of them or with your own design system.
+Free, open design skills for AI coding agents. The style skills teach agents how to build components and pages in a consistent visual language. Use **Product visuals** to explain features through original illustrations and **Micro-interactions** to guide feedback and motion. Both work with the collection’s styles or your own design system.
 
 Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [many more agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) through the open [Agent Skills](https://agentskills.io) format. MIT licensed, free forever.
 
@@ -12,6 +12,7 @@ Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [m
 | [**quiet-ui**](skills/quiet-ui) | Minimal, clean, sleek components with a quiet frame and colourful content: tone-stepped surfaces, frame cards, tinted badges, stat tiles, chart cards, tables, menus, forms. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
 | [**editorial-docs**](skills/editorial-docs) | Book-like documentation, tutorials and text-heavy sites with readable prose, fine rules, chapter navigation, diagrams and worked examples. Adapts to your fonts, colours and page structure. | CSS, Tailwind v3/v4, Markdown/MDX |
 | [**micro-interactions**](skills/micro-interactions) | Chooses where to add feedback, transitions and replayable feature previews during ordinary UI work, even when you don't ask for animation. | Any stack or theme |
+| [**product-visuals**](skills/product-visuals) | Original illustrations that show how a product works, from miniature review scenes and layered maps to static empty states. Includes an interactive comparison of icons and illustrations. | SVG, HTML, CSS, optional JavaScript |
 
 Open a skill’s `assets/demo.html` in a browser to try its components and interactions offline. Each skill also includes example pages in `assets/examples/`.
 
@@ -56,6 +57,8 @@ Just ask for what you want. The agent loads the skill when the request matches:
 > Build an analytics dashboard with a sidebar, KPI cards, a chart and a table. Keep it minimal and clean, with colour only in the data.
 
 > Give our documentation the feel of a printed handbook. Keep the existing navigation, typeface and brand colours.
+
+> Illustrate how a hiking app combines terrain, trails and a chosen route. Let visitors assemble the map.
 
 > Build an upload queue with retries and a way to reorder files.
 
