@@ -1,0 +1,429 @@
+/* Neutral comparison surface. Values use the Quiet UI palette so the example runs standalone. */
+:root {
+  --dd-page: #fff;
+  --dd-card: #fff;
+  --dd-stage: #f7f7f8;
+  --dd-fill: #f2f2f4;
+  --dd-hover: #e9e9ec;
+  --dd-ink: #18181b;
+  --dd-body: #3f3f46;
+  --dd-muted: #616169;
+  --dd-line: rgba(18, 18, 24, 0.12);
+  --dd-focus: #2563eb;
+  --dd-inverse: #fff;
+  --dd-blue: #3b82f6;
+  --dd-purple: #8b5cf6;
+  --dd-teal: #14b8a6;
+  --dd-pink: #ec4899;
+  --dd-card-radius: 20px;
+  --dd-gap: 16px;
+  --dd-target: 44px;
+  color-scheme: light;
+}
+[data-theme="dark"],
+.dark {
+  --dd-page: #0a0a0b;
+  --dd-card: #121214;
+  --dd-stage: #0e0e10;
+  --dd-fill: #1e1e22;
+  --dd-hover: #29292e;
+  --dd-ink: #f4f4f5;
+  --dd-body: #d4d4d8;
+  --dd-muted: #a1a1aa;
+  --dd-line: rgba(255, 255, 255, 0.15);
+  --dd-inverse: #0a0a0b;
+  --dd-focus: #93b4fb;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--dd-page);
+  color: var(--dd-ink);
+  font:
+    400 15px/1.45 "Inter",
+    "Geist",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  letter-spacing: -0.018em;
+}
+#discovery {
+  width: min(1170px, 92%);
+  margin: auto;
+}
+button,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  background: none;
+  color: inherit;
+}
+button,
+a {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: var(--dd-target);
+  min-height: var(--dd-target);
+  cursor: pointer;
+  font-weight: 500;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+  color: var(--dd-muted);
+}
+button:focus-visible,
+a:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--dd-focus);
+  outline-offset: 3px;
+}
+button[hidden] {
+  display: none;
+}
+.dd-head,
+.dd-foot,
+.dd-brand,
+.dd-actions,
+.dd-next,
+.dd-options,
+.dd-caption {
+  display: flex;
+  align-items: center;
+}
+.dd-head,
+.dd-foot {
+  justify-content: space-between;
+}
+.dd-head {
+  border-bottom: 1px solid var(--dd-line);
+  padding: 13px 0;
+}
+.dd-brand {
+  gap: 9px;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.dd-brand span {
+  border-left: 1px solid var(--dd-line);
+  margin-left: 6px;
+  padding-left: 16px;
+  font-size: 15px;
+  color: var(--dd-muted);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.dd-actions,
+.dd-next,
+.dd-options,
+.dd-foot {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#theme,
+.dd-outline,
+.dd-choice {
+  border-radius: 30px;
+  border: 1px solid var(--dd-line);
+  background: var(--dd-card);
+}
+#theme:hover,
+.dd-outline:enabled:hover,
+.dd-choice:hover {
+  background: var(--dd-fill);
+}
+.dd-intro {
+  margin: clamp(20px, 4vh, 40px) 0 24px;
+}
+.dd-intro h1 {
+  font-size: clamp(32px, 3.3vw, 46px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  margin: 0;
+  outline: none;
+}
+.dd-intro p {
+  font-size: 16px;
+  color: var(--dd-muted);
+  margin: 10px 0 0;
+  max-width: 68ch;
+}
+.dd-link {
+  margin-bottom: 10px;
+  color: var(--dd-muted);
+}
+.dd-foot a:hover,
+.dd-link:hover,
+#restart:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dd-gap);
+  align-items: stretch;
+}
+.dd-grid[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dd-card {
+  border-radius: var(--dd-card-radius);
+  padding: 6px;
+  border: 1px solid var(--dd-line);
+  position: relative;
+  background: var(--dd-card);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dd-picture {
+  container-type: inline-size;
+  display: grid;
+  background: var(--dd-stage);
+  border: 1px solid var(--dd-line);
+  border-radius: calc(var(--dd-card-radius) - 6px);
+  overflow: hidden;
+  flex: 1;
+  pointer-events: none;
+}
+.dd-pick,
+.dd-caption {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 8px 12px 2px;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 48px;
+  line-height: 1.35;
+  text-align: left;
+}
+.dd-pick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--dd-card-radius);
+}
+.dd-pick:hover::after {
+  box-shadow: 0 0 0 1.5px var(--dd-ink);
+}
+.dd-pick:focus-visible {
+  outline: none;
+}
+.dd-pick:focus-visible::after {
+  outline: 3px solid var(--dd-focus);
+  outline-offset: 2px;
+}
+.dd-letter {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--dd-fill);
+  font-size: 13px;
+}
+.dd-choose {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--dd-muted);
+}
+.dd-next {
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0;
+  color: var(--dd-muted);
+  font-size: 14px;
+}
+.dd-next button {
+  color: var(--dd-ink);
+}
+.dd-outline,
+.dd-primary,
+.dd-choice {
+  padding: 0 17px;
+}
+button.dd-primary,
+button.dd-choice[aria-pressed="true"] {
+  background: var(--dd-ink);
+  color: var(--dd-inverse);
+  border-radius: 30px;
+}
+.dd-primary:enabled:hover {
+  opacity: 0.88;
+}
+.dd-controls {
+  align-items: start;
+  justify-content: flex-start;
+  gap: 18px 32px;
+}
+.dd-options {
+  gap: 6px;
+}
+.dd-choice {
+  padding: 0 14px;
+}
+.dd-choice span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+fieldset {
+  padding: 0;
+  margin: 0;
+  border: none;
+  min-width: 0;
+}
+legend,
+.dd-share label {
+  font-weight: 500;
+  color: var(--dd-body);
+  margin-bottom: 8px;
+  display: block;
+  padding: 0;
+}
+#result {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.dd-final {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+.dd-share {
+  width: 100%;
+  max-width: 620px;
+}
+.dd-share p {
+  font-size: 14px;
+  color: var(--dd-muted);
+}
+textarea {
+  line-height: 1.5;
+  font-size: 16px;
+  padding: 15px;
+  border: 1px solid var(--dd-line);
+  width: 100%;
+  border-radius: 14px;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+.dd-foot {
+  font-size: 13px;
+  padding: 16px 0 28px;
+  border-top: 1px solid var(--dd-line);
+  color: var(--dd-muted);
+  margin-top: 32px;
+}
+.dd-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+@media (max-width: 960px) {
+  .dd-grid[data-count="3"] {
+    grid-template-columns: 1fr;
+  }
+  .dd-final {
+    grid-template-columns: 1fr;
+  }
+  .dd-share {
+    max-width: none;
+  }
+}
+@media (max-width: 760px) {
+  .dd-grid {
+    grid-template-columns: 1fr;
+  }
+  .dd-brand span {
+    display: none;
+  }
+  .dd-intro {
+    margin: 22px 0;
+  }
+  .dd-controls {
+    gap: 14px;
+  }
+  .dd-choice {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+  .dd-head {
+    padding: 10px 0;
+  }
+  .dd-next:not(.dd-controls) {
+    text-align: center;
+  }
+  .dd-foot {
+    gap: 4px;
+  }
+}
+@media (max-width: 375px) {
+  .dd-brand {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .dd-brand svg {
+    width: 23px;
+  }
+  .dd-pick,
+  .dd-caption {
+    padding-inline: 5px;
+  }
+  .dd-choice {
+    padding: 0 9px;
+  }
+  .dd-choose {
+    font-size: 0;
+    gap: 0;
+  }
+}
+.dd-compare.dd-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 740px;
+}
+.dd-single .dd-card:first-child {
+  display: none;
+}
+@media (max-width: 760px) {
+  .dd-compare .dd-card:last-child {
+    order: -1;
+  }
+}
+@media (min-width: 761px) and (max-height: 900px) {
+  .dd-intro {
+    margin: 18px 0;
+  }
+  .dd-intro h1 {
+    font-size: 36px;
+  }
+  .dd-intro p {
+    margin-top: 6px;
+  }
+  .dd-head {
+    padding: 7px 0;
+  }
+  .dd-next {
+    margin: 16px 0;
+  }
+}

@@ -1,6 +1,6 @@
 # peacedesigns
 
-Free, open design skills for AI coding agents. The style skills teach agents how to build components and pages in a consistent visual language. Use **Product visuals** to explain features through original illustrations and **Micro-interactions** to guide feedback and motion. Both work with the collection’s styles or your own design system.
+Free, open design skills for AI coding agents. Start with **Design discovery** when you want to see options before choosing a direction. The style skills teach agents how to build components and pages in a consistent visual language. Use **Product visuals** to explain features through original illustrations and **Micro-interactions** to guide feedback and motion. Both work with the collection’s styles or your own design system.
 
 Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [many more agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) through the open [Agent Skills](https://agentskills.io) format. MIT licensed, free forever.
 
@@ -13,6 +13,7 @@ Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [m
 | [**editorial-docs**](skills/editorial-docs) | Book-like documentation, tutorials and text-heavy sites with readable prose, fine rules, chapter navigation, diagrams and worked examples. Adapts to your fonts, colours and page structure. | CSS, Tailwind v3/v4, Markdown/MDX |
 | [**micro-interactions**](skills/micro-interactions) | Chooses where to add feedback, transitions and replayable feature previews during ordinary UI work, even when you don't ask for animation. | Any stack or theme |
 | [**product-visuals**](skills/product-visuals) | Original illustrations that show how a product works, from miniature review scenes and layered maps to static empty states. Includes an interactive comparison of icons and illustrations. | SVG, HTML, CSS, optional JavaScript |
+| [**design-discovery**](skills/design-discovery) | Compare rendered options for the same screen, mix favourite details and optionally keep a project design profile. Explore freely or within a chosen style such as Quiet UI. | Any design system, offline HTML previews |
 
 Open a skill’s `assets/demo.html` in a browser to try its components and interactions offline. Each skill also includes example pages in `assets/examples/`.
 
@@ -49,6 +50,8 @@ Copy a folder from `skills/` into your agent's skills directory: `~/.claude/skil
 ## Using a skill
 
 Just ask for what you want. The agent loads the skill when the request matches:
+
+> I can’t describe the dashboard I want. Show me a few versions using Quiet UI so I can pick one.
 
 > Build a pricing card with a monthly/yearly toggle in the soft, tactile pill-button style.
 
