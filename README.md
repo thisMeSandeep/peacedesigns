@@ -9,8 +9,9 @@ Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [m
 | Skill | What it builds | Stack |
 |---|---|---|
 | [**soft-skeuomorphic-ui**](skills/soft-skeuomorphic-ui) | Tactile, lit-from-above components: raised pill buttons, glossy primaries, nav pills, chips, cards, menus, floating toolbars, switches and inset fields | CSS, Tailwind v3/v4, shadcn/ui |
+| [**quiet-ui**](skills/quiet-ui) | Minimal, clean, sleek components with a quiet frame and colourful content: tone-stepped surfaces, frame cards, tinted badges, stat tiles, chart cards, tables, menus, forms. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
 
-Open a skill's `assets/demo.html` in a browser to see every component it covers.
+Open a skill's `assets/demo.html` in a browser to see every component it covers. Skills that also teach page composition ship full example pages in `assets/examples/`.
 
 ## Install
 
@@ -49,6 +50,8 @@ Just ask for what you want. The agent loads the skill when the request matches:
 > Build a pricing card with a monthly/yearly toggle in the soft, tactile pill-button style.
 
 > Restyle our shadcn Button, Tabs and Switch so they look pressable and lit from above.
+
+> Build an analytics dashboard with a sidebar, KPI cards, a chart and a table. Keep it minimal and clean, with colour only in the data.
 
 ## Contributing
 
