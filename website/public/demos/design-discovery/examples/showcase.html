@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>One poster, three directions · Design discovery</title>
+    <link rel="stylesheet" href="../design-discovery.css" />
+    <style>
+      /* Same event, same facts, same size. Only the organising idea changes. */
+      body { min-height: 100svh; display: grid; place-items: center; padding: 22px; background: radial-gradient(90% 90% at 30% 0, #f6f1ff, #d8c8fb); }
+      main { width: min(744px, 100%); }
+      .ask { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 16px; min-height: 44px; gap: 16px; }
+      h1 { margin: 0; font-size: 27px; font-weight: 550; letter-spacing: -.045em; }
+      #use { padding: 0 18px; border-radius: 30px; background: var(--dd-ink); color: var(--dd-inverse); white-space: nowrap; }
+      .set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: end; }
+      .take { display: block; min-width: 0; width: 100%; text-align: left; border-radius: 16px; transition: transform .3s cubic-bezier(.2, .75, .25, 1); }
+      .poster { display: block; position: relative; overflow: hidden; aspect-ratio: 3 / 4.25; border-radius: 12px; container-type: inline-size; box-shadow: 0 1px 2px #2e106522, 0 14px 26px -10px #2e106555; }
+      .poster svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .label { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 15px; }
+      .label b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; font-size: 13px; font-weight: 600; }
+      .take[aria-pressed="true"] { transform: translateY(-6px); }
+      .take[aria-pressed="true"] .poster { outline: 3px solid var(--dd-ink); outline-offset: 4px; }
+      .take[aria-pressed="true"] .label b { background: var(--dd-ink); color: #fff; }
+      .take:hover:not([aria-pressed="true"]) { transform: translateY(-2px); }
+      .p { position: absolute; line-height: 1; }
+      .fact { font: 550 6.2cqw/1.35 "Inter", system-ui, sans-serif; letter-spacing: -.01em; }
+      @media (prefers-reduced-motion: reduce) { .take { transition: none; } }
+      @media (max-width: 600px) { body { padding: 16px; } h1 { font-size: 22px; }  .set { overflow-x: auto; grid-template-columns: repeat(3, 70%); margin: 0 -16px; padding: 12px 16px; } }
+      @media (min-width: 1000px) and (min-height: 600px) { main { zoom: 1.25; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="ask"><h1>Which feels closest?</h1><button id="use">Go with B</button></div>
+      <div class="set" role="group" aria-label="Poster directions">
+        <button class="take" aria-pressed="false" data-id="A">
+          <span class="poster" style="background: #f4ead7; color: #17304b">
+            <svg viewBox="0 0 300 425" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="150" cy="214" r="76" fill="#e8553a" />
+              <path d="M0 214H300V425H0Z" fill="#17304b" />
+              <g stroke="#e8553a" stroke-width="9" stroke-linecap="round"><path d="M74 232H226M92 254H208M110 276H190M130 298H170" /></g>
+            </svg>
+            <span class="p" style="left: 8%; right: 8%; top: 5%; text-align: center; font: italic 400 17cqw/.95 Georgia, serif; letter-spacing: -.04em">Night Swim</span>
+            <span class="p fact" style="left: 0; right: 0; bottom: 6%; text-align: center; color: #f4ead7">Songs by the water<br />Sat 14 Aug, 9pm<br />Tarn Lido</span>
+          </span>
+          <span class="label"><b>A</b>Quiet horizon</span>
+        </button>
+        <button class="take" aria-pressed="true" data-id="B">
+          <span class="poster" style="background: #2340ff; color: #fff">
+            <svg viewBox="0 0 300 425" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="#ff8ad1" stroke-width="22"><path d="M-20 232Q30 196 80 232T180 232T280 232T380 232" /><path d="M-20 276Q30 240 80 276T180 276T280 276T380 276" stroke="#ffe14a" /><path d="M-20 320Q30 284 80 320T180 320T280 320T380 320" /></g>
+            </svg>
+            <span class="p" style="left: 6%; top: 5%; font: 850 33cqw/.8 'Inter', 'Arial Black', system-ui, sans-serif; letter-spacing: -.085em">Night<br />Swim</span>
+            <span class="p fact" style="left: 7%; right: 7%; bottom: 5%; font-weight: 700">Songs by the water<br />Sat 14 Aug, 9pm, Tarn Lido</span>
+          </span>
+          <span class="label"><b>B</b>Loud water</span>
+        </button>
+        <button class="take" aria-pressed="false" data-id="C">
+          <span class="poster" style="background: #0d2b26; color: #d9f7c5">
+            <svg viewBox="0 0 300 425" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="#7fe0a7" stroke-width="2.5"><circle cx="196" cy="182" r="22" /><circle cx="196" cy="182" r="48" opacity=".85" /><circle cx="196" cy="182" r="78" opacity=".7" /><circle cx="196" cy="182" r="112" opacity=".52" /><circle cx="196" cy="182" r="150" opacity=".36" /><circle cx="196" cy="182" r="192" opacity=".22" /></g>
+              <circle cx="196" cy="182" r="9" fill="#ffcf5c" />
+              <path d="M20 338H280" stroke="#d9f7c5" stroke-width="1.5" />
+            </svg>
+            <span class="p" style="left: 7%; bottom: 23%; font: 500 15cqw/.98 'Inter', system-ui, sans-serif; letter-spacing: -.055em">Night<br />Swim</span>
+            <span class="p fact" style="left: 7%; bottom: 6%; font-weight: 450">Songs by<br />the water</span>
+            <span class="p fact" style="right: 7%; bottom: 6%; font-weight: 450; text-align: right">Sat 14 Aug, 9pm<br />Tarn Lido</span>
+          </span>
+          <span class="label"><b>C</b>One ripple</span>
+        </button>
+      </div>
+    </main>
+    <script>
+      const takes = [...document.querySelectorAll(".take")], use = document.querySelector("#use"), title = document.querySelector("h1");
+      for (const take of takes) take.onclick = () => {
+        takes.forEach((t) => t.setAttribute("aria-pressed", t === take));
+        use.textContent = "Go with " + take.dataset.id;
+        title.textContent = "Which feels closest?";
+      };
+      use.onclick = () => (title.textContent = use.textContent.slice(-1) + " it is. Next, the details.");
+    </script>
+  </body>
+</html>

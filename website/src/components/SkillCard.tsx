@@ -5,12 +5,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { installCommand, shotUrl, skillPath, type Skill } from "../catalog";
 import { Command } from "./Command";
 import { ArrowRight, Check } from "./Icons";
+import { LiveShot } from "./LiveShot";
 import { ShotTabs } from "./ShotTabs";
 
 /**
  * A skill in the collection, laid out like the sketch: name, install command
  * and a described box with the demo button on one side, the example frames
- * on the other.
+ * on the other. Each frame carries the skill's own colour.
  */
 export function SkillCard({ skill, number, flip }: { skill: Skill; number: number; flip: boolean }) {
   const [shot, setShot] = useState(0);
@@ -18,13 +19,16 @@ export function SkillCard({ skill, number, flip }: { skill: Skill; number: numbe
   const titleId = `${skill.id}-title`;
 
   return (
-    <article aria-labelledby={titleId} className="q-frame grid gap-1.5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <div className={"flex min-w-0 flex-col gap-5 p-4 sm:p-6 " + (flip ? "md:order-2" : "")}>
+    <article aria-labelledby={titleId} className={
+        "grid gap-5 md:gap-12 " +
+        (flip ? "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]")
+      }>
+      <div className={"flex min-w-0 flex-col gap-5 " + (flip ? "md:order-2" : "")}>
         <div className="flex items-center gap-2">
           <span className="q-badge">{skill.category}</span>
           <span className="q-micro tabular-nums">{String(number).padStart(2, "0")} / 06</span>
         </div>
-        <h3 id={titleId} className="q-h2">
+        <h3 id={titleId} className="q-h2 text-[28px] leading-[1.1] tracking-[-0.03em] md:text-[40px]">
           <Link to={skillPath(skill)} className="text-inherit no-underline hover:underline decoration-q-line-2 underline-offset-4">
             {skill.name}
           </Link>
@@ -55,12 +59,14 @@ export function SkillCard({ skill, number, flip }: { skill: Skill; number: numbe
         </div>
       </div>
 
-      <div className="q-frame__stage min-h-[280px] place-items-stretch p-0">
-        <div className="absolute left-4 top-4 z-10">
-          <ShotTabs skill={skill} index={shot} onChange={setShot} panelId={panelId} />
-        </div>
-        {/* The frame sits on the stage like a window and runs off its far corner. */}
-        <div id={panelId} role="tabpanel" aria-label={skill.shots[shot].caption} className="absolute inset-0 left-4 top-16 sm:left-8">
+      <div className="flex min-w-0 flex-col gap-3 md:self-center">
+        <div
+          id={panelId}
+          role="tabpanel"
+          aria-label={skill.shots[shot].caption}
+          className="relative aspect-[16/10] overflow-hidden rounded-q-lg"
+          style={{ background: skill.tone[1] }}
+        >
           <AnimatePresence initial={false}>
             <motion.img
               key={shot}
@@ -72,10 +78,12 @@ export function SkillCard({ skill, number, flip }: { skill: Skill; number: numbe
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-              className="absolute inset-0 h-full w-full rounded-tl-[10px] border-l border-t border-q-line bg-q-surface object-cover object-left-top"
+              className="absolute inset-0 size-full object-cover"
             />
           </AnimatePresence>
+          {skill.live && shot === 0 && <LiveShot skill={skill} />}
         </div>
+        <ShotTabs skill={skill} index={shot} onChange={setShot} panelId={panelId} />
       </div>
     </article>
   );

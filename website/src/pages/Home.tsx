@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { skills } from "../catalog";
+import { AgentStrip } from "../components/AgentStrip";
 import { useInstall } from "../components/InstallDialog";
 import { Logo } from "../components/Logo";
 import { RingCarousel } from "../components/RingCarousel";
@@ -40,12 +41,15 @@ export function Home() {
           <div className="relative mt-12 text-left sm:mt-14">
             <RingCarousel />
           </div>
+          <div className="relative mt-10 sm:mt-16">
+            <AgentStrip />
+          </div>
         </div>
       </section>
 
       <section id="skills" className="q-section">
         <div className="q-container">
-          <div className="q-head q-head--split">
+          <div className="q-head q-head--split mb-16! md:mb-24!">
             <div className="flex flex-col items-start gap-3.5">
               <span className="q-eyebrow">The collection</span>
               <h2 className="q-h1">Six skills, one calm way to build</h2>
@@ -55,7 +59,7 @@ export function Home() {
               discovery, illustration or motion on top. Works with Claude Code, Cursor, Codex and more.
             </p>
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-16 md:gap-24">
             {skills.map((s, i) => (
               <SkillCard key={s.id} skill={s} number={i + 1} flip={i % 2 === 1} />
             ))}

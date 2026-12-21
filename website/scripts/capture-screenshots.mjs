@@ -1,7 +1,7 @@
 // Renders the three gallery frames for every skill from its live demos.
 // Run after a skill's examples change:  npm run screenshots
 import { chromium } from "playwright";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
@@ -9,27 +9,31 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const demos = path.join(root, "public/demos");
 const out = path.join(root, "public/shots");
 
-// [skill, page, selector to click first (optional)] — keep in step with `shots` in src/catalog.ts
+// [skill, page, width (default 1080)] in the order of `shots` in src/skills.json.
+// Showcases fill the frame with their own colour. Every other page is shown as a
+// window on that colour, cropped to its top so the details stay readable.
 const frames = [
+  ["design-discovery", "examples/showcase.html"],
   ["design-discovery", "examples/seeds.html"],
   ["design-discovery", "demo.html"],
-  ["design-discovery", "demo.html", "[data-pick]"],
-  ["quiet-ui", "examples/dashboard.html"],
+  ["quiet-ui", "examples/showcase.html"],
   ["quiet-ui", "examples/landing.html"],
-  ["quiet-ui", "demo.html"],
-  ["soft-skeuomorphic-ui", "examples/dashboard.html"],
+  ["quiet-ui", "examples/dashboard.html"],
+  ["soft-skeuomorphic-ui", "examples/showcase.html"],
   ["soft-skeuomorphic-ui", "examples/landing.html"],
   ["soft-skeuomorphic-ui", "demo.html"],
-  ["editorial-docs", "examples/guide.html"],
+  ["editorial-docs", "examples/showcase.html"],
   ["editorial-docs", "examples/lesson.html"],
-  ["editorial-docs", "demo.html"],
-  ["product-visuals", "examples/layers.html"],
-  ["product-visuals", "examples/empty.html"],
+  ["editorial-docs", "examples/guide.html"],
+  ["product-visuals", "examples/showcase.html"],
   ["product-visuals", "demo.html"],
+  ["product-visuals", "examples/empty.html", 640],
+  ["micro-interactions", "examples/showcase.html"],
   ["micro-interactions", "examples/studio.html"],
   ["micro-interactions", "examples/settings.html"],
-  ["micro-interactions", "demo.html"],
 ];
+const skills = JSON.parse(await readFile(path.join(root, "src/skills.json"), "utf8"));
+const tones = Object.fromEntries(skills.map((s) => [s.id, s.tone]));
 
 await mkdir(out, { recursive: true });
 // Use the bundled browser, or any Chromium given in CHROMIUM_PATH
@@ -37,20 +41,28 @@ await mkdir(out, { recursive: true });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
 });
-const page = await browser.newPage({
-  viewport: { width: 1440, height: 900 },
-  reducedMotion: "reduce",
-});
-const count = {};
-for (const [skill, file, click] of frames) {
-  count[skill] = (count[skill] || 0) + 1;
-  await page.goto(pathToFileURL(path.join(demos, skill, file)).href, {
-    waitUntil: "networkidle",
-  });
-  if (click) await page.click(click);
-  await page.waitForTimeout(400);
-  const dest = path.join(out, `${skill}-${count[skill]}.jpg`);
-  await page.screenshot({ path: dest, type: "jpeg", quality: 82 });
-  console.log("✓", path.relative(root, dest));
-}
+// One tab per skill, all at once.
+await Promise.all(skills.map(({ id }) => capture(id)));
 await browser.close();
+
+async function capture(skill) {
+  const page = await browser.newPage({ deviceScaleFactor: 2, reducedMotion: "reduce" });
+  const own = frames.filter(([id]) => id === skill);
+  for (const [i, [, file, width = 1080]] of own.entries()) {
+    const showcase = file.endsWith("showcase.html");
+    await page.setViewportSize(showcase ? { width: 800, height: 500 } : { width, height: Math.round(width * 0.64) });
+    await page.goto(pathToFileURL(path.join(demos, skill, file)).href, { waitUntil: "load" });
+    await page.waitForTimeout(400);
+    if (!showcase) {
+      const shot = (await page.screenshot({ type: "png" })).toString("base64");
+      const [light, deep] = tones[skill];
+      await page.setViewportSize({ width: 800, height: 500 });
+      await page.setContent(`<body style="margin:0;height:500px;overflow:hidden;background:radial-gradient(90% 90% at 30% 0,${light},${deep})">
+        <img src="data:image/png;base64,${shot}" style="display:block;width:724px;margin:38px auto 0;border-radius:14px;box-shadow:0 0 0 1px #0000000f,0 24px 50px -16px #0005">`);
+      await page.waitForFunction(() => document.images[0].complete);
+    }
+    const dest = path.join(out, `${skill}-${i + 1}.jpg`);
+    await page.screenshot({ path: dest, type: "jpeg", quality: 82 });
+    console.log("✓", path.relative(root, dest));
+  }
+}

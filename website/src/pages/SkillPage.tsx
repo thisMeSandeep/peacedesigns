@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { demoUrl, installCommand, repo, skillPath, skills } from "../catalog";
+import { demoUrl, installCommand, loopUrl, repo, skillPath, skills } from "../catalog";
 import { Command } from "../components/Command";
 import { CopyButton } from "../components/CopyButton";
 import { Coverflow } from "../components/Coverflow";
@@ -112,7 +112,7 @@ export function SkillPage() {
           <div className="q-frame">
             <iframe
               title={`${skill.name} live example`}
-              src={demo}
+              src={loopUrl(skill)}
               loading="lazy"
               className="block h-[min(720px,80vh)] w-full rounded-[14px] border border-q-line bg-q-surface"
             />

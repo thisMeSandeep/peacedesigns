@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Why leaves change colour · Leaf Ledger</title>
+    <link rel="stylesheet" href="../editorial-docs.css" />
+    <style>
+      /* A two-page spread: prose on the left, one annotated plate on the right. */
+      :root { --ed-paper: #fffdf7; --ed-accent: #a63f1f; --ed-line: #e3ddcf; --ed-ink: #22201b; --ed-text: #4b473f; --ed-muted: #6b655a; }
+      body { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: radial-gradient(90% 90% at 30% 0, #f1f8dd, #cfe3a4) !important; }
+      .spread { width: min(744px, 100%); display: grid; grid-template-columns: 1fr 1fr; background: var(--ed-paper); border: 1px solid #c3d49a; border-radius: 6px; }
+      .page { padding: 24px 32px 14px; display: flex; flex-direction: column; }
+      .page + .page { border-inline-start: 1px solid var(--ed-line); }
+      .page h1 { font-size: 34px; line-height: 1.12; letter-spacing: -.025em; margin-top: 10px !important; }
+      .page p { font-size: 15px; line-height: 1.58; }
+      .page .ed-lead { font: 400 17px/1.5 var(--ed-title); color: var(--ed-ink); }
+      .folio { display: flex; justify-content: space-between; margin-top: auto; padding-top: 16px; font-size: 12px; color: var(--ed-muted); }
+      sup { font: 600 11px/1 var(--ed-body); color: var(--ed-accent); }
+      .plate { position: relative; }
+      .plate svg { display: block; width: 100%; height: auto; }
+      .notes { list-style: none; margin: 6px 0 0; padding: 0; }
+      .notes li { display: grid; grid-template-columns: 18px 1fr; padding: 7px 0; border-top: 1px solid var(--ed-line); font-size: 13px; line-height: 1.45; }
+      .notes b { font-size: 12px; line-height: 19px; color: var(--ed-accent); }
+      .mark { transition: opacity .15s; }
+      .spread:has([data-n="1"]:hover) .mark:not(.m1), .spread:has([data-n="2"]:hover) .mark:not(.m2), .spread:has([data-n="3"]:hover) .mark:not(.m3) { opacity: .2; }
+      .mark text { font: 600 12px var(--ed-body); fill: var(--ed-accent); }
+      @media (max-width: 640px) { body { padding: 14px; } .spread { grid-template-columns: 1fr; } .page { padding: 24px 22px; } .page + .page { border: 0; border-top: 1px solid var(--ed-line); } .page:first-child .folio { display: none; } }
+      @media (min-width: 1000px) and (min-height: 600px) { .spread { zoom: 1.25; } }
+    </style>
+  </head>
+  <body class="ed-root">
+    <main class="spread">
+      <article class="page ed-prose">
+        <p class="ed-meta"><span>Field guide</span><span>Autumn</span></p>
+        <h1>Why leaves change colour</h1>
+        <p class="ed-lead">The gold was there all summer. You couldn’t see it for the green.</p>
+        <p>As the days shorten, a tree stops replacing its chlorophyll. The green breaks down, and yellow pigments that sat beneath it begin to show.<sup>1</sup></p>
+        <p>Reds are different. Many trees make them fresh in autumn, most strongly after bright days and cool nights.<sup>2</sup></p>
+        <div class="folio"><span>42</span><span>Leaf Ledger</span></div>
+      </article>
+      <section class="page" aria-label="Annotated leaf">
+        <div class="plate">
+          <svg viewBox="0 0 310 232" role="img" aria-label="A beech leaf, green along its veins, turning gold and then red towards the edge">
+            <defs>
+              <radialGradient id="turn" cx=".5" cy=".5" r=".56" gradientTransform="matrix(1 0 0 1 0 0)">
+                <stop stop-color="#8aa648" /><stop offset=".36" stop-color="#c9b545" /><stop offset=".66" stop-color="#eda73a" /><stop offset="1" stop-color="#cf4a22" />
+              </radialGradient>
+              <path id="blade" d="M52 176C44 116 84 54 150 34C196 20 240 24 268 14C262 44 262 86 236 126C198 184 112 208 52 176Z" />
+              <clipPath id="in"><use href="#blade" /></clipPath>
+            </defs>
+            <use href="#blade" fill="url(#turn)" />
+            <g clip-path="url(#in)" fill="none" stroke-linecap="round">
+              <g stroke="#6f8f3a" stroke-width="7" opacity=".45"><path d="M52 176Q160 118 268 14M92 154Q90 108 104 72M126 134Q128 82 150 38M160 110Q168 66 196 28M194 82Q206 48 236 20M104 148Q150 164 190 164M138 126Q186 142 226 132M172 101Q212 110 248 98M204 73Q236 76 262 62" /></g>
+              <g stroke="#fff3c4" stroke-width="1.6"><path d="M52 176Q160 118 268 14" stroke-width="2.6" /><path d="M92 154Q90 108 104 72M126 134Q128 82 150 38M160 110Q168 66 196 28M194 82Q206 48 236 20M104 148Q150 164 190 164M138 126Q186 142 226 132M172 101Q212 110 248 98M204 73Q236 76 262 62" /></g>
+            </g>
+            <use href="#blade" fill="none" stroke="#7c3214" stroke-width="1.5" />
+            <path d="M52 176Q36 186 22 206" fill="none" stroke="#7c3214" stroke-width="4" stroke-linecap="round" />
+            <g fill="none" stroke="#a63f1f" stroke-width="1.2">
+              <g class="mark m1"><path d="M97 104L58 44" /><circle cx="97" cy="104" r="3.5" fill="#fffdf7" /><text x="50" y="39" stroke="none">1</text></g>
+              <g class="mark m2"><path d="M232 118L278 152" /><circle cx="232" cy="118" r="3.5" fill="#fffdf7" /><text x="283" y="160" stroke="none">2</text></g>
+              <g class="mark m3"><path d="M50 179L96 214" /><circle cx="50" cy="179" r="3.5" fill="#fffdf7" /><text x="102" y="222" stroke="none">3</text></g>
+            </g>
+          </svg>
+        </div>
+        <ol class="notes">
+          <li data-n="1"><b>1</b><span>Green often lingers beside the veins.</span></li>
+          <li data-n="2"><b>2</b><span>Red gathers where the light is strongest.</span></li>
+          <li data-n="3"><b>3</b><span>A thin layer seals here, and the leaf lets go.</span></li>
+        </ol>
+        <div class="folio"><span>Plate 7. Beech, late October</span><span>43</span></div>
+      </section>
+    </main>
+  </body>
+</html>

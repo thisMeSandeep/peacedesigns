@@ -46,7 +46,7 @@ export function Footer() {
 
         {/* The wordmark plate from the sketch: a sunken box holding the name. */}
         <div
-          className="mt-14 overflow-hidden rounded-q-2xl border border-q-line bg-q-sunken px-6 py-[clamp(28px,4.5vw,64px)] select-none"
+          className="logo-turn mt-14 overflow-hidden rounded-q-2xl border border-q-line bg-q-sunken px-6 py-[clamp(28px,4.5vw,64px)] select-none"
           aria-hidden="true"
         >
           <div className="flex items-center justify-center gap-[0.18em] whitespace-nowrap text-[length:clamp(36px,8.4vw,128px)] leading-none font-semibold tracking-[-0.05em] text-q-text">

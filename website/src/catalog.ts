@@ -16,14 +16,20 @@ export const shotUrl = (skill: Skill, index: number) =>
 export const demoUrl = (skill: Skill) =>
   asset(`demos/${skill.id}/examples/${skill.example}.html`);
 
+/** The same demo playing by itself, for the two skills whose subject is motion. */
+export const loopUrl = (skill: Skill) => demoUrl(skill) + (skill.live ? "?loop" : "");
+
 export const skillPath = (skill: Skill) => `/skills/${skill.id}/`;
 
-export const agents = [
-  { id: "claude-code", name: "Claude Code" },
+/** Each id matches public/icons/<id>.svg. `scale` evens out marks drawn with extra margin. */
+export type Agent = { id: string; name: string; color?: string; scale?: number };
+
+export const agents: Agent[] = [
+  { id: "claude-code", name: "Claude Code", color: "#D97757" },
   { id: "cursor", name: "Cursor" },
   { id: "codex", name: "Codex" },
   { id: "opencode", name: "OpenCode" },
-  { id: "windsurf", name: "Windsurf" },
+  { id: "windsurf", name: "Windsurf", scale: 1.3 },
 ];
 
 export function installCommand(opts: {

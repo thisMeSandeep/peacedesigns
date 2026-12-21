@@ -8,11 +8,31 @@
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+/* Hide the page scrollbar; scrolling itself still works. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body { margin: 0; -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 :focus-visible { outline: 2px solid var(--q-accent); outline-offset: 2px; }
 
+/* Tailwind's reset gives every <code> the system mono; commands use ours. */
+.q-command > code { font-family: inherit; }
+
 /* The hero ring: a 3D stage. Cards sit on a cylinder around the camera axis. */
-.ring-stage { perspective: 1700px; perspective-origin: 50% 40%; touch-action: pan-y; }
+.ring-stage {
+  perspective: 1700px;
+  perspective-origin: 50% 40%;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
 .ring-card { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* The flower makes a half turn when its brand link or the footer wordmark is
+   hovered, and unwinds on leave. Skipped entirely under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo { transition: rotate 700ms var(--q-ease-out); }
+  .q-brand:focus-visible .logo { rotate: 180deg; }
+  @media (hover: hover) {
+    .q-brand:hover .logo, .logo-turn:hover .logo { rotate: 180deg; }
+  }
+}

@@ -15,13 +15,15 @@
       "An optional project design profile"
     ],
     "stack": ["Any design system", "Offline HTML previews"],
-    "example": "seeds",
+    "example": "showcase",
     "prompt": "Show me three directions for a seed shop homepage and help me refine my favourite.",
     "shots": [
-      { "label": "Directions", "caption": "Three directions for a seed shop homepage" },
-      { "label": "Layouts", "caption": "Four layouts of the same projects page" },
-      { "label": "Refine", "caption": "Refining the favourite one detail at a time" }
-    ]
+      { "label": "Posters", "caption": "One gig poster taken in three directions" },
+      { "label": "Homepage", "caption": "Three directions for a seed shop homepage" },
+      { "label": "Layouts", "caption": "Four layouts of the same projects page" }
+    ],
+    "tone": ["#f6f1ff", "#d8c8fb"],
+    "live": false
   },
   {
     "id": "quiet-ui",
@@ -39,13 +41,15 @@
       "Landing, dashboard, settings and docs pages"
     ],
     "stack": ["CSS", "Tailwind v3/v4", "shadcn/ui"],
-    "example": "dashboard",
+    "example": "showcase",
     "prompt": "Use Quiet UI to build an operations dashboard with a sidebar, KPI cards, and a trend chart.",
     "shots": [
-      { "label": "Dashboard", "caption": "An operations dashboard" },
+      { "label": "Finance", "caption": "A balance overview with one vivid chart" },
       { "label": "Landing", "caption": "A product landing page" },
-      { "label": "Components", "caption": "The component reference sheet" }
-    ]
+      { "label": "Dashboard", "caption": "An operations dashboard" }
+    ],
+    "tone": ["#eef4ff", "#c9dcfd"],
+    "live": false
   },
   {
     "id": "soft-skeuomorphic-ui",
@@ -63,13 +67,15 @@
       "Landing, dashboard, settings and docs pages"
     ],
     "stack": ["CSS", "Tailwind v3/v4", "shadcn/ui"],
-    "example": "dashboard",
+    "example": "showcase",
     "prompt": "Build a store dashboard with tactile pill buttons, inset fields, and raised panels.",
     "shots": [
-      { "label": "Dashboard", "caption": "A store dashboard" },
+      { "label": "Drum machine", "caption": "A drum machine with knobs, pads and a tempo slider" },
       { "label": "Landing", "caption": "A team planner landing page" },
       { "label": "Components", "caption": "The component reference sheet" }
-    ]
+    ],
+    "tone": ["#fff3dc", "#f9d9a6"],
+    "live": false
   },
   {
     "id": "editorial-docs",
@@ -87,13 +93,15 @@
       "Tutorials, lessons and knowledge bases"
     ],
     "stack": ["CSS", "Tailwind v3/v4", "Markdown/MDX"],
-    "example": "guide",
+    "example": "showcase",
     "prompt": "Give our handbook chapter navigation and the comfortable reading rhythm of a printed guide.",
     "shots": [
-      { "label": "Guide", "caption": "A field guide chapter" },
+      { "label": "Field guide", "caption": "A field guide spread with an annotated leaf" },
       { "label": "Lesson", "caption": "A lesson with a worked example" },
-      { "label": "Components", "caption": "The component guide" }
-    ]
+      { "label": "Chapter", "caption": "A single-column chapter" }
+    ],
+    "tone": ["#f1f8dd", "#cfe3a4"],
+    "live": false
   },
   {
     "id": "product-visuals",
@@ -111,13 +119,15 @@
       "Empty states and onboarding art"
     ],
     "stack": ["SVG", "HTML", "CSS", "Optional JavaScript"],
-    "example": "layers",
+    "example": "showcase",
     "prompt": "Illustrate how a hiking app combines terrain, trails, and a chosen route.",
     "shots": [
-      { "label": "Layers", "caption": "A layered trail map hero" },
-      { "label": "Empty state", "caption": "An empty state illustration" },
-      { "label": "Scenes", "caption": "A review flow, from draft to sign-off" }
-    ]
+      { "label": "Trail map", "caption": "A trail map that comes apart into three layers" },
+      { "label": "Review flow", "caption": "A review flow, from draft to sign-off" },
+      { "label": "Empty state", "caption": "An empty state illustration" }
+    ],
+    "tone": ["#e6f8f3", "#b5e2d5"],
+    "live": true
   },
   {
     "id": "micro-interactions",
@@ -135,12 +145,14 @@
       "Replayable feature previews"
     ],
     "stack": ["Any stack", "Any theme"],
-    "example": "studio",
+    "example": "showcase",
     "prompt": "Use micro-interactions to make an audio editor’s playback and save states easy to follow.",
     "shots": [
+      { "label": "Upload", "caption": "A photo dropped, uploaded and confirmed" },
       { "label": "Editor", "caption": "An audio editor with replayable previews" },
-      { "label": "Settings", "caption": "Episode settings with clear feedback" },
-      { "label": "Patterns", "caption": "The interaction reference sheet" }
-    ]
+      { "label": "Settings", "caption": "Episode settings with clear feedback" }
+    ],
+    "tone": ["#ffeef5", "#f9c6dc"],
+    "live": true
   }
 ]
