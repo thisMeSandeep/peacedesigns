@@ -5,8 +5,10 @@ Read this when the project uses Tailwind. Use the plain CSS route (`assets/soft-
 ## Contents
 1. Pick the setup (v4, v3, no build)
 2. Class recipes per component
-3. shadcn/ui and `cva` button variants
-4. Gotchas
+3. Recipes for page building blocks
+4. shadcn/ui and `cva` button variants
+5. Chart libraries
+6. Gotchas
 
 ---
 
@@ -84,7 +86,44 @@ Written below as `{motion}`.
 
 ---
 
-## 3. shadcn/ui and `cva` variants
+## 3. Recipes for page building blocks
+
+The containers, labels and navigation that pages are made of. Use the `.ss-*` class instead of utilities for the bars, plot, meter, accordion, prose, code block, skeleton, save bar and settings rows: they need pseudo-elements, keyframes, container queries or child selectors that turn into unreadable utility strings.
+
+| Component | Classes |
+|---|---|
+| Card head | `flex flex-wrap items-start justify-between gap-3` |
+| Well (inset area inside a card) | `rounded-2xl p-4 soft-inset` |
+| Tile (raised, inside a well) | `rounded-xl px-3.5 py-3 soft-raised` |
+| Stat label / value | label `flex items-center gap-1.5 text-[12.5px] font-medium text-ss-muted`; value `mt-1 text-[17px] font-semibold tabular-nums text-ss-ink` |
+| Metric value | `text-[32px] font-semibold leading-tight tracking-[-0.035em] tabular-nums text-ss-ink` |
+| Status tag | `inline-flex h-[26px] items-center gap-[5px] rounded-full bg-ss-tint-success px-2.5 text-[13px] font-medium text-ss-success-ink` (swap `success` for `warning`, `danger` or `info`; neutral: `bg-ss-flat text-ss-ink`) |
+| Delta | `inline-flex h-[22px] items-center rounded-full bg-ss-tint-success px-2 text-xs font-semibold tabular-nums text-ss-success-ink` (down: `bg-ss-tint-danger text-ss-danger-ink`) |
+| Swatch | `inline-block size-2.5 shrink-0 rounded-[3px] bg-ss-c1` (series 2–5: `bg-ss-c2` … `bg-ss-c5`) |
+| Key cap | `inline-grid h-[22px] min-w-[22px] place-items-center rounded-[7px] px-1.5 text-xs font-medium text-ss-muted soft-key` |
+| Eyebrow | `inline-flex h-[30px] items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-ss-muted soft-edge` |
+| Icon tile | `inline-grid size-10 place-items-center rounded-xl text-ss-ink soft-raised`, icon `size-[19px]` |
+| Destructive confirm | `inline-flex h-11 items-center justify-center gap-2 rounded-full px-[18px] text-[15px] font-semibold soft-danger hover:brightness-105 active:soft-danger-pressed {motion} {focus}` |
+| Destructive trigger | secondary button with `text-ss-danger-ink` |
+| Help text | `mt-1.5 text-[13px] text-ss-muted`; error `text-ss-danger-ink` |
+| Sidebar item | `flex h-10 w-full items-center gap-3 rounded-xl border border-transparent px-3 text-[14.5px] font-medium text-ss-muted hover:bg-ss-flat hover:text-ss-ink aria-[current=page]:font-semibold aria-[current=page]:text-ss-ink aria-[current=page]:soft-edge aria-[current=page]:hover:bg-ss-surface {focus}`, icon `size-[18px]` |
+| Sidebar group label | `px-3 pb-1.5 pt-[18px] text-xs font-semibold text-ss-muted` |
+| Breadcrumbs | `<ol>` `flex flex-wrap items-center gap-1.5 text-sm text-ss-muted`; separators `text-ss-faint`; current `font-medium text-ss-ink` |
+| List row | `flex min-h-14 items-center gap-3 py-2.5 [&+&]:border-t [&+&]:border-ss-line`; title `text-[15px] font-medium text-ss-ink`; meta `mt-0.5 text-[13px] text-ss-muted` |
+| Table header cell | `h-9 bg-ss-flat px-3 text-left text-[12.5px] font-medium text-ss-muted first:rounded-l-[10px] last:rounded-r-[10px]` |
+| Table cell | `h-[54px] border-b border-ss-line px-3 text-sm text-ss-ink-2` (drop the border on the last row) |
+| Callout | `flex gap-2.5 rounded-2xl bg-ss-tint-info px-4 py-3 text-sm text-ss-ink-2`, icon `size-[18px] text-ss-info-ink` |
+| Display headline | `text-balance text-[clamp(40px,6.2vw,72px)] font-bold leading-[1.02] tracking-[-0.045em] text-ss-ink` |
+| Section heading | `text-balance text-[clamp(30px,4.2vw,48px)] font-bold leading-[1.08] tracking-[-0.035em] text-ss-ink` |
+| Lead | `text-pretty text-[clamp(16px,1.5vw,19px)] leading-relaxed text-ss-muted` |
+| Feature card | card `flex flex-col rounded-[22px] p-2 soft-card`; visual `grid min-h-[210px] place-items-center rounded-[14px] p-5 soft-inset`; body `px-3 pb-2.5 pt-4` |
+| Price card top | `flex flex-col gap-3.5 rounded-[14px] p-[18px] soft-inset` inside a `rounded-[22px] p-2 pb-[22px] soft-card` |
+| Showcase | shell `rounded-[30px] p-2.5 soft-float`; screen `overflow-hidden rounded-[21px] border border-ss-line bg-ss-bg shadow-[inset_0_1px_3px_var(--ss-shadow)]` |
+| Band | `rounded-[32px] px-6 py-16 text-center soft-primary sm:px-14 sm:py-20` |
+
+---
+
+## 4. shadcn/ui and `cva` variants
 
 In a shadcn project, edit `components/ui/button.tsx` rather than writing new buttons. Keep shadcn's API and swap the variant classes:
 
@@ -121,10 +160,34 @@ Map shadcn's theme to the tokens in `globals.css` so Card, Popover, Input and th
 
 ---
 
-## 4. Gotchas
+## 5. Chart libraries
+
+Charts follow the same rules as the `.ss-plot` pattern. With Recharts (other libraries take the same values):
+
+```tsx
+<ResponsiveContainer width="100%" height={220}>
+  <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+    <CartesianGrid vertical={false} stroke="var(--ss-line)" />
+    <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: "var(--ss-muted)", fontSize: 12 }} />
+    <YAxis axisLine={false} tickLine={false} width={40} tick={{ fill: "var(--ss-muted)", fontSize: 12 }} />
+    <Tooltip cursor={{ stroke: "var(--ss-muted)", strokeDasharray: "4 4" }}
+             wrapperClassName="rounded-[14px] soft-overlay px-3 py-2.5 text-[13px]" />
+    <Area dataKey="online" stroke="var(--ss-c1)" strokeWidth={2.25} fill="var(--ss-c1)" fillOpacity={0.07}
+          activeDot={{ r: 7, fill: "var(--ss-c1)", stroke: "var(--ss-surface)", strokeWidth: 4 }} />
+    <Line dataKey="markets" stroke="var(--ss-c3)" strokeWidth={2.25} strokeDasharray="5 5" dot={false} />
+  </AreaChart>
+</ResponsiveContainer>
+```
+
+Put the chart inside a well (`rounded-2xl p-4 soft-inset`) inside a card. For raised bars, give `<Bar>` a custom `shape` that renders a rounded rect filled with `url(#raised)` (a `<linearGradient>` from `var(--ss-raise-top)` to `var(--ss-raise-bottom)`) with a 1px `var(--ss-line)` stroke, and the highlighted bar with the primary gradient. Series colours go in order `--ss-c1` … `--ss-c5`; prefer ink and grey first.
+
+---
+
+## 6. Gotchas
 
 - **Use `bg-none` before a flat background on a raised element.** The depth utilities paint with `background-image`; a plain `bg-ss-flat` sits under the gradient and won't show. `disabled:` recipes include `disabled:bg-none` for this reason.
 - **Don't add `dark:` variants for depth or color.** The tokens flip under `.dark`. A `dark:` override breaks the single source of truth and usually doubles the shadow.
 - **Never put two classes that set the same property on the same state** (a depth utility plus `shadow-*`, `border-0` or `bg-*`). Tailwind doesn't order utilities by their position in the class string, so which one wins is unpredictable. When a depth utility is almost right, write the parts out yourself (`bg-ss-flat shadow-[inset_0_1px_2px_var(--ss-shadow)]`) as the segmented well and switch recipes do.
 - **Variant order.** `hover:`, `active:` and `aria-*:` utilities are emitted after base utilities, so `active:soft-pressed` correctly overrides `soft-raised`. Don't rely on class order in the string.
 - **v4 `translate` vs v3 `transform`.** v4's `translate-y-px` uses the `translate` property. The v4 preset uses `translate`, the v3 plugin uses `transform`, so each matches its own Tailwind version. Include both in custom `transition-[...]` lists.
+- **v3 has fewer ARIA variants.** v3 ships `aria-checked`, `aria-disabled`, `aria-expanded`, `aria-hidden`, `aria-pressed`, `aria-readonly`, `aria-required` and `aria-selected`; anything else (`aria-[current=page]`, `aria-[invalid=true]`) needs the bracket form. The bracket form works in v4 too, so the recipes use it.

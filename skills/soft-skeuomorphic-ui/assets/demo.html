@@ -29,6 +29,8 @@
   .stack { display: flex; }
   .stack .ss-avatar { width: 34px; height: 34px; font-size: 12px; margin-left: -4px; }
   .stack .ss-avatar:first-child { margin-left: 0; }
+  section.wide { grid-column: 1 / -1; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px 32px; align-items: start; }
 </style>
 </head>
 <body>
@@ -52,6 +54,17 @@
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12h11l2-8H6.3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
 </svg>
 
 <div class="page ss-root" id="root">
@@ -111,6 +124,10 @@
         <button class="ss-btn ss-btn--icon" aria-label="Search"><svg class="ss-icon"><use href="#i-search"/></svg></button>
         <button class="ss-btn ss-btn--icon" aria-label="Edit"><svg class="ss-icon"><use href="#i-pencil"/></svg></button>
         <button class="ss-btn ss-btn--primary ss-btn--icon" aria-label="New project"><svg class="ss-icon"><use href="#i-plus"/></svg></button>
+      </div>
+      <div class="row">
+        <button class="ss-btn ss-btn--danger-text"><svg class="ss-icon"><use href="#i-trash"/></svg>Delete…</button>
+        <button class="ss-btn ss-btn--danger">Delete project</button>
       </div>
     </section>
 
@@ -245,12 +262,213 @@
       </div>
       <p class="small" style="margin:0">Press Tab to see the focus ring.</p>
     </section>
+
+    <section>
+      <h2>Labels, keys and avatars</h2>
+      <p class="cap">Status tags stay flat and tinted. Keys are tiny raised caps.</p>
+      <div class="row" style="gap:6px">
+        <span class="ss-tag ss-tag--sm ss-tag--success"><span class="ss-dot"></span>Paid</span>
+        <span class="ss-tag ss-tag--sm ss-tag--warning"><span class="ss-dot"></span>Pending</span>
+        <span class="ss-tag ss-tag--sm ss-tag--danger"><span class="ss-dot"></span>Failed</span>
+        <span class="ss-tag ss-tag--sm ss-tag--info">In review</span>
+        <span class="ss-tag ss-tag--sm">Draft</span>
+        <span class="ss-tag ss-tag--sm ss-tag--outline">Pro</span>
+      </div>
+      <div class="row">
+        <span class="ss-delta">+12.4%</span><span class="ss-delta ss-delta--down">−0.4</span><span class="ss-delta ss-delta--flat">same</span>
+        <span class="small" style="display:inline-flex;gap:6px;align-items:center">Press <kbd class="ss-kbd">⌘</kbd><kbd class="ss-kbd">K</kbd></span>
+      </div>
+      <div class="row">
+        <span class="ss-eyebrow"><svg class="ss-icon"><use href="#i-sparkle"/></svg>Eyebrow</span>
+        <a class="ss-announce" href="#"><span class="ss-badge">New</span><span>Announce pill</span><svg class="ss-icon ss-nudge"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="row" style="gap:16px">
+        <span class="ss-icon-tile ss-icon-tile--sm"><svg class="ss-icon"><use href="#i-box"/></svg></span>
+        <span class="ss-icon-tile"><svg class="ss-icon"><use href="#i-inbox"/></svg></span>
+        <span class="ss-icon-tile ss-icon-tile--lg"><svg class="ss-icon"><use href="#i-chart"/></svg></span>
+        <span class="ss-icon-tile ss-icon-tile--primary"><svg class="ss-icon"><use href="#i-bolt"/></svg></span>
+        <span class="ss-icon-tile ss-icon-tile--tint" style="--_bg:var(--ss-tint-success);--_c:var(--ss-success-ink)"><svg class="ss-icon"><use href="#i-check"/></svg></span>
+        <span class="ss-avatars"><span class="ss-avatar ss-avatar--sm" style="--_bg:var(--ss-tint-info);--_c:var(--ss-info-ink)">LO</span><span class="ss-avatar ss-avatar--sm" style="--_bg:var(--ss-tint-warning);--_c:var(--ss-warning-ink)">ID</span><span class="ss-avatar ss-avatar--sm">+3</span></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>KPI card and bars</h2>
+      <p class="cap">Card → inset well → raised bars. The bar that matters is glossy.</p>
+      <div class="ss-card">
+        <div class="row" style="gap:8px;color:var(--ss-muted);font-size:14px;font-weight:500"><svg class="ss-icon" style="width:17px;height:17px"><use href="#i-bolt"/></svg>Revenue</div>
+        <div class="ss-metric" style="margin:10px 0 14px"><span class="ss-metric__value">$48,210</span><span class="ss-delta">+12.4%</span></div>
+        <div class="ss-bars ss-bars--spark" aria-hidden="true"><span style="--v:38%"></span><span style="--v:46%"></span><span style="--v:42%"></span><span style="--v:55%"></span><span style="--v:50%"></span><span style="--v:61%"></span><span style="--v:58%"></span><span style="--v:66%"></span><span style="--v:72%"></span><span class="is-on" style="--v:92%"></span></div>
+      </div>
+      <div class="ss-well">
+        <div class="ss-bars" style="--h:120px" role="img" aria-label="Orders by weekday, Friday highest"><span style="--v:52%"></span><span style="--v:64%"></span><span style="--v:58%"></span><span style="--v:72%"></span><span class="is-on" style="--v:92%"></span><span style="--v:66%"></span><span style="--v:40%"></span></div>
+        <div class="ss-axis" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      </div>
+      <div>
+        <div class="row small" style="justify-content:space-between;margin-bottom:8px"><span>Orders by channel</span><span class="ss-num">1,284</span></div>
+        <div class="ss-meter" role="img" aria-label="Online 63%, wholesale 23%, markets 14%"><span style="--value:63%;--_c:var(--ss-c1)"></span><span style="--value:23%;--_c:var(--ss-c2)"></span><span style="--value:14%;--_c:var(--ss-c3)"></span></div>
+        <ul class="ss-legend" style="margin-top:10px"><li><span class="ss-swatch" style="--_c:var(--ss-c1)"></span>Online</li><li><span class="ss-swatch" style="--_c:var(--ss-c2)"></span>Wholesale</li><li><span class="ss-swatch" style="--_c:var(--ss-c3)"></span>Markets</li></ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Line chart card</h2>
+      <p class="cap">The plot sits in a well; stat tiles below double as the legend.</p>
+      <div class="ss-card ss-card--tight">
+        <div class="ss-card-head" style="padding:10px 12px 14px"><div><h3 class="ss-h4">Revenue</h3><div class="ss-metric" style="margin-top:4px"><span class="ss-metric__value">$48.2k</span><span class="ss-delta">+12%</span></div></div></div>
+        <div class="ss-well">
+          <div class="ss-plot" style="--h:140px">
+            <div class="ss-plot__y" aria-hidden="true"><span>4k</span><span>2k</span><span>0</span></div>
+            <div class="ss-plot__area" role="img" aria-label="Revenue rose steadily over the month">
+              <svg class="ss-chart" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="grid" d="M0 0H100M0 50H100M0 100H100"/>
+                <path class="area" d="M0 62L20 60L40 49L60 44L80 42L100 30V100H0Z"/>
+                <path class="line" d="M0 62L20 60L40 49L60 44L80 42L100 30"/>
+                <path class="line dash" style="--_c:var(--ss-c3)" d="M0 82L20 80L40 78L60 72L80 70L100 64"/>
+              </svg>
+              <span class="ss-plot__dot" style="left:80%;top:42%"></span>
+            </div>
+            <div class="ss-axis ss-axis--spread" aria-hidden="true"><span>Nov</span><span>Dec</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+            <div class="ss-tile"><div class="ss-stat__label"><span class="ss-swatch" style="--_c:var(--ss-c1)"></span>Online</div><div class="ss-stat__value">$29.6k</div></div>
+            <div class="ss-tile"><div class="ss-stat__label"><span class="ss-swatch" style="--_c:var(--ss-c3)"></span>Markets</div><div class="ss-stat__value">$6.7k</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-tooltip ss-tooltip--data" style="align-self:flex-start"><div class="small" style="font-size:12px">Dec 18</div><div class="row" style="gap:7px;margin-top:4px"><span class="ss-swatch"></span>Online <strong>$2.3k</strong></div></div>
+    </section>
+
+    <section class="wide">
+      <h2>Lists and tables</h2>
+      <p class="cap">Hairlines between rows, a flat header band, status as tinted tags, actions as quiet icon buttons.</p>
+      <div class="pair">
+        <div class="ss-card ss-card--flush">
+          <div class="row" style="justify-content:space-between;padding:16px 18px 4px"><h3 class="ss-h4">Recent orders</h3><a class="ss-link ss-link--plain small" href="#">View all</a></div>
+          <ul class="ss-list ss-list--inset">
+            <li><span class="ss-avatar ss-avatar--sm" style="--_bg:var(--ss-tint-success);--_c:var(--ss-success-ink)">TR</span><div class="ss-list__main"><div class="ss-list__title">Tomás Reyes</div><div class="ss-list__meta">#4821 · 3 items</div></div><strong class="ss-num" style="font-size:14px">$186</strong></li>
+            <li><span class="ss-avatar ss-avatar--sm">ID</span><div class="ss-list__main"><div class="ss-list__title">Ines Duarte</div><div class="ss-list__meta">#4818 · payment failed</div></div><button class="ss-btn ss-btn--sm">Retry</button></li>
+          </ul>
+        </div>
+        <div class="ss-card" style="padding:8px">
+          <div class="ss-table-wrap">
+            <table class="ss-table ss-table--hover">
+              <thead><tr><th>Product</th><th>Status</th><th class="ss-num">Sold</th><th><span class="ss-sr">Actions</span></th></tr></thead>
+              <tbody>
+                <tr><td class="ss-cell-strong">Linen shirt</td><td><span class="ss-tag ss-tag--sm ss-tag--success">In stock</span></td><td class="ss-num">214</td><td><button class="ss-btn ss-btn--quiet ss-btn--sm ss-btn--icon" aria-label="Actions"><svg class="ss-icon"><use href="#i-dots"/></svg></button></td></tr>
+                <tr><td class="ss-cell-strong">Mug set</td><td><span class="ss-tag ss-tag--sm ss-tag--warning">Low stock</span></td><td class="ss-num">188</td><td><button class="ss-btn ss-btn--quiet ss-btn--sm ss-btn--icon" aria-label="Actions"><svg class="ss-icon"><use href="#i-dots"/></svg></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sidebar and breadcrumbs</h2>
+      <p class="cap">Rows sit on the page; the current one rises to edge depth.</p>
+      <ol class="ss-crumbs"><li><a href="#">Studio</a></li><li><a href="#">Projects</a></li><li><span aria-current="page">Spring launch</span></li></ol>
+      <nav class="ss-sidebar" style="width:auto;padding:0" aria-label="Demo sidebar">
+        <div class="ss-field-wrap" style="margin-bottom:8px"><svg class="ss-icon"><use href="#i-search"/></svg><input class="ss-field ss-field--sm" type="search" placeholder="Search" aria-label="Search"><kbd class="ss-kbd">⌘K</kbd></div>
+        <a class="ss-side-item" href="#" aria-current="page"><svg class="ss-icon"><use href="#i-home"/></svg>Overview</a>
+        <a class="ss-side-item" href="#"><svg class="ss-icon"><use href="#i-inbox"/></svg>Inbox<span class="ss-side-item__count">12</span></a>
+        <div class="ss-sidebar__label">Projects</div>
+        <a class="ss-side-item" href="#"><span class="ss-swatch" style="--_c:var(--ss-c3)"></span>Spring launch</a>
+      </nav>
+    </section>
+
+    <section>
+      <h2>Menu, accordion</h2>
+      <p class="cap">Group labels, key hints and a destructive item last.</p>
+      <div class="ss-menu" role="menu" aria-label="Demo menu">
+        <div class="ss-menu-label">Project</div>
+        <button class="ss-menu-item" role="menuitem"><svg class="ss-icon"><use href="#i-pencil"/></svg>Rename<kbd class="ss-kbd">R</kbd></button>
+        <button class="ss-menu-item" role="menuitem"><svg class="ss-icon"><use href="#i-copy"/></svg>Duplicate</button>
+        <hr class="ss-menu-sep">
+        <button class="ss-menu-item ss-menu-item--danger" role="menuitem"><svg class="ss-icon"><use href="#i-trash"/></svg>Delete</button>
+      </div>
+      <div>
+        <details class="ss-acc ss-acc--boxed" open><summary>Can I import my tasks?</summary><div>Yes. Paste a list or upload a CSV and each line becomes a task.</div></details>
+        <details class="ss-acc ss-acc--boxed"><summary>Can I cancel at any time?</summary><div>Yes, from Settings → Billing.</div></details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Loading, empty, callouts</h2>
+      <p class="cap">Skeletons match the content; empty states say what will appear.</p>
+      <div class="ss-card" style="display:flex;gap:12px;align-items:center">
+        <span class="ss-skeleton" style="width:36px;height:36px;border-radius:50%"></span>
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="ss-skeleton" style="width:70%"></span><span class="ss-skeleton" style="width:45%;height:10px"></span></div>
+      </div>
+      <div class="row small"><span class="ss-spinner"></span>Syncing 24 files…</div>
+      <div class="ss-well" style="padding:0">
+        <div class="ss-empty">
+          <span class="ss-icon-tile ss-icon-tile--lg"><svg class="ss-icon"><use href="#i-inbox"/></svg></span>
+          <h3 class="ss-h4">No messages yet</h3>
+          <p class="ss-desc">Replies from customers will appear here.</p>
+          <div class="ss-row"><button class="ss-btn ss-btn--sm ss-btn--primary">Connect email</button></div>
+        </div>
+      </div>
+      <div class="ss-callout"><svg class="ss-icon"><use href="#i-info"/></svg><span>Changes apply to new projects only.</span></div>
+      <div class="ss-callout ss-callout--warning"><svg class="ss-icon"><use href="#i-alert"/></svg><span>You're at 90% of your storage.</span></div>
+    </section>
+
+    <section class="wide">
+      <h2>Settings, auth, code</h2>
+      <p class="cap">Settings rows with a floating save bar; an auth card; a command line and a code well.</p>
+      <div class="pair">
+        <div>
+          <div class="ss-card ss-card--flush ss-rows">
+            <div class="ss-setting"><div><div class="ss-setting__label" id="s1">Weekly digest</div><div class="ss-setting__desc">A summary every Monday morning.</div></div><button class="ss-switch" role="switch" aria-checked="true" aria-labelledby="s1"></button></div>
+            <div class="ss-setting ss-setting--field"><div><div class="ss-setting__label">Workspace URL</div><div class="ss-setting__desc">Changing it breaks old links.</div></div><input class="ss-field" value="studio" aria-label="Workspace URL"></div>
+          </div>
+          <div class="ss-savebar" role="status" style="position:static">Unsaved changes<button class="ss-btn ss-btn--quiet ss-btn--sm">Discard</button><button class="ss-btn ss-btn--primary ss-btn--sm">Save</button></div>
+        </div>
+        <div class="ss-card" style="display:flex;flex-direction:column;gap:14px;max-width:380px;justify-self:center;width:100%">
+          <div><h3 class="ss-h2">Welcome back</h3><p class="ss-desc" style="margin-top:4px">Log in to your workspace.</p></div>
+          <div><label class="ss-label" for="em">Email</label><input class="ss-field" id="em" type="email" placeholder="you@company.com" aria-invalid="true" aria-describedby="em-h"><p class="ss-help ss-help--error" id="em-h">Enter an email address.</p></div>
+          <button class="ss-btn ss-btn--primary ss-btn--block">Continue</button>
+          <div class="ss-or">or</div>
+          <button class="ss-btn ss-btn--block">Continue with SSO</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+          <div class="ss-command"><code>npx skills add soft-skeuomorphic-ui</code><button class="ss-btn ss-btn--sm ss-btn--quiet"><svg class="ss-icon"><use href="#i-copy"/></svg>Copy</button></div>
+<pre class="ss-code"><code><span class="k">import</span> { Button } <span class="k">from</span> <span class="s">"./ui"</span>;
+<span class="c">// one primary per region</span>
+&lt;<span class="f">Button</span> <span class="a">variant</span>=<span class="s">"primary"</span>&gt;Save&lt;/<span class="f">Button</span>&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="wide">
+      <h2>Page blocks</h2>
+      <p class="cap">Feature card, price card and the closing band. Full pages: assets/examples/landing.html and dashboard.html.</p>
+      <div class="pair">
+        <div class="ss-feature">
+          <div class="ss-feature__visual" style="min-height:160px"><span class="ss-status"><span class="ss-dot ss-dot--live"></span>All changes synced</span></div>
+          <div class="ss-feature__body"><h3 class="ss-h4">Works offline</h3><p class="ss-desc">An inset visual on top, a caption below.</p></div>
+        </div>
+        <div class="ss-price ss-price--featured">
+          <div class="ss-price__top">
+            <div class="ss-price__name">Team <span class="ss-badge" style="height:24px;padding:0 10px">Most popular</span></div>
+            <div class="ss-price__amount"><s>$10</s><strong>$8</strong><span>per person / month</span></div>
+            <button class="ss-btn ss-btn--primary ss-btn--block">Start a free trial</button>
+          </div>
+          <ul class="ss-checks"><li><svg class="ss-icon"><use href="#i-check"/></svg>Shared projects</li><li class="is-off"><svg class="ss-icon"><use href="#i-x"/></svg>SSO</li></ul>
+        </div>
+        <div class="ss-band" style="padding:36px 24px">
+          <h3 class="ss-h2">Give your team a calmer week</h3>
+          <p class="ss-lead" style="margin-top:10px;font-size:15px">The primary gloss, scaled up: one per page.</p>
+          <div class="row" style="justify-content:center;margin-top:18px"><button class="ss-btn">Start for free</button><button class="ss-btn ss-btn--quiet">Talk to us</button></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog class="ss-dialog" id="dlg" aria-labelledby="dlgTitle">
-    <h2 id="dlgTitle" style="font-size:20px;margin:0 0 8px">Archive this project?</h2>
-    <p style="margin:0 0 20px;color:var(--ss-muted);line-height:1.5">Members keep read access. You can restore it from the archive at any time.</p>
-    <div class="grid2">
+    <h2 class="ss-dialog__title" id="dlgTitle">Archive this project?</h2>
+    <p class="ss-dialog__desc">Members keep read access. You can restore it from the archive at any time.</p>
+    <div class="ss-dialog__foot">
       <button class="ss-btn" data-close>Cancel</button>
       <button class="ss-btn ss-btn--primary" data-close>Archive</button>
     </div>

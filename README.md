@@ -8,10 +8,10 @@ Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [m
 
 | Skill | What it builds | Stack |
 |---|---|---|
-| [**soft-skeuomorphic-ui**](skills/soft-skeuomorphic-ui) | Tactile, lit-from-above components: raised pill buttons, glossy primaries, nav pills, chips, cards, menus, floating toolbars, switches and inset fields | CSS, Tailwind v3/v4, shadcn/ui |
+| [**soft-skeuomorphic-ui**](skills/soft-skeuomorphic-ui) | Tactile, lit-from-above components: raised pill buttons, glossy primaries, nav pills, chips, cards, menus, floating toolbars, switches and inset fields, plus wells, stat tiles, charts, tables and sidebars. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
 | [**quiet-ui**](skills/quiet-ui) | Minimal, clean, sleek components with a quiet frame and colourful content: tone-stepped surfaces, frame cards, tinted badges, stat tiles, chart cards, tables, menus, forms. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
 
-Open a skill's `assets/demo.html` in a browser to see every component it covers. Skills that also teach page composition ship full example pages in `assets/examples/`.
+Open a skill's `assets/demo.html` in a browser to see every component it covers. Each skill also ships full example pages, built only from its components, in `assets/examples/`.
 
 ## Install
 
