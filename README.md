@@ -1,6 +1,6 @@
 # peacedesigns
 
-Free, open design skills for AI coding agents. Each skill teaches an agent one visual style well enough to build any component in it, not just copy a few examples: the rules behind the look, exact values, light and dark mode, accessibility, and drop-in CSS and Tailwind code.
+Free, open design skills for AI coding agents. The style skills teach agents how to build components and pages in a consistent visual language. Micro-interactions works with any of them or with your own design system.
 
 Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [many more agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) through the open [Agent Skills](https://agentskills.io) format. MIT licensed, free forever.
 
@@ -11,8 +11,9 @@ Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [m
 | [**soft-skeuomorphic-ui**](skills/soft-skeuomorphic-ui) | Tactile, lit-from-above components: raised pill buttons, glossy primaries, nav pills, chips, cards, menus, floating toolbars, switches and inset fields, plus wells, stat tiles, charts, tables and sidebars. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
 | [**quiet-ui**](skills/quiet-ui) | Minimal, clean, sleek components with a quiet frame and colourful content: tone-stepped surfaces, frame cards, tinted badges, stat tiles, chart cards, tables, menus, forms. Also how to compose them into landing pages, dashboards, settings and docs pages | CSS, Tailwind v3/v4, shadcn/ui |
 | [**editorial-docs**](skills/editorial-docs) | Book-like documentation, tutorials and text-heavy sites with readable prose, fine rules, chapter navigation, diagrams and worked examples. Adapts to your fonts, colours and page structure. | CSS, Tailwind v3/v4, Markdown/MDX |
+| [**micro-interactions**](skills/micro-interactions) | Chooses where to add feedback, transitions and replayable feature previews during ordinary UI work, even when you don't ask for animation. | Any stack or theme |
 
-Open a skill's `assets/demo.html` in a browser to see every component it covers. Each skill also ships full example pages, built only from its components, in `assets/examples/`.
+Open a skill’s `assets/demo.html` in a browser to try its components and interactions offline. Each skill also includes example pages in `assets/examples/`.
 
 ## Install
 
@@ -55,6 +56,10 @@ Just ask for what you want. The agent loads the skill when the request matches:
 > Build an analytics dashboard with a sidebar, KPI cards, a chart and a table. Keep it minimal and clean, with colour only in the data.
 
 > Give our documentation the feel of a printed handbook. Keep the existing navigation, typeface and brand colours.
+
+> Build an upload queue with retries and a way to reorder files.
+
+For the upload queue, `micro-interactions` can guide the agent to show progress on the relevant file and keep it easy to follow as it moves. Agents with automatic skill discovery can select it from the task. If yours needs an explicit instruction, add “Use micro-interactions when building or changing interactive UI” to its project instructions.
 
 ## Contributing
 
