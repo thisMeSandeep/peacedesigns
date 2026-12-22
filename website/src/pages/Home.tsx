@@ -6,9 +6,10 @@ import { Logo } from "../components/Logo";
 import { RingCarousel } from "../components/RingCarousel";
 import { SkillCard } from "../components/SkillCard";
 import { useTitle } from "../lib/useTitle";
+import { homeTitle } from "../seo";
 
 export function Home() {
-  useTitle("Peace Designs: design skills for developers and vibecoders");
+  useTitle(homeTitle);
   const install = useInstall();
 
   return (
@@ -38,7 +39,7 @@ export function Home() {
               </a>
             </div>
           </div>
-          <div className="relative mt-12 text-left sm:mt-14">
+          <div className="@container relative mt-12 text-left sm:mt-14">
             <RingCarousel />
           </div>
           <div className="relative mt-10 sm:mt-16">

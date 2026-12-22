@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { animate, motion, useMotionValue } from "motion/react";
 import { shotUrl, type Skill } from "../catalog";
+import { useReducedMotion } from "../lib/useReducedMotion";
 import { ChevronLeft, ChevronRight } from "./Icons";
 import { ShotTabs } from "./ShotTabs";
 

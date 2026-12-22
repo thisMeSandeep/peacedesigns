@@ -7,12 +7,12 @@ import {
   useInView,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useTransform,
   type AnimationPlaybackControls,
   type MotionValue,
 } from "motion/react";
 import { shotUrl, skillPath, skills, type Skill } from "../catalog";
+import { useReducedMotion } from "../lib/useReducedMotion";
 
 type Item = { skill: Skill; shot: number };
 
@@ -44,7 +44,6 @@ export function RingCarousel() {
   const cardW = Math.round(Math.min(400, Math.max(180, width * 0.34)));
   const cardH = Math.round(cardW * 0.625); // screenshots are 16:10
   const radius = Math.round((cardW / (2 * Math.tan(Math.PI / N))) * 1.1);
-  const stageH = Math.round(cardH + radius * 0.22 + 56);
 
   // One motion value drives the ring; React only re-renders when the front card changes.
   const rotation = useMotionValue(0);
@@ -168,7 +167,8 @@ export function RingCarousel() {
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       className="relative cursor-grab touch-pan-y select-none rounded-q-lg active:cursor-grabbing"
-      style={{ height: stageH }}
+      // The same sums in CSS (card height + 0.22 radius + 56px), so the prerendered page reserves the right space.
+      style={{ height: "calc(clamp(180px, 34cqw, 400px) * 1.155 + 56px)" }}
     >
       {/* The edge fade lives on an inner layer: a mask would also hide the focus outline. */}
       <div className="ring-stage absolute inset-0 overflow-hidden" style={{ perspective: radius * 2.7 }}>

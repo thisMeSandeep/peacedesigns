@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { loopUrl, type Skill } from "../catalog";
+import { useReducedMotion } from "../lib/useReducedMotion";
 
 const WIDTH = 800; // the size the stills are captured at, so the two line up
 

@@ -6,13 +6,14 @@ import { Coverflow } from "../components/Coverflow";
 import { useInstall } from "../components/InstallDialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Github, Terminal } from "../components/Icons";
 import { useTitle } from "../lib/useTitle";
+import { notFoundTitle, skillTitle } from "../seo";
 import { NotFound } from "./NotFound";
 
 export function SkillPage() {
   const { id } = useParams();
   const index = skills.findIndex((s) => s.id === id);
   const skill = skills[index];
-  useTitle(skill ? `${skill.name} · Peace Designs` : "Not found · Peace Designs");
+  useTitle(skill ? skillTitle(skill) : notFoundTitle);
   const install = useInstall();
   if (!skill) return <NotFound />;
 

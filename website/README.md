@@ -15,7 +15,7 @@ npm run dev
 
 ## Hosting
 
-Build with `npm ci && npm run build` and publish `dist/`. The build writes an `index.html` for every skill page plus a `404.html`, so any static host serves deep links. Use `npm run preview` to serve a local production build.
+Build with `npm ci && npm run build` and publish `dist/`. The build renders every page to its own HTML file with its content, plus `404.html`, `sitemap.xml` and `robots.txt`, so any static host serves deep links and crawlers don't need JavaScript. Use `npm run preview` to serve a local production build.
 
 For a project site under a path such as `/peacedesigns/`, set the build environment variable `SITE_BASE=/peacedesigns/`. The default is the domain root.
 
@@ -24,6 +24,7 @@ For a project site under a path such as `/peacedesigns/`, set the build environm
 - **Copy and data:** `src/skills.json` holds each skill's description, about text, what it builds, stack, starter prompt, live example and the labels and captions of its three gallery frames. The app and the build script both read it.
 - **Live demos:** when a skill's examples change, refresh its files in `public/demos/<skill-id>/`.
 - **Gallery frames:** `public/shots/<skill-id>-{1,2,3}.jpg` are rendered from those demos. Re-render them with `npm run screenshots` (the list of pages is at the top of `scripts/capture-screenshots.mjs`). If Playwright's own browser isn't installed, point `CHROMIUM_PATH` at any Chromium.
+- **Search and sharing:** titles, descriptions, share tags and structured data come from `src/seo.ts`, which also holds the site's address. Re-render the share images in `public/og/` with `npm run og`.
 
 Install commands target the published peacedesigns skills repository, independent of where the site is hosted.
 

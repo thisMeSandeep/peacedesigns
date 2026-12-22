@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 import { useTitle } from "../lib/useTitle";
+import { notFoundTitle } from "../seo";
 
 export function NotFound() {
-  useTitle("Not found · Peace Designs");
+  useTitle(notFoundTitle);
   return (
     <main className="q-container">
       <div className="q-head py-32">

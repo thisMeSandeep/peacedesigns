@@ -56,7 +56,7 @@ export function Footer() {
         </div>
 
         <div className="q-footer__base">
-          <span>© {new Date().getFullYear()} Peace Designs</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Peace Designs</span>
           <span>
             Made with <span role="img" aria-label="love">❤️</span> by{" "}
             <a href="https://x.com/DevSandeepSingh" className="border-b border-q-line-2 pb-0.5 hover:border-current" aria-label="@DevSandeepSingh on X">@DevSandeepSingh</a>
