@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { installCommand, shotUrl, skillPath, type Skill } from "../catalog";
+import { installCommand, shotUrl, skillPath, skills, type Skill } from "../catalog";
 import { Command } from "./Command";
 import { ArrowRight, Check } from "./Icons";
 import { LiveShot } from "./LiveShot";
@@ -26,7 +26,7 @@ export function SkillCard({ skill, number, flip }: { skill: Skill; number: numbe
       <div className={"flex min-w-0 flex-col gap-5 " + (flip ? "md:order-2" : "")}>
         <div className="flex items-center gap-2">
           <span className="q-badge">{skill.category}</span>
-          <span className="q-micro tabular-nums">{String(number).padStart(2, "0")} / 06</span>
+          <span className="q-micro tabular-nums">{String(number).padStart(2, "0")} / {String(skills.length).padStart(2, "0")}</span>
         </div>
         <h3 id={titleId} className="q-h2 text-[28px] leading-[1.1] tracking-[-0.03em] md:text-[40px]">
           <Link to={skillPath(skill)} className="text-inherit no-underline hover:underline decoration-q-line-2 underline-offset-4">

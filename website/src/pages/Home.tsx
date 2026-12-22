@@ -26,8 +26,8 @@ export function Home() {
               and vibecoders
             </h1>
             <p className="q-lead">
-              Six open-source skills that teach your coding agent to design: calm interfaces, tactile controls,
-              readable docs, product illustrations and motion with a purpose.
+              Seven open-source skills that teach your coding agent to design: calm interfaces, tactile controls,
+              readable docs, fitting backgrounds, product illustrations and motion with a purpose.
             </p>
             <div className="q-row">
               <button type="button" className="q-btn q-btn--lg q-btn--primary" onClick={() => install()}>
@@ -52,11 +52,11 @@ export function Home() {
           <div className="q-head q-head--split mb-16! md:mb-24!">
             <div className="flex flex-col items-start gap-3.5">
               <span className="q-eyebrow">The collection</span>
-              <h2 className="q-h1">Six skills, one calm way to build</h2>
+              <h2 className="q-h1">Seven skills, one calm way to build</h2>
             </div>
             <p className="q-lead">
               Each skill teaches your agent one way of designing. Pick a style for the interface, then add
-              discovery, illustration or motion on top. Works with Claude Code, Cursor, Codex and more.
+              discovery, backgrounds, illustration or motion on top. Works with Claude Code, Cursor, Codex and more.
             </p>
           </div>
           <div className="flex flex-col gap-16 md:gap-24">

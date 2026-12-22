@@ -154,5 +154,31 @@
     ],
     "tone": ["#ffeef5", "#f9c6dc"],
     "live": true
+  },
+  {
+    "id": "background-designer",
+    "name": "Background designer",
+    "category": "Backgrounds",
+    "description": "Choose a background that suits the page, then build it with readable text on top.",
+    "about": [
+      "A background sets the mood and then gets out of the way. Your agent starts with what people came to do on the page, then picks one idea: a plain tone, a soft wash, folds of cloth, a pattern, an illustrated scene, a photo or a stage for your product.",
+      "It plans the quiet area for the words first and builds from a few related colours. Then it looks at the result on desktop and phone widths and measures the text contrast. When a page would be better plain, it says so."
+    ],
+    "builds": [
+      "Hero backdrops, from soft folds to illustrated scenes",
+      "Framed stages for product screenshots",
+      "One-hue palettes with checked contrast",
+      "Photo crops and scrims that keep text readable"
+    ],
+    "stack": ["CSS", "SVG", "Canvas", "Any stack"],
+    "example": "showcase",
+    "prompt": "Our landing page hero feels flat. Choose a background that suits the product, build it, and check the headline stays readable on a phone.",
+    "shots": [
+      { "label": "Scene", "caption": "A sunrise scene behind a headline, one of six backgrounds to try" },
+      { "label": "Folds", "caption": "Soft lavender folds behind a sleep app’s headline" },
+      { "label": "Stage", "caption": "A garden planner standing in a landscape" }
+    ],
+    "tone": ["#fff0ea", "#f7c5b2"],
+    "live": false
   }
 ]

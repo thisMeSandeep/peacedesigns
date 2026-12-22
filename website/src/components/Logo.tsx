@@ -1,4 +1,4 @@
-/** Quiet UI's six content colours in hue order, one per skill: two petals each. */
+/** Quiet UI's six content colours in hue order, two petals each. */
 const petals = ["--q-c3", "--q-c6", "--q-c4", "--q-c5", "--q-c1", "--q-c2"];
 
 /** The Peace Designs flower: twelve petals around the colour wheel. Keep public/favicon.svg in step. */

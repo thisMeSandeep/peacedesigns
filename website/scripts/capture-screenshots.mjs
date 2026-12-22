@@ -31,6 +31,9 @@ const frames = [
   ["micro-interactions", "examples/showcase.html"],
   ["micro-interactions", "examples/studio.html"],
   ["micro-interactions", "examples/settings.html"],
+  ["background-designer", "examples/showcase.html"],
+  ["background-designer", "examples/folds.html"],
+  ["background-designer", "examples/stage.html"],
 ];
 const skills = JSON.parse(await readFile(path.join(root, "src/skills.json"), "utf8"));
 const tones = Object.fromEntries(skills.map((s) => [s.id, s.tone]));
