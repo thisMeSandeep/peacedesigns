@@ -1,0 +1,100 @@
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy.yml"
+  pull_request:
+    paths:
+      - "website/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: website/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://peacedesigns.sandeepnayal.com
+    # One deploy at a time, and never stop one halfway.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Set up SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host vm
+            HostName $DEPLOY_HOST
+            User deploy
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Copy the files to a new release folder
+        run: |
+          rsync -rtz --omit-dir-times --delete --chmod=D755,F644 \
+            dist/ "vm:/var/www/peacedesigns/releases/$GITHUB_SHA/"
+
+      - name: Make it live
+        run: |
+          ssh vm "bash -s -- $GITHUB_SHA" <<'EOF'
+          set -euo pipefail
+          cd /var/www/peacedesigns
+          test -f "releases/$1/index.html"
+          touch "releases/$1"
+          ln -sfn "releases/$1" current.new
+          mv -Tf current.new current
+          # Keep the 5 newest releases.
+          ls -1dt releases/*/ | tail -n +6 | xargs -r rm -rf --
+          EOF
+
+      - name: Check the live site
+        run: |
+          for path in / /skills/quiet-ui; do
+            curl --fail --silent --show-error --output /dev/null \
+              --retry 5 --retry-delay 3 --retry-all-errors \
+              "https://peacedesigns.sandeepnayal.com$path"
+          done

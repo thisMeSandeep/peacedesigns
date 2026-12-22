@@ -3,3 +3,10 @@ node_modules/
 dist/
 *.skill
 *-workspace/
+
+# Local only
+/.agents/
+/.claude/
+/docs/
+/skills-lock.json
+/DEPLOY-GUIDE.md
