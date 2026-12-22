@@ -1,6 +1,6 @@
 # peacedesigns
 
-Free, open design skills for AI coding agents. Start with **Design discovery** when you want to see options before choosing a direction. The style skills teach agents how to build components and pages in a consistent visual language. Use **Product visuals** to explain features through original illustrations and **Micro-interactions** to guide feedback and motion. Both work with the collection’s styles or your own design system.
+Free, open design skills for AI coding agents. Start with **Design discovery** when you want to see options before choosing a direction. The style skills teach agents how to build components and pages in a consistent visual language. Use **Product visuals** to explain features through original illustrations, **Background designer** to choose what sits behind your content and **Micro-interactions** to guide feedback and motion. All three work with the collection’s styles or your own design system.
 
 Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [many more agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) through the open [Agent Skills](https://agentskills.io) format. MIT licensed, free forever.
 
@@ -14,6 +14,7 @@ Works with Claude Code, Cursor, Codex, OpenCode, GitHub Copilot, Windsurf and [m
 | [**micro-interactions**](skills/micro-interactions) | Chooses where to add feedback, transitions and replayable feature previews during ordinary UI work, even when you don't ask for animation. | Any stack or theme |
 | [**product-visuals**](skills/product-visuals) | Original illustrations that show how a product works, from miniature review scenes and layered maps to static empty states. Includes an interactive comparison of icons and illustrations. | SVG, HTML, CSS, optional JavaScript |
 | [**design-discovery**](skills/design-discovery) | Compare rendered options for the same screen, mix favourite details and optionally keep a project design profile. Explore freely or within a chosen style such as Quiet UI. | Any design system, offline HTML previews |
+| [**background-designer**](skills/background-designer) | Backgrounds for heroes, sections, cards and slides: washes, soft folds, patterns, illustrated scenes, photos and framed product stages. Picks the one that suits the page, says when plain is better, and measures text contrast on the result. | CSS, SVG, canvas, any stack |
 
 Open a skill’s `assets/demo.html` in a browser to try its components and interactions offline. Each skill also includes example pages in `assets/examples/`.
 
@@ -62,6 +63,8 @@ Just ask for what you want. The agent loads the skill when the request matches:
 > Give our documentation the feel of a printed handbook. Keep the existing navigation, typeface and brand colours.
 
 > Illustrate how a hiking app combines terrain, trails and a chosen route. Let visitors assemble the map.
+
+> Our landing page hero feels flat. Choose a background that suits the product and keep the headline readable.
 
 > Build an upload queue with retries and a way to reorder files.
 
