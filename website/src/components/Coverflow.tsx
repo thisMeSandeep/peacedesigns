@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { animate, motion, useMotionValue } from "motion/react";
-import { shotUrl, type Skill } from "../catalog";
+import { shotSrcSet, shotUrl, type Skill } from "../catalog";
 import { useReducedMotion } from "../lib/useReducedMotion";
 import { ChevronLeft, ChevronRight } from "./Icons";
 import { ShotTabs } from "./ShotTabs";
@@ -90,14 +90,17 @@ export function Coverflow({ skill }: { skill: Skill }) {
                   opacity: centre ? 1 : 0.5,
                 }}
                 transition={{ duration: reduce ? 0 : 0.42, ease: EASE_OUT }}
-                style={{ zIndex: centre ? 2 : 1 }}
+                style={{ zIndex: centre ? 2 : 1, background: skill.tone[1] }}
                 className={
-                  "absolute inset-0 overflow-hidden rounded-q-lg border border-q-line bg-q-surface p-0 " +
+                  "absolute inset-0 overflow-hidden rounded-q-lg border border-q-line p-0 " +
                   (centre ? "cursor-default shadow-q-ambient" : "cursor-pointer hover:opacity-80")
                 }
               >
                 <img
+                  sizes="min(820px, 80vw)"
+                  srcSet={shotSrcSet(skill, i)}
                   src={shotUrl(skill, i)}
+                  decoding="async"
                   alt={centre ? shot.caption : ""}
                   draggable={false}
                   className="pointer-events-none size-full object-cover object-top"

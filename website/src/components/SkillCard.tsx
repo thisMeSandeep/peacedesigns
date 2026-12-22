@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { installCommand, shotUrl, skillPath, skills, type Skill } from "../catalog";
+import { installCommand, shotSrcSet, shotUrl, skillPath, skills, type Skill } from "../catalog";
 import { Command } from "./Command";
 import { ArrowRight, Check } from "./Icons";
 import { LiveShot } from "./LiveShot";
@@ -70,9 +70,13 @@ export function SkillCard({ skill, number, flip }: { skill: Skill; number: numbe
           <AnimatePresence initial={false}>
             <motion.img
               key={shot}
-              src={shotUrl(skill, shot)}
-              alt={skill.shots[shot].caption}
+              // Before src: Safari starts loading as soon as src is set.
               loading="lazy"
+              sizes="(min-width: 768px) min(660px, 55vw), 92vw"
+              srcSet={shotSrcSet(skill, shot)}
+              src={shotUrl(skill, shot)}
+              decoding="async"
+              alt={skill.shots[shot].caption}
               draggable={false}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

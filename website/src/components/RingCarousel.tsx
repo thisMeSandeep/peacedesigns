@@ -219,19 +219,20 @@ function RingCard({
   });
   const src = shotUrl(item.skill, item.shot);
   const face =
-    "ring-card absolute inset-0 overflow-hidden rounded-[12px] border border-q-line bg-q-surface";
+    "ring-card absolute inset-0 overflow-hidden rounded-[12px] border border-q-line";
+  const background = item.skill.tone[1]; // shows until the image arrives
   return (
     <div
       data-index={index}
       className="absolute inset-0 [transform-style:preserve-3d]"
       style={{ transform: `rotateY(${angle}deg) translateZ(${radius}px)` }}
     >
-      <div className={face}>
-        <img src={src} alt="" draggable={false} className="size-full object-cover object-top" />
+      <div className={face} style={{ background }}>
+        <img src={src} alt="" decoding="async" draggable={false} className="size-full object-cover object-top" />
         <motion.div className="absolute inset-0 bg-q-bg" style={{ opacity: veil }} />
       </div>
-      <div className={face} style={{ transform: "rotateY(180deg)" }}>
-        <img src={src} alt="" draggable={false} className="size-full object-cover object-top" />
+      <div className={face} style={{ background, transform: "rotateY(180deg)" }}>
+        <img src={src} alt="" decoding="async" draggable={false} className="size-full object-cover object-top" />
         <motion.div className="absolute inset-0 bg-q-bg" style={{ opacity: veil }} />
       </div>
     </div>

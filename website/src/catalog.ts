@@ -10,8 +10,16 @@ export const repoSlug = "thisMeSandeep/peacedesigns";
 /** Public asset URL that respects the build's SITE_BASE. */
 export const asset = (path: string) => import.meta.env.BASE_URL + path;
 
-export const shotUrl = (skill: Skill, index: number) =>
-  asset(`shots/${skill.id}-${index + 1}.jpg`);
+// Imported rather than served from public/, so each file gets a hashed name
+// that browsers can cache for good.
+const shotFiles = import.meta.glob<string>("./shots/*.webp", { eager: true, query: "?url", import: "default" });
+const shotWidths = [800, 1200, 1600] as const;
+
+export const shotUrl = (skill: Skill, index: number, width: (typeof shotWidths)[number] = 800) =>
+  shotFiles[`./shots/${skill.id}-${index + 1}-${width}.webp`];
+
+export const shotSrcSet = (skill: Skill, index: number) =>
+  shotWidths.map((w) => `${shotUrl(skill, index, w)} ${w}w`).join(", ");
 
 export const demoUrl = (skill: Skill) =>
   asset(`demos/${skill.id}/examples/${skill.example}.html`);

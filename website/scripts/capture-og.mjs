@@ -26,7 +26,7 @@ const css = `
   .home h1 { font-size: 76px; margin-top: 26px; width: 1000px; }
 `;
 const brand = `<div class="brand"><img src="${url("public/favicon.svg")}">Peace Designs</div>`;
-const shot = (id, style) => `<img class="shot" src="${url(`public/shots/${id}-1.jpg`)}" style="${style}">`;
+const shot = (id, style) => `<img class="shot" src="${url(`src/shots/${id}-1-1600.webp`)}" style="${style}">`;
 
 const cards = {
   home: `<div class="home">${brand}<h1>Design skills for developers and vibecoders</h1>

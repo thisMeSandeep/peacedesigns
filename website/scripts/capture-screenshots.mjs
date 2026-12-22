@@ -1,13 +1,14 @@
 // Renders the three gallery frames for every skill from its live demos.
 // Run after a skill's examples change:  npm run screenshots
 import { chromium } from "playwright";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const demos = path.join(root, "public/demos");
-const out = path.join(root, "public/shots");
+const out = path.join(root, "src/shots");
+const widths = [800, 1200, 1600]; // keep in step with shotWidths in src/catalog.ts
 
 // [skill, page, width (default 1080)] in the order of `shots` in src/skills.json.
 // Showcases fill the frame with their own colour. Every other page is shown as a
@@ -48,7 +49,29 @@ const browser = await chromium.launch({
 await Promise.all(skills.map(({ id }) => capture(id)));
 await browser.close();
 
+/** Resizes and encodes in the browser, so no image library is needed. */
+async function toWebp(page, png, width) {
+  const data = await page.evaluate(
+    async ([png, width]) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${png}`;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = Math.round((width * img.naturalHeight) / img.naturalWidth);
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/webp", 0.82);
+    },
+    [png, width],
+  );
+  if (!data.startsWith("data:image/webp")) throw new Error("This browser can't encode WebP");
+  return Buffer.from(data.split(",")[1], "base64");
+}
+
 async function capture(skill) {
+  const encoder = await browser.newPage();
   const page = await browser.newPage({ deviceScaleFactor: 2, reducedMotion: "reduce" });
   const own = frames.filter(([id]) => id === skill);
   for (const [i, [, file, width = 1080]] of own.entries()) {
@@ -64,8 +87,11 @@ async function capture(skill) {
         <img src="data:image/png;base64,${shot}" style="display:block;width:724px;margin:38px auto 0;border-radius:14px;box-shadow:0 0 0 1px #0000000f,0 24px 50px -16px #0005">`);
       await page.waitForFunction(() => document.images[0].complete);
     }
-    const dest = path.join(out, `${skill}-${i + 1}.jpg`);
-    await page.screenshot({ path: dest, type: "jpeg", quality: 82 });
-    console.log("✓", path.relative(root, dest));
+    const png = (await page.screenshot({ type: "png" })).toString("base64");
+    for (const w of widths) {
+      const dest = path.join(out, `${skill}-${i + 1}-${w}.webp`);
+      await writeFile(dest, await toWebp(encoder, png, w));
+      console.log("✓", path.relative(root, dest));
+    }
   }
 }

@@ -23,7 +23,7 @@ For a project site under a path such as `/peacedesigns/`, set the build environm
 
 - **Copy and data:** `src/skills.json` holds each skill's description, about text, what it builds, stack, starter prompt, live example and the labels and captions of its three gallery frames. The app and the build script both read it.
 - **Live demos:** when a skill's examples change, refresh its files in `public/demos/<skill-id>/`.
-- **Gallery frames:** `public/shots/<skill-id>-{1,2,3}.jpg` are rendered from those demos. Re-render them with `npm run screenshots` (the list of pages is at the top of `scripts/capture-screenshots.mjs`). If Playwright's own browser isn't installed, point `CHROMIUM_PATH` at any Chromium.
+- **Gallery frames:** `src/shots/<skill-id>-{1,2,3}-{800,1200,1600}.webp` are rendered from those demos. Re-render them with `npm run screenshots` (the list of pages is at the top of `scripts/capture-screenshots.mjs`). If Playwright's own browser isn't installed, point `CHROMIUM_PATH` at any Chromium.
 - **Search and sharing:** titles, descriptions, share tags and structured data come from `src/seo.ts`, which also holds the site's address. Re-render the share images in `public/og/` with `npm run og`.
 
 Install commands target the published peacedesigns skills repository, independent of where the site is hosted.
