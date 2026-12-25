@@ -1,6 +1,8 @@
 # Quiet UI
 
-Teaches an AI coding agent to build minimal, clean, sleek UI components, and the pages made from them. The frame stays quiet and colour goes to content:
+Teaches an AI coding agent to build minimal, clean, sleek UI components, and the pages made from them. The user comes first, the frame stays quiet, and colour points at what matters:
+- Pages built around the questions people arrive with. Tables sort by any column, search as you type with matches marked, and open on what needs action.
+- Colour for anything urgent or different, and headings clearly larger than their content.
 - Neutral chrome, with depth from small tone steps and hairline borders instead of shadows.
 - Nested "frame" cards, pill controls and tinted status badges.
 - One sans-serif at two weights, generous whitespace, and motion that confirms rather than performs.
@@ -13,13 +15,15 @@ Open `assets/demo.html` to see every component, with theme and tone switches. `a
 
 ```
 quiet-ui/
-├── SKILL.md                      the rules: seven principles, surface ladder, values, workflow, checklist
+├── SKILL.md                      the rules: eight principles, surface ladder, values, workflow, checklist
 ├── references/
+│   ├── usability.md              how pages must behave, a hands-on test, and a TanStack Table recipe
 │   ├── components.md             anatomy, markup and states for each component
 │   ├── patterns.md               composing components into landing, dashboard, settings, docs, auth, pricing pages
 │   └── tailwind.md               v4/v3 setup, class recipes, shadcn mapping, chart-library settings
 └── assets/
     ├── quiet-ui.css              canonical tokens + components (light, dark, warm)
+    ├── quiet-table.js            sort, search and filter for plain HTML tables
     ├── tailwind-v4.css           Tailwind v4 preset (@theme colours, radii, shadows)
     ├── tailwind-v3-plugin.js     Tailwind v3 plugin with the same names
     ├── demo.html                 reference sheet of every component

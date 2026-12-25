@@ -89,8 +89,8 @@
         <button class="q-side-item" style="border:0;background:none;font:inherit;width:100%" id="themeBtn"><svg class="q-icon"><use href="#i-moon"/></svg>Dark mode</button>
       </nav>
       <div class="user">
-        <span class="q-avatar" style="--_bg:var(--q-tint-accent);--_c:var(--q-accent-ink)">AR</span>
-        <div style="min-width:0;flex:1"><div class="q-h4 q-clamp-1">Ana Ruiz</div><div class="q-micro q-clamp-1">Northfold · Admin</div></div>
+        <span class="q-avatar" data-hue="1">AR</span>
+        <div style="min-width:0;flex:1"><div class="q-list__title q-clamp-1">Ana Ruiz</div><div class="q-micro q-clamp-1">Northfold · Admin</div></div>
       </div>
     </aside>
 
@@ -137,7 +137,7 @@
         <section class="q-card" style="padding:8px" aria-labelledby="vol-t">
           <div class="q-card-head" style="padding:12px 12px 0;margin-bottom:12px">
             <div>
-              <h2 class="q-h4" id="vol-t">Processed volume</h2>
+              <h2 class="q-h3" id="vol-t">Processed volume</h2>
               <div class="q-metric" style="margin-top:6px"><span class="q-metric__value">1.84 TB</span><span class="q-delta">+9.1%</span></div>
             </div>
             <ul class="q-legend" style="margin-top:4px"><li><span class="q-swatch" style="--_c:var(--q-c1)"></span>EU</li><li><span class="q-swatch" style="--_c:var(--q-c2)"></span>US</li><li><span class="q-swatch" style="--_c:var(--q-c4)"></span>APAC</li></ul>
@@ -178,7 +178,7 @@
         <!-- Usage: progress rows and a stacked meter -->
         <section class="q-card" aria-labelledby="use-t">
           <div class="q-card-head">
-            <div><h2 class="q-h4" id="use-t">Plan usage</h2><p class="q-desc">Resets in 9 days</p></div>
+            <div><h2 class="q-h3" id="use-t">Plan usage</h2><p class="q-desc">Resets in 9 days</p></div>
             <span class="q-badge q-badge--accent"><svg class="q-icon"><use href="#i-bolt"/></svg>Scale</span>
           </div>
           <div class="q-stack" style="--gap:18px">
@@ -206,32 +206,43 @@
         </section>
       </div>
 
-      <!-- Table card -->
-      <section class="q-card q-card--flush wide" aria-labelledby="pl-t">
-        <div class="q-row" style="justify-content:space-between;padding:16px 16px 12px">
-          <div class="q-row" style="--gap:12px"><h2 class="q-h4" id="pl-t">Pipelines</h2><span class="q-badge q-num">8</span></div>
-          <div class="q-row">
-            <button class="q-chip" aria-pressed="true">All</button>
-            <button class="q-chip" aria-pressed="false">Running</button>
-            <button class="q-chip" aria-pressed="false">Failing</button>
-          </div>
+      <!-- Table card. Opens on what needs someone: failing first. Search, chips, select and headers all work (quiet-table.js) -->
+      <section class="q-card q-card--flush wide" aria-labelledby="pl-t" data-table>
+        <div class="q-row" style="--gap:12px;padding:16px 16px 12px"><h2 class="q-h3" id="pl-t">Pipelines</h2><span class="q-badge q-num" data-table-count role="status">8</span></div>
+        <div class="q-toolbar">
+          <div class="q-field-wrap"><svg class="q-icon"><use href="#i-search"/></svg><input class="q-field" type="search" placeholder="Search pipeline, owner or status" aria-label="Search pipelines" data-table-search></div>
+          <button class="q-chip" aria-pressed="true" data-table-filter="status" value="">All</button>
+          <button class="q-chip" aria-pressed="false" data-table-filter="status" value="failing"><span class="q-dot" style="--_c:var(--q-danger)"></span>Failing</button>
+          <button class="q-chip" aria-pressed="false" data-table-filter="status" value="queued"><span class="q-dot" style="--_c:var(--q-warning)"></span>Queued</button>
+          <button class="q-chip" aria-pressed="false" data-table-filter="status" value="running"><span class="q-dot"></span>Running</button>
+          <select class="q-field q-select" aria-label="Owner" data-table-filter="owner"><option value="">Any owner</option><option>Ana Ruiz</option><option>Jun Li</option><option>Marco Keller</option><option>Priya Nair</option></select>
+          <button class="q-btn q-btn--ghost q-btn--sm" data-table-clear hidden>Clear</button>
         </div>
         <div class="q-table-wrap">
           <table class="q-table q-table--inset q-table--hover">
-            <thead><tr><th>Pipeline</th><th>Owner</th><th>Status</th><th class="q-num">Runs</th><th class="q-num">p50</th><th style="min-width:160px">Share of runs</th><th><span class="q-sr">Actions</span></th></tr></thead>
+            <thead><tr><th><button class="q-sort">Pipeline</button></th><th aria-sort="descending" data-first="descending"><button class="q-sort">Status</button></th><th><button class="q-sort">Owner</button></th><th data-first="descending"><button class="q-sort">Last run</button></th><th class="q-num" data-first="descending"><button class="q-sort">Runs</button></th><th style="min-width:160px" data-first="descending"><button class="q-sort">Share of runs</button></th><th><span class="q-sr">Actions</span></th></tr></thead>
             <tbody>
-              <tr><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c1)"></span>Invoice sync</span></td><td><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" style="--_bg:var(--q-tint-accent);--_c:var(--q-accent-ink)">AR</span>Ana Ruiz</span></td><td><span class="q-badge q-badge--success"><span class="q-dot"></span>Running</span></td><td class="q-num">21,480</td><td class="q-num">3m 40s</td><td><div class="q-progress"><span style="--value:45%;--_c:var(--q-c1)"></span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Invoice sync"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
-              <tr><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c3)"></span>Search reindex</span></td><td><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" style="--_bg:var(--q-tint-violet);--_c:var(--q-c2)">PN</span>Priya Nair</span></td><td><span class="q-badge q-badge--danger">Failing</span></td><td class="q-num">12,032</td><td class="q-num">6m 02s</td><td><div class="q-progress"><span style="--value:25%;--_c:var(--q-c3)"></span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Search reindex"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
-              <tr><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c5)"></span>Nightly export</span></td><td><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" style="--_bg:var(--q-tint-success);--_c:var(--q-success-ink)">MK</span>Marco Keller</span></td><td><span class="q-badge q-badge--warning">Queued</span></td><td class="q-num">9,118</td><td class="q-num">2m 15s</td><td><div class="q-progress"><span style="--value:19%;--_c:var(--q-c5)"></span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Nightly export"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
-              <tr><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c6)"></span>Audit rollup</span></td><td><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm">JL</span>Jun Li</span></td><td><span class="q-badge">Idle</span></td><td class="q-num">5,580</td><td class="q-num">1m 48s</td><td><div class="q-progress"><span style="--value:11%;--_c:var(--q-c6)"></span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Audit rollup"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="failing" data-owner="Priya Nair" data-attention="danger"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c3)"></span><span data-search>Search reindex</span></span></td><td data-value="4"><span class="q-badge q-badge--danger"><span data-search>Failing</span></span></td><td data-value="Priya Nair"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="2" aria-hidden="true">PN</span><span data-search>Priya Nair</span></span></td><td data-value="-12">12 min ago</td><td class="q-num" data-value="12032">12,032</td><td data-value="25"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:25%;--_c:var(--q-c3)"></span></div><span class="q-num" style="min-width:3ch">25%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Search reindex"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="failing" data-owner="Jun Li" data-attention="danger"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c1)"></span><span data-search>Card retries</span></span></td><td data-value="4"><span class="q-badge q-badge--danger"><span data-search>Failing</span></span></td><td data-value="Jun Li"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="3" aria-hidden="true">JL</span><span data-search>Jun Li</span></span></td><td data-value="-134">2 h ago</td><td class="q-num" data-value="1204">1,204</td><td data-value="3"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:3%;--_c:var(--q-c1)"></span></div><span class="q-num" style="min-width:3ch">3%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Card retries"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="queued" data-owner="Marco Keller"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c5)"></span><span data-search>Nightly export</span></span></td><td data-value="3"><span class="q-badge q-badge--warning"><span data-search>Queued</span></span></td><td data-value="Marco Keller"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="5" aria-hidden="true">MK</span><span data-search>Marco Keller</span></span></td><td data-value="-185">3 h ago</td><td class="q-num" data-value="7118">7,118</td><td data-value="15"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:15%;--_c:var(--q-c5)"></span></div><span class="q-num" style="min-width:3ch">15%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Nightly export"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="queued" data-owner="Ana Ruiz"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c1)"></span><span data-search>Tax rates</span></span></td><td data-value="3"><span class="q-badge q-badge--warning"><span data-search>Queued</span></span></td><td data-value="Ana Ruiz"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="1" aria-hidden="true">AR</span><span data-search>Ana Ruiz</span></span></td><td data-value="-310">5 h ago</td><td class="q-num" data-value="864">864</td><td data-value="2"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:2%;--_c:var(--q-c1)"></span></div><span class="q-num" style="min-width:3ch">2%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Tax rates"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="running" data-owner="Ana Ruiz"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c1)"></span><span data-search>Invoice sync</span></span></td><td data-value="2"><span class="q-badge q-badge--success"><span class="q-dot"></span><span data-search>Running</span></span></td><td data-value="Ana Ruiz"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="1" aria-hidden="true">AR</span><span data-search>Ana Ruiz</span></span></td><td data-value="-1">1 min ago</td><td class="q-num" data-value="21480">21,480</td><td data-value="44"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:44%;--_c:var(--q-c1)"></span></div><span class="q-num" style="min-width:3ch">44%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Invoice sync"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="running" data-owner="Priya Nair"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c3)"></span><span data-search>Synonym refresh</span></span></td><td data-value="2"><span class="q-badge q-badge--success"><span class="q-dot"></span><span data-search>Running</span></span></td><td data-value="Priya Nair"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="2" aria-hidden="true">PN</span><span data-search>Priya Nair</span></span></td><td data-value="-4">4 min ago</td><td class="q-num" data-value="2310">2,310</td><td data-value="5"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:5%;--_c:var(--q-c3)"></span></div><span class="q-num" style="min-width:3ch">5%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Synonym refresh"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="idle" data-owner="Jun Li"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c5)"></span><span data-search>Audit rollup</span></span></td><td data-value="1"><span class="q-badge"><span data-search>Idle</span></span></td><td data-value="Jun Li"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="3" aria-hidden="true">JL</span><span data-search>Jun Li</span></span></td><td data-value="-1560">Yesterday</td><td class="q-num" data-value="2980">2,980</td><td data-value="6"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:6%;--_c:var(--q-c5)"></span></div><span class="q-num" style="min-width:3ch">6%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Audit rollup"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
+              <tr data-status="idle" data-owner="Marco Keller"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c5)"></span><span data-search>Archive cleanup</span></span></td><td data-value="1"><span class="q-badge"><span data-search>Idle</span></span></td><td data-value="Marco Keller"><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="5" aria-hidden="true">MK</span><span data-search>Marco Keller</span></span></td><td data-value="-4400">3 days ago</td><td class="q-num" data-value="222">222</td><td data-value="1"><div class="q-row" style="--gap:10px;flex-wrap:nowrap"><div class="q-progress" style="flex:1" aria-hidden="true"><span style="--value:1%;--_c:var(--q-c5)"></span></div><span class="q-num" style="min-width:3ch">1%</span></div></td><td style="text-align:right"><button class="q-btn q-btn--ghost q-btn--icon q-btn--sm" aria-label="Actions for Archive cleanup"><svg class="q-icon"><use href="#i-more"/></svg></button></td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="q-empty" data-table-empty hidden>
+          <h3 class="q-h4">No pipelines match</h3>
+          <p class="q-desc">Try a shorter search, or remove the filters.</p>
+          <div class="q-row"><button class="q-btn q-btn--outline q-btn--sm" data-table-reset>Clear search and filters</button></div>
         </div>
       </section>
 
       <div class="row-3">
         <section class="q-card" aria-labelledby="act-t">
-          <div class="q-card-head" style="margin-bottom:4px"><h2 class="q-h4" id="act-t">Recent activity</h2><a class="q-link q-link--plain q-small" href="#">View all</a></div>
+          <div class="q-card-head" style="margin-bottom:4px"><h2 class="q-h3" id="act-t">Recent activity</h2><a class="q-link q-link--plain q-small" href="#">View all</a></div>
           <ul class="q-list">
             <li><span class="q-icon-tile q-icon-tile--sm q-icon-tile--tint" style="--_bg:var(--q-tint-danger);--_c:var(--q-danger-ink)"><svg class="q-icon"><use href="#i-alert"/></svg></span><div class="q-list__main"><div class="q-list__title">Search reindex failed on shard 4</div><div class="q-list__meta">Timeout after 6m · 12 min ago</div></div><button class="q-btn q-btn--outline q-btn--sm">Retry</button></li>
             <li><span class="q-icon-tile q-icon-tile--sm"><svg class="q-icon"><use href="#i-git"/></svg></span><div class="q-list__main"><div class="q-list__title">Invoice sync deployed v2.14</div><div class="q-list__meta">Ana Ruiz · 1 h ago</div></div></li>
@@ -249,14 +260,12 @@
   </div>
 </div>
 
+<script src="../quiet-table.js"></script>
 <script>
   document.getElementById('themeBtn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
   document.querySelectorAll('.q-seg[role="tablist"]').forEach(list => list.addEventListener('click', e => {
     const tab = e.target.closest('[role="tab"]'); if (!tab) return;
     list.querySelectorAll('[role="tab"]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
-  }));
-  document.querySelectorAll('button.q-chip').forEach(c => c.addEventListener('click', () => {
-    c.parentElement.querySelectorAll('.q-chip').forEach(o => o.setAttribute('aria-pressed', String(o === c)));
   }));
   document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 </script>

@@ -31,12 +31,12 @@
     "category": "Interface style",
     "description": "Build calm interfaces with subtle surfaces, clear hierarchy, and colour where it counts.",
     "about": [
-      "A quiet frame for vivid content. Backgrounds, cards, buttons and navigation stay neutral, nearly flat and generously spaced. Colour is saved for what carries meaning: a chart line, a status, a delta, one standout moment per page.",
+      "A quiet frame for vivid content. Backgrounds, cards, buttons and navigation stay neutral, nearly flat and generously spaced. Colour is saved for what carries meaning, so whatever needs attention stands out: a failing status, an overdue item, a chart line.",
       "Depth comes from small tone steps and hairline borders instead of shadows, and type does the work of hierarchy with one family at two weights. The skill covers the components and how they combine into landing pages, dashboards, settings and docs. This website is built with it."
     ],
     "builds": [
       "Frame cards, pill buttons and tinted badges",
-      "Stat tiles, chart cards and tables",
+      "Stat tiles, chart cards, and tables that sort, search and filter",
       "Sidebars, menus, forms and dialogs",
       "Landing, dashboard, settings and docs pages"
     ],

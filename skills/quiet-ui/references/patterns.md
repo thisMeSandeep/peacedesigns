@@ -1,6 +1,6 @@
 # Composition patterns
 
-How components combine into sections and whole pages. Read this whenever you build more than one component, or any full page. The components are in `components.md`. `assets/examples/landing.html` and `assets/examples/dashboard.html` are two complete pages built only from them.
+How components combine into sections and whole pages. Read this whenever you build more than one component, or any full page. For a product page read `usability.md` first: it decides what the page must do, and this file arranges it. The components are in `components.md`. `assets/examples/landing.html` and `assets/examples/dashboard.html` are two complete pages built only from them.
 
 ## Contents
 1. The grammar: rules that hold on every page
@@ -18,6 +18,9 @@ How components combine into sections and whole pages. Read this whenever you bui
 ---
 
 ## 1. The grammar
+
+### The user's questions decide the layout
+Write down the two or three questions people bring to the page. The first one gets the top left and the strongest contrast. Anything that answers none of them moves down, moves to a detail page, or goes.
 
 ### Pick a canvas model
 - **Marketing canvas:** white page (or warm paper with `data-tone="warm"`). Cards are white with hairlines; the grey lives *inside* them (frame stages, panels). Sections are separated by space, not backgrounds.
@@ -45,11 +48,13 @@ A region is a card, a section, a dialog, or a page header. Each region has **at 
 ### Colour budget per screen
 Count the coloured things on one screen. They should all be one of:
 1. **Data:** chart series, swatches, share bars.
-2. **State:** tinted badges, deltas, dots, a switch that's on.
-3. **Identity:** logos, avatars.
+2. **Attention and state:** tinted badges, attention rows, deltas, dots, a switch that's on.
+3. **Identity:** logos, avatars, badges with a `data-hue`.
 4. **The loud moment:** one per screen, at most two per page. Examples: the hero glow, a tinted quote with one bold shape, a coloured pricing stage, a gradient band.
 
 If something coloured is none of these (a tinted card background "for variety", a coloured heading, a coloured icon in every feature title), make it neutral.
+
+Then check the other way round: anything urgent, overdue, failing or new that is still grey needs a colour. The budget limits decoration, never meaning.
 
 **Keep series colours consistent:** if EU is blue in the chart, it's blue in the legend, the stat tile, the table swatch and the share bar.
 
@@ -134,7 +139,9 @@ Rules:
   - The delta's colour follows meaning: a longer duration is `--down`.
 - **Chart card:** `q-card` with 8px padding. The header (with 12px inner padding) holds the title, metric and delta on the left and the legend or a `q-seg--sm` on the right. Below it, a `q-panel` holds the `q-plot` or `q-bars`, with stat tiles under the plot that double as the legend.
 - **Usage or limits card:** label-and-value rows over `q-progress` bars (warning colour near the limit, plus a `q-micro` warning in warning ink), a `q-meter` for composition, and one secondary block button.
-- **Table card:** `q-card--flush`. A title row holds the title, a count badge and filter chips. The table below uses the quiet-table rules (`components.md`).
+- **Order:** what needs action comes before what is merely interesting. If something is failing, it shows without scrolling: in a KPI with a coloured count, at least.
+- **Card titles** are `q-h3` (20px), clearly larger than the 13–14px content.
+- **Table card:** `q-card--flush`. A title row holds the title and a count badge; a `q-toolbar` under it holds the search field, filter chips and a person select. It opens with failing rows first, and every header sorts (`usability.md` §2).
 - **Activity and empty:** a list with tinted icon tiles per event type and inline "Retry" outline buttons. Empty regions get a `q-empty` with a primary small action.
 - **Spacing:** cards are 12px apart, with 28–32px under the page header.
 - **The loud moment** in a dashboard is usually the main chart itself. Don't add glows.
@@ -172,9 +179,11 @@ Rules:
 ## 5. List and detail
 
 - **List page:**
-  - The header has a title, a count badge, and on the right a search field, a filter `q-btn--outline` that opens a popover, and the primary "New".
-  - The body is a table card or a list card.
-  - Pagination goes at the bottom right: `q-small` "1–20 of 248", then two outline icon buttons.
+  - The header has a title, a count badge, and the primary "New" on the right.
+  - Under it, a `q-toolbar`: a search field that filters as you type, one-click filters for status and person, and Clear. Put rarer filters behind a `q-btn--outline` that opens a popover, with the number applied on the button.
+  - The body is a table card with sortable headers, or a list card with a sort select. It opens on what needs action, or newest first.
+  - All of it follows `usability.md` §2. This is the page people use most, so get it right first.
+  - Pagination (sort and search cover every page, not the visible one) goes at the bottom right: `q-small` "1–20 of 248", then two outline icon buttons.
 - **Detail:**
   - **Opens as a drawer:** a right-side raised panel, 420–520px wide, `--q-sh-lg`, with a 16px radius on its left corners and an 8px inset from the viewport. Or it opens as a full page with crumbs.
   - **Drawer header:** the title, a status badge and a ghost close button.
@@ -236,7 +245,7 @@ Rules:
 For a component library, templates, integrations or an icon set:
 - **Left rail:** a `q-sidebar` of categories with `q-side-item__count` counts, sticky.
 - **Right:** a `q-grid` (`--min: 280px`) of `a.q-frame` cards. Each has a stage showing the item at a real size, a caption with title + badge ("New") + a one-line `q-clamp-1` description, and corner controls (a "Pro" badge, a ghost bookmark button).
-- **Above the grid:** a search field and a `q-seg` for sort or view.
+- **Above the grid:** a search field that filters as you type and marks matches, and a `q-seg` for sort or view.
 - **Hover:** the frame border darkens with the sm shadow, and the arrow or copy button in the caption fades in.
 
 ---
@@ -257,6 +266,9 @@ For a component library, templates, integrations or an icon set:
 ## 11. Page review
 
 Before handing over a page, check:
+- [ ] It passes the hands-on test in `usability.md` §7
+- [ ] What needs attention is coloured and near the top
+- [ ] Page, card and caption titles are each clearly larger than the content under them
 - [ ] The canvas model is clear, and every nesting level alternates tone (write it down: canvas → card → panel → tile)
 - [ ] The colour budget holds: every coloured thing is data, state, identity, or the one loud moment
 - [ ] Each region has at most one primary action

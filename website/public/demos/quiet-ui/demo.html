@@ -16,7 +16,7 @@
   .sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 56px 40px; padding-bottom: 96px; }
   .sheet > section { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding-top: 16px; border-top: 1px solid var(--q-line); }
   .sheet > section.wide { grid-column: 1 / -1; }
-  .sheet h2 { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: -.006em; }
+  .sheet h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -.017em; }
   .sheet h2 + p { margin: -8px 0 4px; color: var(--q-text-3); font-size: 13px; }
   .demo-menu-wrap { position: relative; }
   .mini-ui { width: 100%; max-width: 260px; padding: 12px; border: 1px solid var(--q-line); border-radius: 12px; background: var(--q-surface); box-shadow: var(--q-sh-sm); font-size: 13px; }
@@ -148,6 +148,25 @@
           <span class="q-icon-tile q-icon-tile--tint"><svg class="q-icon"><use href="#i-bolt"/></svg></span>
           <span class="q-icon-tile q-icon-tile--tint" style="--_bg:var(--q-tint-success);--_c:var(--q-success-ink)"><svg class="q-icon"><use href="#i-check"/></svg></span>
           <span class="q-icon-tile q-icon-tile--tint" style="--_bg:var(--q-tint-violet);--_c:var(--q-c2)"><svg class="q-icon"><use href="#i-spark"/></svg></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Attention and identity</h2>
+        <p>Status hues say how urgent. Identity hues tell people, teams and types apart, the same on every page.</p>
+        <div class="q-row">
+          <span class="q-badge q-badge--danger">Critical</span>
+          <span class="q-badge q-badge--warning">Overdue 2 d</span>
+          <span class="q-badge q-badge--accent">New</span>
+          <span class="q-badge q-badge--success">Resolved</span>
+          <span class="q-badge">Closed</span>
+        </div>
+        <div class="q-row">
+          <span class="q-avatar" data-hue="1">AR</span><span class="q-avatar" data-hue="2">PN</span><span class="q-avatar" data-hue="3">JL</span><span class="q-avatar" data-hue="4">TO</span><span class="q-avatar" data-hue="5">MK</span><span class="q-avatar" data-hue="6">SV</span>
+        </div>
+        <div class="q-row">
+          <span class="q-badge" data-hue="1">Network</span><span class="q-badge" data-hue="2">Storage</span><span class="q-badge" data-hue="5">Payments</span>
+          <span class="q-small">Search match: <mark class="q-mark">Pri</mark>ya Nair</span>
         </div>
       </section>
 
@@ -325,7 +344,7 @@
         <p>Gridlines at 6%, no axis lines, 2px line, gradient area, dashed forecast.</p>
         <div class="q-card">
           <div class="q-card-head" style="margin-bottom:8px">
-            <div><h3 class="q-h4">Active users</h3><div class="q-metric" style="margin-top:6px"><span class="q-metric__value">12.4k</span><span class="q-delta">+8.2%</span></div></div>
+            <div><h3 class="q-h3">Active users</h3><div class="q-metric" style="margin-top:6px"><span class="q-metric__value">12.4k</span><span class="q-delta">+8.2%</span></div></div>
             <ul class="q-legend"><li><span class="q-swatch" style="--_c:var(--q-c3)"></span>Actual</li><li><span class="q-swatch" style="--_c:var(--q-c2)"></span>Forecast</li></ul>
           </div>
           <div class="q-plot" style="--h:150px" role="img" aria-label="Active users rising from 4k in July to 12.4k in October, forecast to 14.5k in December">
@@ -360,18 +379,26 @@
 
       <section class="wide">
         <h2>Table</h2>
-        <p>Small grey headers, tabular numbers right-aligned, hairline rows, status as tinted badges, a share bar for colour.</p>
-        <div class="q-card q-card--flush">
+        <p>Sorts by any column, searches as you type with matches marked, and filters. The row that needs someone is tinted and starts at the top.</p>
+        <div class="q-card q-card--flush" data-table>
+          <div class="q-toolbar" style="padding-top:16px">
+            <div class="q-field-wrap"><svg class="q-icon"><use href="#i-search"/></svg><input class="q-field" type="search" placeholder="Search pipeline, owner or status" aria-label="Search pipelines" value="na" data-table-search></div>
+            <select class="q-field q-select" aria-label="Owner" data-table-filter="owner"><option value="">Any owner</option><option>Ana Ruiz</option><option>Marco Keller</option><option>Priya Nair</option></select>
+            <button class="q-btn q-btn--ghost q-btn--sm" data-table-clear hidden>Clear</button>
+            <span class="q-spacer"></span>
+            <span class="q-small q-num" data-table-count role="status"></span>
+          </div>
           <div class="q-table-wrap">
             <table class="q-table q-table--inset q-table--hover">
-              <thead><tr><th>Pipeline</th><th>Owner</th><th>Status</th><th class="q-num">Runs</th><th style="width:28%">Share of runs</th></tr></thead>
+              <thead><tr><th><button class="q-sort">Pipeline</button></th><th><button class="q-sort">Owner</button></th><th aria-sort="descending" data-first="descending"><button class="q-sort">Status</button></th><th class="q-num" data-first="descending"><button class="q-sort">Runs</button></th><th style="width:28%" data-first="descending"><button class="q-sort">Share of runs</button></th></tr></thead>
               <tbody>
-                <tr><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c1)"></span>Nightly import</span></td><td>Ana Ruiz</td><td><span class="q-badge q-badge--success"><span class="q-dot"></span>Running</span></td><td class="q-num">1,284</td><td><div class="q-progress"><span style="--value:72%;--_c:var(--q-c1)"></span></div></td></tr>
-                <tr><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c2)"></span>Invoice sync</span></td><td>Marco Keller</td><td><span class="q-badge">Idle</span></td><td class="q-num">412</td><td><div class="q-progress"><span style="--value:31%;--_c:var(--q-c2)"></span></div></td></tr>
-                <tr><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c5)"></span>Search reindex</span></td><td>Priya Nair</td><td><span class="q-badge q-badge--warning">Queued</span></td><td class="q-num">158</td><td><div class="q-progress"><span style="--value:12%;--_c:var(--q-c5)"></span></div></td></tr>
+                <tr data-owner="Priya Nair" data-attention="danger"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c5)"></span><span data-search>Search reindex</span></span></td><td><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="2" aria-hidden="true">PN</span><span data-search>Priya Nair</span></span></td><td data-value="4"><span class="q-badge q-badge--danger"><span data-search>Failing</span></span></td><td class="q-num" data-value="158">158</td><td data-value="12"><div class="q-progress"><span style="--value:12%;--_c:var(--q-c5)"></span></div></td></tr>
+                <tr data-owner="Ana Ruiz"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c1)"></span><span data-search>Nightly import</span></span></td><td><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="1" aria-hidden="true">AR</span><span data-search>Ana Ruiz</span></span></td><td data-value="2"><span class="q-badge q-badge--success"><span data-search>Running</span></span></td><td class="q-num" data-value="1284">1,284</td><td data-value="72"><div class="q-progress"><span style="--value:72%;--_c:var(--q-c1)"></span></div></td></tr>
+                <tr data-owner="Marco Keller"><td class="q-cell-strong"><span class="q-row" style="--gap:8px"><span class="q-swatch" style="--_c:var(--q-c2)"></span><span data-search>Invoice sync</span></span></td><td><span class="q-row" style="--gap:8px"><span class="q-avatar q-avatar--sm" data-hue="5" aria-hidden="true">MK</span><span data-search>Marco Keller</span></span></td><td data-value="1"><span class="q-badge"><span data-search>Idle</span></span></td><td class="q-num" data-value="412">412</td><td data-value="31"><div class="q-progress"><span style="--value:31%;--_c:var(--q-c2)"></span></div></td></tr>
               </tbody>
             </table>
           </div>
+          <div class="q-empty" data-table-empty hidden><h3 class="q-h4">No pipelines match</h3><p class="q-desc">Try a shorter search, or remove the filters.</p><div class="q-row"><button class="q-btn q-btn--outline q-btn--sm" data-table-reset>Clear search and filters</button></div></div>
         </div>
       </section>
 
@@ -514,7 +541,7 @@
           <div class="q-card q-card--sunken" style="display:grid;place-items:center;padding:28px 16px">
             <div class="q-card q-stack" style="--gap:14px;width:100%;max-width:340px;padding:24px">
               <a class="q-brand" href="#" style="margin:0"><svg><use href="#i-mark"/></svg>Fernwell</a>
-              <div><h3 class="q-h2" style="font-size:22px">Welcome back</h3><p class="q-desc" style="margin-top:4px">Log in to your workspace.</p></div>
+              <div><h3 class="q-h2">Welcome back</h3><p class="q-desc" style="margin-top:4px">Log in to your workspace.</p></div>
               <div><label class="q-label" for="a-mail">Email</label><input class="q-field" id="a-mail" type="email" placeholder="you@company.com"></div>
               <button class="q-btn q-btn--primary q-btn--block">Continue</button>
               <div class="q-or">or</div>
@@ -584,6 +611,7 @@
   </div>
 </div>
 
+<script src="./quiet-table.js"></script>
 <script>
   const root = document.documentElement;
   // Theme and tone switches (segmented radio groups)
@@ -603,7 +631,7 @@
   }));
   // Switches and chips
   document.querySelectorAll('.q-switch').forEach(s => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
-  document.querySelectorAll('button.q-chip').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
+  document.querySelectorAll('button.q-chip:not([data-table-filter])').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'))));
   // Slider fill
   const rng = document.getElementById('rng'), rngv = document.getElementById('rngv');
   rng.addEventListener('input', () => { rng.style.setProperty('--_p', (rng.value / rng.max * 100) + '%'); rngv.textContent = rng.value + 'px'; });

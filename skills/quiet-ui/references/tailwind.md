@@ -60,10 +60,10 @@ Written below as `{motion}`.
 | Page | `bg-q-bg font-q text-[15px] leading-normal text-q-text antialiased` |
 | App canvas | `bg-q-sunken` on the shell; content sits in white cards or a white sheet |
 | Display (hero) | `text-[length:clamp(40px,6.2vw,68px)] font-medium leading-[1.04] tracking-[-0.04em] text-balance` |
-| H1 (section) | `text-[length:clamp(30px,4.2vw,46px)] font-medium leading-[1.08] tracking-[-0.032em] text-balance` |
-| H2 (page title) | `text-[length:clamp(22px,2.4vw,28px)] font-medium leading-tight tracking-[-0.022em]` |
-| H3 (card title) | `text-base font-medium tracking-[-0.011em]` |
-| H4 (small title) | `text-sm font-medium` |
+| H1 (section) | `text-[length:clamp(32px,4.2vw,46px)] font-medium leading-[1.08] tracking-[-0.032em] text-balance` |
+| H2 (page title) | `text-[length:clamp(28px,3vw,34px)] font-medium leading-[1.15] tracking-[-0.028em]` |
+| H3 (card title) | `text-xl leading-[1.3] font-medium tracking-[-0.017em]` |
+| H4 (caption title) | `text-base leading-[1.4] font-medium tracking-[-0.011em]` |
 | Lead | `text-[length:clamp(16px,1.5vw,18px)] leading-relaxed text-q-text-3 text-pretty` |
 | Description | `text-sm leading-normal text-q-text-3` |
 | Meta / micro | `text-xs text-q-text-3` |
@@ -112,7 +112,7 @@ Written below as `{motion}`.
 | Interactive card | card + `transition-[border-color,box-shadow] duration-200 hover:border-q-line-2 hover:shadow-q-sm` |
 | Frame (outer) | `flex flex-col rounded-q-xl border border-q-line bg-q-surface p-1.5` |
 | Frame stage | `relative grid min-h-[200px] place-items-center overflow-hidden rounded-q-inset border border-q-line bg-q-sunken p-5` |
-| Frame caption | `flex flex-col gap-1 px-3.5 pb-3 pt-3.5` with title `text-sm font-medium` and desc `text-sm text-q-text-3` |
+| Frame caption | `flex flex-col gap-1 px-3.5 pb-3 pt-3.5` with title `text-base font-medium` and desc `text-sm text-q-text-3` |
 | Panel (grey well) | `rounded-q-md bg-q-sunken p-4` |
 | Stat tile | `flex flex-col gap-1 rounded-q-sm bg-q-surface px-3 py-2.5`; label `flex items-center gap-1.5 text-xs text-q-text-3`; value `text-[15px] font-medium tabular-nums text-q-text` |
 | Metric | value `text-[length:clamp(26px,3vw,32px)] font-medium leading-none tracking-[-0.03em] tabular-nums` + delta beside it |
@@ -121,6 +121,11 @@ Written below as `{motion}`.
 | List row | `flex min-h-12 items-center gap-3 border-t border-q-line py-2.5 first:border-t-0` |
 | Table head cell | `h-9 border-b border-q-line px-3 text-left text-xs font-medium text-q-text-3` |
 | Table cell | `h-11 border-b border-q-line px-3 text-[13px] tabular-nums text-q-text-2` (numbers `text-right`) |
+| Sort header | use `.q-sort` on a `<button>` in the `<th>`; its arrow follows `aria-sort` |
+| Search match | `rounded-[3px] bg-[color-mix(in_srgb,var(--q-warning)_34%,transparent)] py-px text-q-text` on `<mark>` |
+| Identity hue | `data-hue="1"`…`"6"` on `.q-avatar` or `.q-badge` |
+
+Tables need sorting, search and filters, not only these classes: see `usability.md` §2, and §9 for a TanStack Table recipe.
 
 ### Navigation and overlays
 
@@ -217,7 +222,7 @@ Then restyle these components, keeping their structure:
 - **Switch:** `data-[state=checked]:bg-q-accent` and a white thumb.
 - **Input:** the text field recipe.
 - **DropdownMenu:** content gets the menu recipe, items the menu item recipe.
-- **Table:** the table cell recipes.
+- **Table:** the table cell recipes, driven by TanStack Table (`usability.md` §9).
 
 ---
 

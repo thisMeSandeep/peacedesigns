@@ -7,10 +7,10 @@ Ladder levels, lowest to highest: **canvas** → **surface** (white + hairline) 
 ## Contents
 - Foundations: root, type, layout, icons, focus
 - Actions: button, link, arrow nudge
-- Labels: badge, delta, dot, eyebrow, announce pill, kbd, chip, icon tile, avatar
+- Labels: badge, delta, dot, eyebrow, announce pill, kbd, chip, icon tile, avatar, identity hue, search match
 - Form controls: field, search, select, textarea, checkbox and radio, switch, segmented control, tabs, slider
 - Containers: card, frame, panel, stat tile, metric
-- Collections: list, table, accordion
+- Collections: list, table, sort header, toolbar, accordion
 - Code: command line, code block
 - Navigation: banner, top bar, sidebar, breadcrumbs
 - Overlays: menu, popover, tooltip, dialog, toast
@@ -29,14 +29,16 @@ Ladder levels, lowest to highest: **canvas** → **surface** (white + hairline) 
   | Class | Size / weight | Use |
   |---|---|---|
   | `q-display` | 40–68px / 500, −0.04em | Hero headline, once per page |
-  | `q-h1` | 30–46px / 500, −0.032em | Section headings |
-  | `q-h2` | 22–28px / 500 | Page titles in apps, band headings |
-  | `q-h3` | 16px / 500 | Card titles, dialog titles |
-  | `q-h4` | 14px / 500 | Small card and frame titles, list titles |
+  | `q-h1` | 32–46px / 500, −0.032em | Marketing section headings |
+  | `q-h2` | 28–34px / 500, −0.028em | Page titles in apps, band headings |
+  | `q-h3` | 20px / 500, −0.017em | Card, section, table and dialog titles |
+  | `q-h4` | 16px / 500 | Frame captions, empty states, small cards |
   | `q-lead` | 16–18px, text-3 | The paragraph under a heading |
   | `q-body` | 15px/1.6, text-2 | Long prose |
   | `q-desc` | 14px, text-3 | Descriptions under titles |
   | `q-small` / `q-micro` | 13px / 12px, text-3 | Meta, captions, helper text |
+
+  A heading is always larger than the text it introduces. Row titles and names are content, so they use `q-list__title` or `q-cell-strong` at 14px or less.
 
   Modifiers: `q-muted` (text-3), `q-faint` (text-4, decoration only), `q-mono`, `q-num` (tabular numbers), `q-clamp-1`, `q-clamp-2`, `q-sr` (visually hidden).
 - **Layout helpers:**
@@ -117,7 +119,13 @@ A 30px white pill with a hairline, for filters and removable tags. As a toggle (
 A rounded square (radius 28% of size) that holds a logo, integration or feature icon. White with an inset hairline and an xs shadow, so it is "lifted". Sizes: `--sm` 28px, default 36px, `--lg` 48px. `--tint` colours it with `--_bg` / `--_c` (for example the success tint and success ink) for event types and feature highlights. Grids of icon tiles make good integration and "works with" visuals.
 
 ### Avatar `q-avatar`
-A circle with 500-weight initials or an `<img>`. Sizes: `--sm` 26px, default 28px, `--lg` 40px. Colour it with a tint pair (`--_bg: var(--q-tint-accent); --_c: var(--q-accent-ink)`), giving each person a consistent hue. Stacks go in `q-avatars`: a 2px surface ring and a 4px overlap, ending with a `+3` neutral avatar.
+A circle with 500-weight initials or an `<img>`. Sizes: `--sm` 26px, default 28px, `--lg` 40px. Give every person a colour with `data-hue="1"` to `"6"`, worked out from their ID so it's the same on every page (`hueOf` in `usability.md` §9). Stacks go in `q-avatars`: a 2px surface ring and a 4px overlap, ending with a `+3` neutral avatar.
+
+### Identity hue `data-hue`
+`data-hue="1"` to `"6"` on a `q-avatar`, `q-badge` or `q-icon-tile--tint` sets a tint and a readable ink from the data palette, in every theme. Use it to tell people, teams, types and services apart. It never means urgency: status uses the status badges. On badges avoid 4 (lime) and 6 (amber), which look like success and warning.
+
+### Search match `q-mark`
+`<mark class="q-mark">` around the matching letters in a search result: an amber wash behind ink text. Mark every field that was searched, and nothing when the search is empty.
 
 ## Form controls
 
@@ -230,7 +238,15 @@ What a quiet table looks like:
 - Shares as thin `q-progress` bars in the series colour.
 - Row actions as a ghost icon button in the last column, headed by `<span class="q-sr">Actions</span>`.
 
-Above the table, filter chips or a segmented control sit on the right of the title row, with a search field if needed.
+**A table is for finding things**, so any table that can grow past about 8 rows sorts, searches and filters. The behaviour is specified in `usability.md` §2, with working versions for plain HTML (§8) and React (§9).
+
+**Attention rows:** `data-attention="danger"` (or `"warning"`) on a `<tr>` adds a faint tint. Use it for the few rows that need someone now, together with a badge that says why.
+
+### Sort header `q-sort`
+A `<button class="q-sort">` inside the `<th>`. The arrow follows `aria-sort` on the `<th>`: faint and two-way when unsorted, ink and one-way when active. Only one header has `aria-sort` at a time. In `q-num` columns the arrow sits on the left, so the label lines up with its numbers.
+
+### Toolbar `q-toolbar`
+The row between a table's title and its header: a search field first (`q-field-wrap`, up to 320px), then filter chips or `q-select`s, then a ghost small "Clear" that appears only when something is applied. It wraps on narrow screens. The count sits beside the title as a badge and reads "3 of 48" when narrowed.
 
 ### Accordion `q-acc`
 `<details class="q-acc"><summary>Question</summary><div>Answer</div></details>`. Each row has a hairline under it; the question is 15px/500 ink and the answer 15px text-3. The chevron rotates and the height animates where the browser supports `::details-content`. `--boxed` gives each item its own white rounded row with an inset hairline and an 8px gap. Use boxed rows on a warm or grey page, plain rows on white. Cap the FAQ column at about 720px.

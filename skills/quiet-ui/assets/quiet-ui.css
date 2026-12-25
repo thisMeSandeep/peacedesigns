@@ -75,6 +75,11 @@
   --q-mark-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
   --q-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366666f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
+  /* Sort arrows, used as masks so they take the text colour */
+  --q-sort-both: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 9 5-5 5 5M7 15l5 5 5-5'/%3E%3C/svg%3E");
+  --q-sort-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20V4M5 11l7-7 7 7'/%3E%3C/svg%3E");
+  --q-sort-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 13l7 7 7-7'/%3E%3C/svg%3E");
+
   /* Shape: pills for controls, concentric radii for containers */
   --q-r-xs: 6px;
   --q-r-sm: 8px;
@@ -223,12 +228,14 @@
 
 [class^="q-"][hidden], [class*=" q-"][hidden] { display: none !important; }
 
-/* Type scale: size makes hierarchy; weight stays at 400/500 */
+/* Type scale: size makes hierarchy; weight stays at 400/500. Every heading is
+   visibly larger than the text it introduces: content is 13-15px, so the
+   smallest heading (h4) is 16px and a card title (h3) is 20px */
 .q-display { margin: 0; font-size: clamp(40px, 6.2vw, 68px); line-height: 1.04; letter-spacing: -.04em; font-weight: 500; text-wrap: balance; }
-.q-h1 { margin: 0; font-size: clamp(30px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -.032em; font-weight: 500; text-wrap: balance; }
-.q-h2 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; letter-spacing: -.022em; font-weight: 500; text-wrap: balance; }
-.q-h3 { margin: 0; font-size: 16px; line-height: 1.35; letter-spacing: -.011em; font-weight: 500; }
-.q-h4 { margin: 0; font-size: 14px; line-height: 1.4; letter-spacing: -.006em; font-weight: 500; }
+.q-h1 { margin: 0; font-size: clamp(32px, 4.2vw, 46px); line-height: 1.08; letter-spacing: -.032em; font-weight: 500; text-wrap: balance; }
+.q-h2 { margin: 0; font-size: clamp(28px, 3vw, 34px); line-height: 1.15; letter-spacing: -.028em; font-weight: 500; text-wrap: balance; }
+.q-h3 { margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -.017em; font-weight: 500; }
+.q-h4 { margin: 0; font-size: 16px; line-height: 1.4; letter-spacing: -.011em; font-weight: 500; }
 .q-lead { margin: 0; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.55; color: var(--q-text-3); text-wrap: pretty; }
 .q-body { margin: 0; font-size: 15px; line-height: 1.6; color: var(--q-text-2); text-wrap: pretty; }
 .q-desc { margin: 0; font-size: 14px; line-height: 1.5; color: var(--q-text-3); text-wrap: pretty; }
@@ -696,10 +703,42 @@ a.q-frame, a.q-card, .q-frame--link { color: inherit; text-decoration: none; }
 .q-table td:last-child, .q-table th:last-child { padding-right: 0; }
 .q-table--inset td:first-child, .q-table--inset th:first-child { padding-left: 16px; }
 .q-table--inset td:last-child, .q-table--inset th:last-child { padding-right: 16px; }
+.q-table td .q-row { flex-wrap: nowrap; }  /* an avatar or swatch stays beside its name; the table scrolls instead */
 .q-table .q-cell-strong { color: var(--q-text); font-weight: 500; }
 .q-table .q-num, .q-table [data-num] { text-align: right; }
 .q-table--hover tbody tr { transition: background-color var(--q-dur) var(--q-ease); }
 @media (hover: hover) { .q-table--hover tbody tr:hover { background: var(--q-sunken); } }
+
+/* Sortable header: <th aria-sort="descending"><button class="q-sort">Opened</button></th>.
+   aria-sort drives the arrow: both ways when unsorted, one way when active */
+.q-sort {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; margin-inline: -6px; padding: 0 6px;
+  border: 0; border-radius: var(--q-r-xs); background: none; color: inherit; font: inherit; cursor: pointer;
+  transition: background-color var(--q-dur) var(--q-ease), color var(--q-dur) var(--q-ease);
+}
+.q-sort::after {
+  content: ""; width: 12px; height: 12px; flex: none; background: currentColor; opacity: .55;
+  -webkit-mask: var(--_arrow, var(--q-sort-both)) center / contain no-repeat; mask: var(--_arrow, var(--q-sort-both)) center / contain no-repeat;
+}
+@media (hover: hover) { .q-sort:hover { background: var(--q-fill); color: var(--q-text); } }
+@media (pointer: coarse) { .q-sort { height: 44px; } }
+.q-num > .q-sort { flex-direction: row-reverse; }  /* the label stays aligned with its numbers */
+th[aria-sort="ascending"] > .q-sort { --_arrow: var(--q-sort-up); color: var(--q-text); }
+th[aria-sort="descending"] > .q-sort { --_arrow: var(--q-sort-down); color: var(--q-text); }
+th[aria-sort="ascending"] > .q-sort::after, th[aria-sort="descending"] > .q-sort::after { opacity: 1; }
+
+/* A row that needs someone now. Only for the few that do; the badge says why */
+.q-table tr[data-attention] > td { background: color-mix(in srgb, var(--_a, var(--q-danger)) 5%, var(--q-surface)); }
+.q-table tr[data-attention="warning"] { --_a: var(--q-warning); }
+@media (hover: hover) { .q-table--hover tbody tr[data-attention]:hover > td { background: color-mix(in srgb, var(--_a, var(--q-danger)) 9%, var(--q-surface)); } }
+
+/* Search match inside a result */
+.q-mark { padding: 1px 0; border-radius: 3px; background: color-mix(in srgb, var(--q-warning) 34%, transparent); color: var(--q-text); }
+
+/* Toolbar over a table or list: search, filters, clear */
+.q-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 16px 12px; }
+.q-toolbar > .q-field-wrap { flex: 1 1 220px; max-width: 320px; }
+.q-toolbar > .q-select { width: auto; }
 
 /* Accordion: <details class="q-acc"><summary>…</summary><div>…</div></details> */
 .q-acc { border-bottom: 1px solid var(--q-line); interpolate-size: allow-keywords; }
@@ -884,6 +923,20 @@ a.q-frame, a.q-card, .q-frame--link { color: inherit; text-decoration: none; }
 .q-avatars > .q-avatar { box-shadow: 0 0 0 2px var(--q-surface); }
 .q-avatars > .q-avatar + .q-avatar { margin-left: -4px; }
 
+/* Identity hue: data-hue="1"…"6" on an avatar, badge or tinted icon tile. The
+   same person, team or type keeps the same hue on every page */
+[data-hue="1"] { --_h: var(--q-c1); }
+[data-hue="2"] { --_h: var(--q-c2); }
+[data-hue="3"] { --_h: var(--q-c3); }
+[data-hue="4"] { --_h: var(--q-c4); }
+[data-hue="5"] { --_h: var(--q-c5); }
+[data-hue="6"] { --_h: var(--q-c6); }
+.q-avatar[data-hue], .q-badge[data-hue], .q-icon-tile--tint[data-hue] {
+  --_bg: color-mix(in srgb, var(--_h) 18%, var(--q-surface));
+  --_c: color-mix(in srgb, var(--_h) 45%, var(--q-text));
+  --_ink: var(--_c);
+}
+
 /* 14. Data display ------------------------------------------------------- */
 .q-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; color: var(--q-text-3); font-size: 12px; }
 .q-legend > * { display: inline-flex; align-items: center; gap: 6px; }
@@ -1042,9 +1095,9 @@ a.q-frame, a.q-card, .q-frame--link { color: inherit; text-decoration: none; }
 .q-prose > * { margin: 0; }
 .q-prose > * + * { margin-top: 1em; }
 .q-prose h1, .q-prose h2, .q-prose h3 { color: var(--q-text); font-weight: 500; text-wrap: balance; }
-.q-prose h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.03em; }
-.q-prose h2 { margin-top: 2em; font-size: 22px; line-height: 1.3; letter-spacing: -.02em; }
-.q-prose h3 { margin-top: 1.6em; font-size: 17px; line-height: 1.4; letter-spacing: -.01em; }
+.q-prose h1 { font-size: 38px; line-height: 1.15; letter-spacing: -.03em; }
+.q-prose h2 { margin-top: 1.8em; font-size: 26px; line-height: 1.25; letter-spacing: -.02em; }
+.q-prose h3 { margin-top: 1.6em; font-size: 20px; line-height: 1.4; letter-spacing: -.01em; }
 .q-prose a { color: var(--q-text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--q-line-2); text-underline-offset: 3px; }
 .q-prose a:hover { text-decoration-color: currentColor; }
 .q-prose strong { color: var(--q-text); font-weight: 500; }
